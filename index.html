@@ -119,9 +119,9 @@ function nightSky(){
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  const size=Math.min(1.4,Math.max(.78,Math.sqrt(W*H/920000)))
  const arc=x=>H*(.105+.47*(x-.63)**2-.11*(x-.63))
- const altitude=x=>Math.max(0,Math.min(H*.67,ceiling(x)-4,scene===2?H*.43:H))
+ const altitude=x=>Math.max(0,Math.min(H*.67,ceiling(x)-4))
  g.save();g.clip(mask);g.globalCompositeOperation='lighter'
- g.globalAlpha=scene===2?0:.48
+ g.globalAlpha=.48
  glow(g,W*.65,0,W*.62,'#162e63')
  glow(g,W*.17,H*.08,W*.42,'#261945')
  const noise=Float32Array.from({length:16384},random)
@@ -142,14 +142,14 @@ function nightSky(){
  let lum=Math.exp(-v*v)*(.53+n*.58+random()*.19)*(1-.78*rift)*Math.min(1,(top-y)*6)*(1-.54*x)
  pix.data[k]=lum*55;pix.data[k+1]=lum*59;pix.data[k+2]=lum*99;pix.data[k+3]=255
  }}
- pen.putImageData(pix,0,0);g.globalAlpha=scene===2?0:.76;g.drawImage(dust,0,0,W,H*.64)
+ pen.putImageData(pix,0,0);g.globalAlpha=.76;g.drawImage(dust,0,0,W,H*.64)
  glints.length=0
- let count=scene===2?540:Math.max(1100,Math.min(5100,W*H/370))
+ let count=Math.max(1100,Math.min(5100,W*H/370))
  for(let i=0;i<count;i++){
  let x=random()*W,y=i<count*.47?random()*H*.62:arc(x/W)+(random()+random()+random()-1.5)*H*.135
  let upper=altitude(x),fade=Math.min(1,(upper-y)/(.24*H),(.56-y/H)*3.8)
  if(y<0||fade<=0)continue
- let rank=random()**8,r=(.28+.84*rank)*size,alpha=(scene===2?.53:1)*fade*(.24+.66*rank+random()*.16)
+ let rank=random()**8,r=(.28+.84*rank)*size,alpha=fade*(.24+.66*rank+random()*.16)
  let color=['#adcfff','#dfeeff','#fff4d9','#bfd7ff','#ffffff'][Math.floor(random()*5)]
  g.fillStyle=color;g.globalAlpha=alpha;g.beginPath();g.arc(x,y,r,0,T);g.fill()
  if(rank>.7){g.globalAlpha=alpha*.4;glow(g,x,y,5*r,color);glints.push({x,y,r,color,alpha,phase:random()*T,rate:.65+random()*1.5})}
@@ -163,42 +163,36 @@ function twinkle(now){
  mc.fillStyle=a.color;mc.beginPath();mc.arc(a.x,a.y,a.r*1.12,0,T);mc.fill()
  }
 }
-function sunset(dx,dy,dw,dh){
- const horizonY=dy+dh*.42
- const sky=g.createLinearGradient(0,0,0,horizonY)
- for(const [t,color] of [[0,'#34345f'],[.26,'#715b8a'],[.53,'#bc7994'],[.78,'#f99a7c'],[1,'#ffcd88']])sky.addColorStop(t,color)
- g.fillStyle=sky;g.fillRect(0,0,W,H)
- g.save()
- g.globalCompositeOperation='screen'
- glow(g,W*.19,horizonY*.96,H*.62,'#ffab5abb')
- g.restore()
- if(dy+dh<H){g.fillStyle='#040617';g.fillRect(0,dy+dh*.86,W,H)}
- const layer=document.createElement('canvas')
- layer.width=bg.width;layer.height=bg.height
- const pen=layer.getContext('2d')
- pen.scale(bg.width/W,bg.height/H)
- pen.filter='saturate('+sat.value*.78+'%) contrast(104%) brightness(94%)'
- pen.drawImage(photo,dx,dy,dw,dh)
- pen.filter='none'
- pen.globalCompositeOperation='destination-in'
- const edge=pen.createLinearGradient(0,dy+1,0,dy+dh*.31)
- for(const [t,a] of [[0,0],[.12,.04],[.38,.34],[.72,.87],[1,1]])edge.addColorStop(t,'rgba(0,0,0,'+a+')')
- pen.fillStyle=edge;pen.fillRect(0,0,W,H)
- g.drawImage(layer,0,0,W,H)
- const shade=g.createLinearGradient(0,H*.65,0,H)
- shade.addColorStop(0,'#27163400');shade.addColorStop(1,'#130e28ad')
- g.fillStyle=shade;g.fillRect(0,0,W,H)
-}
+let canopy
 function paintPhoto(){
+ canopy=null
  let w=photo.naturalWidth,h=photo.naturalHeight
  let dw=W*view.value,dh=dw*h/w,dx=(W-dw)/2
  let dy=H*[.61,.66,.64,.78,.68,.68,.67][scene]-dh*[.47,.45,.42,.65,.45,.33,.59][scene]
+ if(scene===2){
+   dw=Math.max(W,H*w/h)*view.value
+   dh=dw*h/w;dx=(W-dw)/2;dy=0
+ }
  if(scene===5)dy=H*.35-dh*.15
  if(scene===3)dy=Math.max(dy,H*.16-dh*.105)
 
  // Keep the photograph at its natural aspect ratio. Blend edges into a night sky.
  const bottom=dy+dh
- if(scene===2){sunset(dx,dy,dw,dh)}else{
+ if(scene===2){
+ g.save()
+ g.filter='saturate('+sat.value*.78+'%)'
+ g.drawImage(photo,dx,dy,dw,dh)
+ g.restore()
+ // A bright sky passes the sparks through, dark leaves retain their original color.
+ canopy=document.createElement('canvas')
+ canopy.width=bg.width;canopy.height=bg.height
+ const leaf=canopy.getContext('2d')
+ leaf.filter='grayscale(1) brightness(2.15) contrast(350%)'
+ leaf.drawImage(bg,0,0)
+ leaf.filter='none'
+ leaf.globalCompositeOperation='lighten'
+ leaf.drawImage(bg,0,0)
+ }else{
  const skyColors=['#37235a','#253358','#783e52','#0b3473','#133d7d','#253e63','#08535f']
  const skyFill=g.createLinearGradient(0,0,0,Math.max(1,dy+dh*.25))
  skyFill.addColorStop(0,'#030718')
@@ -229,7 +223,7 @@ function paintPhoto(){
  let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
  horizon=[]
  for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
- mask.lineTo(W,0);mask.closePath();nightSky()
+ mask.lineTo(W,0);mask.closePath();if(scene===2)glints.length=0;else nightSky()
 }
 function ceiling(x){
  for(let i=1;i<horizon.length;i++){
@@ -241,7 +235,7 @@ function resize(keep){
 W=innerWidth;H=innerHeight;L=H*.79;D=Math.min(W*.65,H);let d=Math.min(devicePixelRatio,2)
 for(let a of [sky,bg]){a.width=W*d;a.height=H*d;a.getContext('2d').scale(d,d)}
 if(photo)paintPhoto();else{g.fillStyle='#06091d';g.fillRect(0,0,W,H)}
-if(keep===true){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(.48,.32,39,1.74,.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(keep===true){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09){
 let mode=kind.selectedIndex
@@ -274,6 +268,7 @@ for(let [vx,vy,life,color] of p){if(u>life)continue
 let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
+if(canopy&&shows.length){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
 c.restore();shows=shows.filter(s=>s.t<3.7)}
 function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
@@ -300,13 +295,13 @@ return {x:R()*(W+D*.24),y:R()*.26*H,age:initial?R():0,duration:1.6+R()*2.7,len:D
 density.oninput=()=>{document.getElementById('count').textContent=density.value+' vệt';while(stars.length<+density.value)stars.push(spawn(true));stars.length=+density.value}
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo&&scene===5)weather(now);mc.save();mc.clip(mask);twinkle(now)
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(scene===2){requestAnimationFrame(shower);return}if(photo&&scene===5)weather(now);mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel,y=s.y+s.dy*a*s.travel
 let tx=x-s.dx*s.len,ty=y-s.dy*s.len
 mc.globalAlpha=s.light*Math.min(1,a*7,(1-a)*4)
-if(scene===2)mc.globalAlpha*=.43
+
 let grad=mc.createLinearGradient(tx,ty,x,y)
 grad.addColorStop(0,'rgba('+s.color+',0)');grad.addColorStop(.78,'rgba('+s.color+',.48)');grad.addColorStop(1,'#fff')
 mc.strokeStyle=grad;mc.lineWidth=s.light*1.7;mc.beginPath();mc.moveTo(tx,ty);mc.lineTo(x,y);mc.stroke()
