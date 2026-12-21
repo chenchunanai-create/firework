@@ -12,13 +12,13 @@ body{margin:0;background:#06091d;color:white;font:15px system-ui;overflow:hidden
 #palette [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 #options small{margin:4px 0 0;display:flex;justify-content:space-between}
 @media(max-width:590px){header{font-size:16px;gap:5px;inset:3% 3% auto}header b{display:none}header button{padding:10px;font-size:12px}aside{top:11%;right:3%}}
-header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff;margin:0}#meteorLabel{margin-top:18px}#place{margin-left:auto;color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 13px;cursor:pointer}#tune{margin-left:0}#place option{background:#14152a}@media(max-width:740px){header{font-size:0;gap:4px;left:2%;right:2%}header b{display:none}#place{margin:0;min-width:0;flex:1;padding:9px 4px;font-size:12px}header button{padding:10px 7px;font-size:12px}}</style>
+header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff;margin:0}#meteorLabel{margin-top:18px}#place{margin-left:auto;color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 13px;cursor:pointer}#tune{margin-left:0}#place option{background:#14152a}@media(max-width:740px){header{font-size:0;gap:4px;left:2%;right:2%}header b{display:none}#place{margin:0;min-width:0;flex:1;padding:9px 4px;font-size:12px}header button{padding:10px 7px;font-size:12px}}#loading{position:fixed;top:15%;left:50%;transform:translateX(-50%);z-index:2;font-size:12px}#expand{font-size:21px;padding:6px 12px} @media(max-width:580px){#expand{font-size:18px;padding:5px 8px}header button{font-size:11px;padding:9px 5px}} .focusMode header>*:not(#expand),.focusMode aside,.focusMode footer{display:none}.focusMode #expand{margin-left:auto}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options">
-<label>Phông nền<select id="look"><option value="photo">Ảnh thật</option><option value="draw">Cảnh vẽ</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
+<label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc YouTube</button></header>
+<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc YouTube</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <footer><button id="run">▶　Run</button>Chạm vào bầu trời để bắn thêm pháo hoa</footer>
 <aside hidden id="panel"><details open id="songs"><summary>Danh sách nhạc</summary><div id="list"></div><form><section><input required placeholder="Dán link YouTube" aria-label="Link YouTube"><button style="flex:none">Thêm</button></section></form></details><div id="player"></div></aside>
 <script>
@@ -67,254 +67,77 @@ let c=sky.getContext('2d'),bg=document.createElement('canvas'),g=bg.getContext('
 function glow(ctx,x,y,r,col){let a=ctx.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,col);a.addColorStop(1,'transparent');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,2*r,2*r)}
 const place=document.getElementById('place')
 const photos=[["https://static.wixstatic.com/media/756a41_489cfc0531f045188304ae61fbf8938a~mv2.jpg/v1/fill/w_2016%2Ch_1152%2Cal_c/756a41_489cfc0531f045188304ae61fbf8938a~mv2.jpg","https://likeapic.com/files/4479/mountains-and-lake-in-purple-sunset_3456x2234.jpg","https://images.pling.com/img/00/00/74/46/79/2242203/01.jpg"],["https://farm5.staticflickr.com/4378/36807604202_049e00eaf6_h.jpg","https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/tsbj/sxym/202202/W020220223386581589201.jpg","https://pic.people.com.cn/NMediaFile/2021/0529/MAIN202105290913000480478058705.JPG"],["https://img4.thuthuatphanmem.vn/uploads/2020/12/25/hinh-anh-ho-guom-troi-chieu-do-ruc_100253678.jpg","https://cdn.realtech.com.vn/uploads/gostay/news/4228/kinh-nghiem-du-lich-xuyen-viet-bang-xe-may-chi-tiet-5.png","https://www.itimaker.com/images/best-things-to-do-in-hanoi.webp"],["https://images.locationscout.net/2024/08/landmark-81-vietnam-jlvi.webp?h=1400&q=80","https://www.asiatica-travel.com/ckfinder/userfiles/images/Saigon-Landmark-81-Building.jpg","https://static.vinwonders.com/production/sai-gon-ve-dem-banner.jpg"],["https://images5.alphacoders.com/863/thumb-1920-863202.jpg","https://img.goodfon.com/original/2102x1080/8/ac/new-york-manhattan-united-states-skyscrapers-cityscape-blue.jpg","https://wallpapercat.com/w/full/7/5/b/1424055-2500x1120-desktop-dual-monitors-manhattan-skyline-background-photo.jpg"],["https://skiusa.com/wp-content/uploads/2023/08/zermatt-town-and-matterhorn-mountain-at-winter-nig-2023-11-27-05-29-43-utc-scaled.jpg","https://images.ansharimages.com/photo/switzerland/zermatt/zermatt-matterhorn-switzerland-1200.jpg","https://comfy-blogs.s3.ap-south-1.amazonaws.com/zermatt-matterhorn-best-view-1.jpg_1755848566"],["https://www.tom-archer.com/wp-content/uploads/2018/01/aurora_in_lofoten_norway.jpg","https://cdn.fstoppers.com/styles/xlarge/s3/photos/135187/02/12/84a02d162a6ba7170b8403bc1ed89a2d.jpg?itok=HYMO8eDr","https://i.epochtimes.com/assets/uploads/2024/03/id14200268-84I0403.jpg"]]
-let photo=null,requestId=0,scene=0
-const look=document.getElementById('look'),sat=document.getElementById('sat'),statusPhoto=document.getElementById('statusPhoto')
-function loadScene(){
- const key=++requestId
- photo=null
- if(look.value==='draw'){statusPhoto.textContent='Cảnh vẽ';return}
- statusPhoto.textContent='Đang tải ảnh…'
- let i=0
- function attempt(){
- if(key!==requestId)return
- if(i>=photos[scene].length){statusPhoto.textContent='Ảnh chưa tải được · Đang dùng cảnh vẽ';return}
- const img=new Image()
- img.referrerPolicy='no-referrer'
- img.onload=()=>{if(key!==requestId)return
- if(img.width<640){attempt();return}
- photo=img;statusPhoto.textContent='Ảnh chụp · '+img.width+' × '+img.height;resize(true)}
- img.onerror=attempt
- img.src=photos[scene][i++]
- }
- attempt()
-}
-look.onchange=()=>{loadScene();resize(true)}
-sat.oninput=()=>{document.getElementById('strength').textContent=sat.value+'%';if(photo)resize(true)}
-function paintPhoto(){
- let w=photo.naturalWidth,h=photo.naturalHeight
- let scale=Math.max(W/w,H/h),dh=h*scale,dw=w*scale
- g.save()
- g.filter='saturate('+sat.value+'%) contrast(111%) brightness(91%)'
- g.drawImage(photo,(W-dw)/2,(H-dh)*.47,dw,dh)
- g.restore()
- let shade=g.createLinearGradient(0,0,0,H)
- for(let [k,col] of [[0,'#020518ba'],[.34,'#03061b6e'],[.65,'#03031710'],[.8,'#04071812'],[1,'#010315ca']])shade.addColorStop(k,col)
- g.fillStyle=shade;g.fillRect(0,0,W,H)
-}
-try{place.value=localStorage.getItem('fwScene')||'0';scene=+place.value}catch{}
-place.onchange=()=>{scene=+place.value;loadScene();try{localStorage.setItem('fwScene',scene)}catch{}resize(true)}
-function landscape(){
-let seed=892+scene*33
-const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
-const vals=Float32Array.from({length:65536},rnd)
-function noise(x,z){
-let i=Math.floor(x),j=Math.floor(z),a=x-i,b=z-j
-let k=i+j*257
-return (vals[k&65535]*(1-a)+vals[(k+1)&65535]*a)*(1-b)+(vals[(k+257)&65535]*(1-a)+vals[(k+258)&65535]*a)*b
-}
-let snow=scene>=5
-const width=Math.min(2000,Math.ceil(W*1.3)),height=Math.ceil(L*width/W)
-let canvas=document.createElement('canvas');canvas.width=width;canvas.height=height
-let pen=canvas.getContext('2d'),map=pen.createImageData(width,height),data=map.data
-let lastRow=new Float32Array(width),row=new Float32Array(width)
-for(let z=0;z<142;z++){
-let depth=z/141
-for(let i=0;i<width;i++){
-let x=i/width,q=x*6.5+depth*.36,t=depth*2.8
-let ridge=0
-for(let f=1;f<=64;f*=2)ridge+=Math.abs(noise(q*f,t*f)*2-1)/f
-let peak= Math.max(0,1-Math.abs(x-.29-depth*.04)*5.3-Math.abs(depth-.37)*2.8, .88-Math.abs(x-.77)*4-Math.abs(depth-.56)*2)
-let h=(.38+.65*peak+.16*Math.cos(q*3+depth*4)-.39*ridge)*(1-depth*.75)
-row[i]=height*(.035+Math.max(.025,h)*(snow?scene===6?.49:.59:.34))
-}
-for(let i=1;i<width;i++){
-let dx=row[i]-row[i-1],dz=row[i]-lastRow[i],light=Math.max(0,(.85*dx+.18*dz+.32)/Math.hypot(dx,dz*.42,1))
-let high=row[i]/height, fog=(1-depth)**2,white=snow?Math.min(1,Math.max(0,(high-.14)*8+noise(i*.04,z*.11)*.48-Math.abs(dx)*.15)):0
-let intensity=light*(snow?46+white*99:26)+white*33+fog*38
-let r=7+intensity*.8+fog*(snow?9:57),b=33+intensity*1.1+fog*55,green=17+intensity+fog*24
-for(let y=Math.max(0,Math.floor(height-row[i]));y<height&&y<height-lastRow[i]+1;y++){
-let pos=(y*width+i)*4;data[pos]=r;data[pos+1]=green;data[pos+2]=b;data[pos+3]=255
-}}
-let swap=lastRow;lastRow=row;row=swap
-}
-pen.putImageData(map,0,0);g.drawImage(canvas,-1,0,W+2,L+1)
-}
-function atmosphere(){
-let x=W*.8,y=H*.21,r=Math.min(W,H)*.034
-g.save()
-g.globalCompositeOperation='lighter'
-glow(g,x,y,r*9,'#86baff35');glow(g,x,y,r*2.8,'#ffe7b755')
-for(let i=0;i<90;i++){
-let xx=R()*W,yy=L*(.51+R()*.48)
-g.save();g.translate(xx,yy);g.scale(1,.055+R()*.11);glow(g,0,0,W*(.04+.16*R()),'#c2caff09');g.restore()
-}
-g.restore()
-let moon=g.createRadialGradient(x+r*.36,y-r*.42,0,x,y,r)
-moon.addColorStop(0,'#fffdf2');moon.addColorStop(.75,'#ffeacd');moon.addColorStop(1,'#c7bbbc')
-g.fillStyle=moon;g.beginPath();g.arc(x,y,r,0,T);g.fill()
-for(let i=0;i<75;i++){let a=R()*T,d=r*R()*.86;g.fillStyle='#81768c13';g.beginPath();g.arc(x+d*Math.cos(a),y+d*Math.sin(a),R()*r*.13,0,T);g.fill()}
-}
-function evergreen(x,y,h,snow){
-g.save();g.translate(x,y);g.scale(h/100,h/100)
-g.fillStyle='#060b17';g.fillRect(-1,-97,2,97)
-for(let k=0;k<21;k++){
-let t=-100+k*4.3,w=2+k*.98
-for(let s of [-1,1]){
-let l=w*(.65+R()*.54)
-g.beginPath();g.moveTo(0,t-5);g.lineTo(s*l,t+9)
-for(let i=9;i>=0;i--)g.lineTo(s*l*i/10,t+6+i*.57+R()*5)
-g.lineTo(0,t+11);g.fillStyle=s<0?'#060c19':'#0a1928';g.fill()
-g.beginPath();g.moveTo(0,t-3);g.lineTo(s*l,t+9);g.lineTo(s*l*.42,t+5);g.lineTo(0,t+2);g.fillStyle=snow?(s===1?'#98aac7':'#526788'):'#18303c';g.fill()
-}}
-g.restore()
-}
-function shoreline(){
-let d=bg.width/W,water=H-L
-let grad=g.createLinearGradient(0,L,0,H);grad.addColorStop(0,scene===6?'#15455b':'#293352');grad.addColorStop(1,'#020515');g.fillStyle=grad;g.fillRect(0,L,W,water)
-const copy=document.createElement('canvas');copy.width=bg.width;copy.height=Math.ceil(L*d);copy.getContext('2d').drawImage(bg,0,0)
-for(let i=0;i<water;i+=1){
-let z=i/water,off=(R()-.5)*(3+z*24)+3*Math.sin(i*.18)
-g.globalAlpha=.82-z*.62;g.drawImage(copy,0,(L-i*1.48-3)*d,copy.width,2*d,off-6,L+i,W+12,1.1)
-}
-g.globalAlpha=1
-for(let i=0;i<W*2;i++){let t=R();g.fillStyle=R()<.6?'#bbd8ff1c':'#070c253d';g.fillRect(R()*W,L+t*water,1+R()*25*t,.8)}
-for(let side of [0,1]){
-g.save();if(side){g.translate(W,0);g.scale(-1,1)}
-let end=W*(scene&&scene<5?.095:.19)
-g.fillStyle='#050c19';g.beginPath();g.moveTo(0,H)
-for(let i=0;i<=end;i+=3)g.lineTo(i,H-H*.12*(1-i/end)**.8-R()*3)
-g.lineTo(end,H);g.fill()
-for(let i=0;i<23;i++){let f=R();evergreen(end*f,H-H*.085*(1-f),H*(.05+R()*.26)*(1-f)**.66*(scene&&scene<5?.56:1),scene>=5)}
-g.restore()
-}
-let vignette=g.createRadialGradient(W*.5,H*.45,0,W*.5,H*.45,Math.hypot(W,H)*.54)
-vignette.addColorStop(.5,'#00000000');vignette.addColorStop(1,'#00051988');g.fillStyle=vignette;g.fillRect(0,0,W,H)
-}
-function shimmer(now){
-mc.save();mc.globalCompositeOperation='lighter'
-for(let i=0;i<105;i++){
-let k=i/105,f=.5+.5*Math.sin(i*71+now*.0023)
-mc.globalAlpha=(1-k)*.26*f;mc.fillStyle=scene===6?'#6fffe6':'#ffe4c9'
-mc.fillRect(W*.8+Math.sin(i*331+now*.0004)*(7+k*42),L+k*(H-L),2+f*19,1)
-}
-for(let s of shows){
-let u=s.t-1;if(u<0||u>1.9)continue
-mc.fillStyle='hsl('+s.h+',100%,65%)'
-for(let i=0;i<38;i++){let v=i/38;mc.globalAlpha=(1-u/1.9)*(1-v)*.34;mc.fillRect(s.x+Math.sin(i*27+s.x+now*.001)*(8+v*38)-10,L+v*(H-L),6+24*Math.cos(i)**2,1.4)}
-}
-mc.restore()
-}
 
-function scenery(){
-let unit=Math.min(H/820,W/940),u=unit
-let ink='#080f23',gold='#ffd38c',ice='#b5edff',red='#ff6747',roof='#172440'
-function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
-function poly(col,...v){g.fillStyle=col;g.beginPath();for(let i=0;i<v.length;i+=2)g.lineTo(v[i],v[i+1]);g.closePath();g.fill()}
-function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,T);g.fill()}
-function line(x,y,X,Y,col,w=1){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
-function at(x,y,scale,fn){g.save();g.translate(x,y);g.scale(scale,scale);fn();g.restore()}
-function windows(x,y,w,h,col){for(let i=x+3;i<x+w-3;i+=5)for(let j=y+4;j<y+h-3;j+=6)if(R()<.46)box(i,j,2,2.8,R()<.25?gold:col)}
-function tower(x,w,h,col,light){
-let side=w*.27,y=-h,edge=x+w-side
-let glass=g.createLinearGradient(x,y,edge,0)
-glass.addColorStop(0,col);glass.addColorStop(.45,'#263752');glass.addColorStop(1,'#080f20')
-box(x,y,w,h,glass);windows(x,y,w-side,h,light)
-poly('#071022',edge,y,x+w,y+3,x+w,0,edge,0)
-for(let i=3;i<h;i+=5){if(R()<.72)box(edge+1,y+i,side*.75,1,R()<.3?'#d1b58699':'#5681b78f')}
-line(edge,y,edge,0,'#89caff70');line(x,y,edge,y,'#ffdda088')
-if(w>20&&R()<.38){let tint=R()<.5?'#78deff':'#ff987c';box(x,y,1.5,h,tint);glow(g,x,y,14,tint+'66')}
+let photo=null,scene=0,requestId=0,mask=new Path2D(),horizon=[]
+const sat=document.getElementById('sat'),statusPhoto=document.getElementById('statusPhoto'),view=document.getElementById('angle'),notice=document.getElementById('loading'),full=document.getElementById('expand')
+const contours=[
+[0,47,12,48,44,40,57,42,81,59,101,60,131,77,155,73,174,68,186,64,195,66,216,57,241,69,261,64,273,68,307,60,335,47,360,49,370,33,381,56,400,51],
+[0,58,30,57,51,54,69,64,82,65,89,60,100,56,99,50,112,47,120,40,128,41,134,48,145,50,145,54,155,59,154,66,188,72,211,65,221,65,242,74,254,70,269,74,278,70,298,77,320,76,340,82,400,80],
+[0,60,31,59,53,49,90,57,119,67,130,58,159,50,183,55,188,52,213,52,217,58,235,57,258,47,285,45,300,45,322,41,359,37,400,35],
+[0,108,33,108,33,99,42,99,42,109,56,109,56,92,80,91,80,87,96,87,96,79,120,79,120,75,146,75,146,73,160,73,160,76,183,75,183,70,197,70,197,74,239,71,240,77,260,74,266,83,281,85,281,73,285,72,285,45,287,43,287,31,292,30,293,15,297,15,297,30,301,31,301,52,305,54,305,84,313,85,313,106,343,106,343,98,361,98,361,106,400,104],
+[0,54,10,54,10,74,29,72,29,62,40,62,45,49,50,49,51,57,63,57,63,63,70,63,70,54,85,54,85,38,93,38,93,62,113,62,113,56,126,56,128,49,134,49,136,58,148,58,151,51,154,59,165,57,170,64,195,62,201,57,212,58,213,63,222,63,222,48,227,46,229,35,233,38,234,46,243,46,244,57,254,57,255,45,270,45,271,68,289,69,289,63,297,63,297,75,313,72,320,64,320,48,323,45,325,30,328,47,331,48,331,64,348,69,348,52,355,52,358,65,374,66,375,62,381,62,382,69,400,69],
+[0,45,53,43,101,47,133,34,159,23,171,24,204,39,224,39,260,31,323,24,400,14],
+[0,81,51,83,100,78,120,80,177,98,200,104,226,96,244,92,266,84,282,88,298,78,341,80,400,75]]
+const cache=new Map()
+function loadScene(){
+ const id=+place.value,key=++requestId
+ notice.textContent='Đang tải ảnh…';notice.hidden=false;notice.disabled=true
+ function fail(){if(key!==requestId)return;notice.hidden=false;notice.disabled=false;notice.textContent='Không tải được ảnh · Thử lại'}
+ function ready(img){
+ if(key!==requestId)return
+ photo=img;scene=id;notice.hidden=true
+ statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
+ try{localStorage.setItem('fwScene',id)}catch{}
+ resize(true)
+ }
+ if(cache.has(id))return ready(cache.get(id))
+ const img=new Image();img.referrerPolicy='no-referrer'
+ img.onload=async()=>{try{await img.decode()}catch{}if(!img.naturalWidth)return fail()
+ cache.set(id,img);ready(img)}
+ img.onerror=fail;img.src=photos[id][0]
+ setTimeout(()=>{if(photo!==img)fail()},12000)
 }
-function blocks(size,base,col,lights){at(0,L,u,()=>{for(let i=-5;i<W/u;){let w=12+R()*size*.36,h=base+R()*size;tower(i,w,h,col,lights);if(R()<.3){box(i+3,-h-5,w*.45,5,col);dot(i+4,-h-6,1,red)}i+=w+R()*3}})}
-function palace(x,y,z,n){at(x,y,z,()=>{
-for(let i=0;i<n;i++){
-let w=88-i*14,t=-i*38
-poly('#47151a',w/2,t,w/2+19,t-6,w/2+19,t-37,w/2,t-33);box(-w/2,t,w,-33,'#801e21');box(-w/2,t-26,w,14,'#ffaf47')
-for(let k=-w/2;k<=w/2;k+=8)box(k,t-29,4,29,'#571525')
-box(-w/2-6,t-4,w+12,4,gold)
-for(let j=0;j<2;j++){
-let b=w*.74-j*11,Y=t-30-j*4
-poly(j?'#6d3523':'#ffb345',-b,Y-11,-b*.7,Y-7,-b*.23,Y-21,0,Y-29,b*.23,Y-21,b*.7,Y-7,b,Y-11,b*.84,Y,-b*.84,Y)
-}
-for(let k of [-1,1]){dot(k*w*.62,t-22,4,red);glow(g,k*w*.62,t-22,14,'#ff4500aa')}
-}
-box(-1,-n*38-38,2,20,gold);dot(0,-n*38-38,3,gold)
-})}
-function pine(x,y,h){evergreen(x,y,h,true)}
-if(scene<5){
-blocks(scene===4?129:48,10,'#273052','#bba4ae')
-if(scene===1){
-blocks(48,3,ink,gold)
-at(0,L,u,()=>{box(0,-26,W/u,26,'#932c23');box(0,-29,W/u,4,gold);for(let i=0;i<W/u;i+=15)dot(i,-17,3,red)})
-for(let k of [.08,.43,.62,.93])palace(W*k,L-24*u,u*.7,1)
-palace(.25*W,L-21*u,1.32*u,3);palace(.77*W,L-24*u,u,2)
-}
-if(scene===2){
-for(let i=0;i<W;i+=6*u)dot(i,L-11*u,(13+R()*16)*u,'#0b2429')
-at(.29*W,L,u,()=>{
-poly('#15291d',-106,0,-75,-15,67,-16,104,0)
-for(let i=0;i<3;i++){
-let w=94-i*19,y=-10-i*29
-poly('#764431',w/2,y+1,w/2+16,y-4,w/2+16,y-32,w/2,y-27);box(-w/2,y-27,w,28,'#ce965b');box(-w/2-5,y-30,w+10,5,gold)
-for(let j=-1;j<=1;j++){let x=j*w/3.4;dot(x,y-15,6,ink);box(x-6,y-15,12,14,ink)}
-}
-poly('#76442a',-36,-99,-14,-110,0,-121,14,-110,36,-99)
-box(-9,-124,18,13,gold);poly(ink,-18,-124,0,-136,18,-124)
-})
-at(W*.68,L,u,()=>{for(let i=0;i<330;i+=3){let y=-13-24*Math.sin(Math.PI*i/330);box(i,y,4,6,red);box(i,y-11,4,2,red);if(i%12===0)box(i,y-12,2,13,red);if(i%54===0)box(i,y,6,-y,'#ae341f')}})
-}
-if(scene===3){
-blocks(77,6,'#101732','#7cacda')
-at(W*.77,L,u,()=>{for(let i=-3;i<=3;i++){let h=[127,187,238,287,260,208,154][i+3];tower(i*10,11,h,ink,ice);box(i*10,-h,1.8,h,i%2?'#45ccff':'#e0c5ff');box(i*10,-h,10,3,ice)}box(4,-349,2,66,ice);dot(5,-350,2,red)})
-at(W*.21,L,u,()=>{for(let i=0;i<183;i+=4){let w=17+13*Math.sin(i/64);box(-w,-i,w*2,5,ink);box(-w,-i,w*2,1,'#65c4ed')}poly('#172744',-21,-179,12,-215,21,-179);box(0,-145,56,6,ice);box(0,-139,48,3,ink)})
-}
-if(scene===4){
-blocks(123,20,'#111936','#c9d5ea')
-at(.25*W,L,u,()=>{for(let i=0;i<5;i++){let w=87-i*17,h=[136,165,223,246,266][i];tower(-w/2,w,h,ink,gold);box(-w/2,-h,w,3,ice);for(let j=-w/2;j<w/2;j+=7)box(j,-h,1,22,ice)}box(-2,-324,4,60,ice);dot(0,-325,2,red)})
-at(W*.79,L,u,()=>{poly(ink,-31,0,-17,-245,18,-245,35,0);for(let i=0;i<236;i+=5)box(-29+i*.05,-i,59-i*.1,1,'#7b9ed1');line(-31,0,18,-245,ice);box(-1,-307,2,64,ice)})
-blocks(55,10,ink,gold)
-}
-for(let i=0;i<W;i+=4+R()*11)dot(i,L-2,1+R(),R()<.55?gold:ice)
-}else{
-landscape();
-if(scene===5){
-for(let i=0;i<90;i++)pine(R()*W,L,(30+R()*57)*u)
-for(let i=0;i<14;i++)at(i*W/13,L,u*(.48+R()*.58),()=>{
-poly('#251927',40,0,65,-5,65,-51,40,-44);poly('#8698b2',0,-78,29,-85,73,-51,48,-42);box(-40,-44,80,44,'#421f29');for(let a=-42;a<0;a+=5)box(-40,a,80,1,'#9a654a');poly('#512833',-48,-42,0,-78,48,-42)
-line(-50,-42,0,-80,'#e1eaff',8);line(0,-80,50,-42,'#e1eaff',8)
-for(let j of [-24,0,24]){box(j-6,-31,12,19,gold);box(j,-31,1,19,ink);glow(g,j,-23,24,'#ff922766')}
-})
-box(0,L-4,W,5,'#adc7e6')
-}}
-}
+notice.onclick=place.onchange=loadScene
+try{place.value=localStorage.getItem('fwScene')||'0';if(place.selectedIndex<0)place.value='0'}catch{}
+view.onchange=()=>resize(true)
+sat.oninput=()=>{document.getElementById('strength').textContent=sat.value+'%';resize(true)}
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focusMode')}}
+document.onfullscreenchange=()=>{full.title=full.ariaLabel=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'}
 let flakes=Array.from({length:260},()=>[R(),R(),R()])
 function weather(time){
-mc.globalAlpha=1
-if(scene===5){mc.fillStyle='#e6f5ff';for(let [x,y,z] of flakes){mc.globalAlpha=.35+z*.6;mc.beginPath();mc.arc((x*W+23*Math.sin(time*.0006+y*16)+W)%W,(y*H+time*(.025+z*.06))%H,.6+z*1.7,0,T);mc.fill()}}
-if(scene===6){
-let t=time*.00037
-for(let j=0;j<2;j++){
-let grad=mc.createLinearGradient(0,0,0,H*.32)
-grad.addColorStop(0,j?'#80ffea':'#39ffa6');grad.addColorStop(.22,j?'#4687ff99':'#00ffbaaa');grad.addColorStop(1,'#813bff00')
-mc.fillStyle=grad
-for(let x=0;x<W;x+=3){
-let k=x/W,y=H*(.33+j*.085+.079*Math.sin(k*7+t+j)+.036*Math.cos(k*16-t*.7)+.015*Math.sin(k*27+t))
-mc.globalAlpha=(.35+.17*Math.sin(k*55+t)+.06*Math.cos(x*.39+t))* (j?.55:1)
-mc.setTransform(mc.canvas.width/W,0,.16,-mc.canvas.height/H,x*mc.canvas.width/W,y*mc.canvas.height/H)
-mc.fillRect(0,0,3.2,H*.32)
+mc.fillStyle='#e6f5ff';for(let [x,y,z] of flakes){mc.globalAlpha=.35+z*.6;mc.beginPath();mc.arc((x*W+23*Math.sin(time*.0006+y*16)+W)%W,(y*H+time*(.025+z*.06))%H,.6+z*1.7,0,T);mc.fill()}}
+function paintPhoto(){
+ let w=photo.naturalWidth,h=photo.naturalHeight
+ let dw=W*view.value,dh=dw*h/w,dx=(W-dw)/2
+ let dy=H*[.61,.66,.64,.78,.68,.68,.67][scene]-dh*[.47,.45,.42,.65,.45,.33,.59][scene]
+ if(scene===5)dy=H*.35-dh*.15
+ if(scene===3)dy=Math.max(dy,H*.16-dh*.105)
+ g.fillStyle="#040617";g.fillRect(0,0,W,H)
+ g.save()
+ g.filter='saturate('+sat.value+'%) contrast(108%) brightness(94%)'
+ if(dy>0)g.drawImage(photo,0,0,w,1,dx,0,dw,dy+1)
+ g.drawImage(photo,dx,dy,dw,dh)
+ if(dy+dh<H){g.drawImage(photo,0,h-1,w,1,dx,dy+dh-1,dw,H-dy-dh+1)}
+ g.restore()
+ let fade=g.createLinearGradient(0,0,0,H)
+ for(let [pos,col] of [[0,'#020518fa'],[Math.max(.28,dy/H),'#03061b99'],[Math.max(.62,dy/H+.12),'#03031712'],[1,'#010315cd']])fade.addColorStop(Math.min(1,pos),col)
+ g.fillStyle=fade;g.fillRect(0,0,W,H)
+ if(dy+dh<H){let edge=dy+dh,base=g.createLinearGradient(0,edge-35,0,edge+26);base.addColorStop(0,"#03051a00");base.addColorStop(1,"#03051a");g.fillStyle=base;g.fillRect(0,edge-35,W,H)}
+ let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
+ horizon=[]
+ for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
+ mask.lineTo(W,0);mask.closePath()
 }
-mc.setTransform(mc.canvas.width/W,0,0,mc.canvas.height/H,0,0)
-}}
-mc.globalAlpha=1
+function ceiling(x){
+ for(let i=1;i<horizon.length;i++){
+ let [a,b]=horizon[i-1],[d,e]=horizon[i]
+ if(d>=x)return b+(e-b)*(x-a)/(d-a||1)}
+ return H*.7
 }
-
 function resize(keep){
 W=innerWidth;H=innerHeight;L=H*.79;D=Math.min(W*.65,H);let d=Math.min(devicePixelRatio,2)
 for(let a of [sky,bg]){a.width=W*d;a.height=H*d;a.getContext('2d').scale(d,d)}
-if(photo){paintPhoto()}else{let grad=g.createLinearGradient(0,0,0,H);['#040619', ['#10133b','#291834','#102543','#16113d','#101939','#26385b','#062332'][scene],['#342961','#783643','#236274','#573578','#404485','#55729a','#10515e'][scene],['#c06a87','#ff9950','#e5b984','#f4899e','#efa779','#ced9fa','#4bb49e'][scene],scene===6?'#0e414c':'#171739','#050719'].forEach((v,i)=>grad.addColorStop([0,.37,.62,.79,.82,1][i],v));g.fillStyle=grad;g.fillRect(0,0,W,H)
-for(let i=0;i<W;i++){g.fillStyle='rgba(224,229,255,'+R()*.8+')';g.fillRect(R()*W,R()*L,1.4,1.4)}
-atmosphere()
-if(scene)scenery();else {landscape();for(let i=0;i<W*.13;i++){let x=R()*W,y=L-R()*8;glow(g,x,y,6,'#ffb04d66');g.fillStyle='#ffdb90';g.fillRect(x,y,2,1.5)}}
-shoreline()}
+if(photo)paintPhoto();else{g.fillStyle='#06091d';g.fillRect(0,0,W,H)}
 if(keep===true){draw(0);return}shows=[];if(!live){launch(.48,.32,39,1.74,.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09){
@@ -339,16 +162,16 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({x:x*W,y:y*H,h:chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>28)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);c.globalCompositeOperation='lighter';c.lineCap='round'
-for(let s of shows){s.t+=dt;let {x,y,h,p}=s,u=s.t-1
-if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(W/2-x)*.36*(1-a),Y=y+(L-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
+for(let s of shows){s.t+=dt;let {x,y,h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
+if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(W/2-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
 glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
 if(u<.25)glow(c,x,y,45,'#fff1be')
 for(let [vx,vy,life,color] of p){if(u>life)continue
 let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
-shows=shows.filter(s=>s.t<3.7)}
+c.restore();shows=shows.filter(s=>s.t<3.7)}
 function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{live=!live;run.textContent=live?'■　Stop':'▶　Run';if(live){shows=[];launch(.5,.31);next=1/speed.value;start()}}
@@ -363,7 +186,7 @@ return {x:R()*(W+D*.24),y:R()*.26*H,age:initial?R():0,duration:1.6+R()*2.7,len:D
 density.oninput=()=>{document.getElementById('count').textContent=density.value+' vệt';while(stars.length<+density.value)stars.push(spawn(true));stars.length=+density.value}
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(!photo||scene===5)weather(now);if(!photo)shimmer(now)
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo&&scene===5)weather(now);mc.save();mc.clip(mask)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel,y=s.y+s.dy*a*s.travel
@@ -375,7 +198,7 @@ mc.strokeStyle=grad;mc.lineWidth=s.light*1.7;mc.beginPath();mc.moveTo(tx,ty);mc.
 glow(mc,x,y,5*s.light,'rgba('+s.color+',.95)')
 mc.fillStyle='#fff';mc.beginPath();mc.arc(x,y,s.light*1.4,0,T);mc.fill()
 }
-requestAnimationFrame(shower)}
+mc.restore();requestAnimationFrame(shower)}
 loadScene();resetSky();addEventListener('resize',resetSky);requestAnimationFrame(shower)
 </script></html>
 
