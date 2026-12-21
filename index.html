@@ -12,14 +12,20 @@ body{margin:0;background:#06091d;color:white;font:15px system-ui;overflow:hidden
 #palette [aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 #options small{margin:4px 0 0;display:flex;justify-content:space-between}
 @media(max-width:590px){header{font-size:16px;gap:5px;inset:3% 3% auto}header b{display:none}header button{padding:10px;font-size:12px}aside{top:11%;right:3%}}
-header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff;margin:0}#meteorLabel{margin-top:18px}#place{margin-left:auto;color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 13px;cursor:pointer}#tune{margin-left:0}#place option{background:#14152a}@media(max-width:740px){header{font-size:0;gap:4px;left:2%;right:2%}header b{display:none}#place{margin:0;min-width:0;flex:1;padding:9px 4px;font-size:12px}header button{padding:10px 7px;font-size:12px}}#loading{position:fixed;top:15%;left:50%;transform:translateX(-50%);z-index:2;font-size:12px}#expand{font-size:21px;padding:6px 12px} @media(max-width:580px){#expand{font-size:18px;padding:5px 8px}header button{font-size:11px;padding:9px 5px}} .focusMode header>*:not(#expand),.focusMode aside,.focusMode footer{display:none}.focusMode #expand{margin-left:auto}</style>
+header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff;margin:0}#meteorLabel{margin-top:18px}#place{margin-left:auto;color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 13px;cursor:pointer}#tune{margin-left:0}#place option{background:#14152a}@media(max-width:740px){header{font-size:0;gap:4px;left:2%;right:2%}header b{display:none}#place{margin:0;min-width:0;flex:1;padding:9px 4px;font-size:12px}header button{padding:10px 7px;font-size:12px}}#loading{position:fixed;top:15%;left:50%;transform:translateX(-50%);z-index:2;font-size:12px}#expand{font-size:21px;padding:6px 12px} @media(max-width:580px){#expand{font-size:18px;padding:5px 8px}header button{font-size:11px;padding:9px 5px}} .focusMode header>*:not(#expand),.focusMode aside,.focusMode footer{display:none}.focusMode #expand{margin-left:auto}
+#watchSky{position:fixed;bottom:5%;right:4%;z-index:3;background:#080d22ad;color:#edf3ff;font-weight:500;font-size:13px;padding:10px 15px}
+.watching header,.watching footer,.watching #watchSky,.watching #options,.watching #panel:has(#player:empty){display:none}
+.watching #sky{cursor:default}
+#hint{position:fixed;bottom:7%;text-align:center;left:0;right:0;pointer-events:none;font-size:13px;opacity:0;transition:opacity .45s;text-shadow:0 1px 5px black}
+@media(max-width:650px){#watchSky{bottom:1%;right:50%;transform:translateX(50%);padding:6px 13px}footer{bottom:8%}}
+</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options">
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
 <input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc YouTube</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
-<footer><button id="run">▶　Run</button>Chạm vào bầu trời để bắn thêm pháo hoa</footer>
+<button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Chạm vào bầu trời để bắn thêm pháo hoa</footer>
 <aside hidden id="panel"><details open id="songs"><summary>Danh sách nhạc</summary><div id="list"></div><form><section><input required placeholder="Dán link YouTube" aria-label="Link YouTube"><button style="flex:none">Thêm</button></section></form></details><div id="player"></div></aside>
 <script>
 if(location.origin==='http://localhost:18764' && 'serviceWorker' in navigator){
@@ -106,6 +112,57 @@ document.onfullscreenchange=()=>{full.title=full.ariaLabel=document.fullscreenEl
 let flakes=Array.from({length:260},()=>[R(),R(),R()])
 function weather(time){
 mc.fillStyle='#e6f5ff';for(let [x,y,z] of flakes){mc.globalAlpha=.35+z*.6;mc.beginPath();mc.arc((x*W+23*Math.sin(time*.0006+y*16)+W)%W,(y*H+time*(.025+z*.06))%H,.6+z*1.7,0,T);mc.fill()}}
+
+const glints=[]
+function nightSky(){
+ let seed=12763
+ function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ const size=Math.min(1.4,Math.max(.78,Math.sqrt(W*H/920000)))
+ const arc=x=>H*(.105+.47*(x-.63)**2-.11*(x-.63))
+ const altitude=x=>Math.max(0,Math.min(H*.67,ceiling(x)-4,scene===2?H*.43:H))
+ g.save();g.clip(mask);g.globalCompositeOperation='lighter'
+ g.globalAlpha=.48
+ glow(g,W*.65,0,W*.62,'#162e63')
+ glow(g,W*.17,H*.08,W*.42,'#261945')
+ const noise=Float32Array.from({length:16384},random)
+ function cloud(x,y){
+ let a=Math.floor(x),b=Math.floor(y),k=a+128*b
+ let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v)
+ return (noise[k&16383]*(1-u)+noise[(k+1)&16383]*u)*(1-v)+(noise[(k+128)&16383]*(1-u)+noise[(k+129)&16383]*u)*v
+ }
+ let dust=document.createElement('canvas'),s=Math.min(1,980/W),w=dust.width=Math.ceil(W*s),hh=dust.height=Math.ceil(H*s*.64),pen=dust.getContext('2d'),pix=pen.createImageData(w,hh)
+ for(let i=0;i<w;i++){
+ let x=i/w,mid=arc(x)/H,top=altitude(x*W)/H
+ for(let j=0;j<hh;j++){
+ let y=j/s/H,d=y-mid,k=(j*w+i)*4
+ if(Math.abs(d)>.25||y>=top)continue
+ let a=x*10,b=d*13,n=0
+ for(let f=1;f<=32;f*=2)n+=(cloud(a*f,b*f)-.5)/Math.pow(f,.67)
+ let v=(d+.048*n)/.086,rift=Math.exp(-Math.pow((d+.032*n)/.016,2))
+ let lum=Math.exp(-v*v)*(.53+n*.58+random()*.19)*(1-.78*rift)*Math.min(1,(top-y)*6)*(1-.54*x)
+ pix.data[k]=lum*55;pix.data[k+1]=lum*59;pix.data[k+2]=lum*99;pix.data[k+3]=255
+ }}
+ pen.putImageData(pix,0,0);g.globalAlpha=.76;g.drawImage(dust,0,0,W,H*.64)
+ glints.length=0
+ let count=Math.max(1100,Math.min(5100,W*H/370))
+ for(let i=0;i<count;i++){
+ let x=random()*W,y=i<count*.47?random()*H*.62:arc(x/W)+(random()+random()+random()-1.5)*H*.135
+ let upper=altitude(x),fade=Math.min(1,(upper-y)/(.24*H),(.56-y/H)*3.8)
+ if(y<0||fade<=0)continue
+ let rank=random()**8,r=(.28+.84*rank)*size,alpha=fade*(.24+.66*rank+random()*.16)
+ let color=['#adcfff','#dfeeff','#fff4d9','#bfd7ff','#ffffff'][Math.floor(random()*5)]
+ g.fillStyle=color;g.globalAlpha=alpha;g.beginPath();g.arc(x,y,r,0,T);g.fill()
+ if(rank>.7){g.globalAlpha=alpha*.4;glow(g,x,y,5*r,color);glints.push({x,y,r,color,alpha,phase:random()*T,rate:.65+random()*1.5})}
+ if(rank>.965){g.globalAlpha=.4*alpha;g.fillRect(x-.3,y-4*r,.6,8*r);g.fillRect(x-3*r,y-.3,6*r,.6)}
+ }
+ g.restore()
+}
+function twinkle(now){
+ for(let a of glints){
+ mc.globalAlpha=a.alpha*(.28+.26*Math.sin(now*.001*a.rate+a.phase))
+ mc.fillStyle=a.color;mc.beginPath();mc.arc(a.x,a.y,a.r*1.12,0,T);mc.fill()
+ }
+}
 function paintPhoto(){
  let w=photo.naturalWidth,h=photo.naturalHeight
  let dw=W*view.value,dh=dw*h/w,dx=(W-dw)/2
@@ -134,7 +191,7 @@ function paintPhoto(){
  g.fillStyle=veil;g.fillRect(0,dy-1,W,end-dy+2)
  }
  let fade=g.createLinearGradient(0,0,0,H)
- for(let [pos,col] of [[0,'#020518ec'],[.32,'#03061b66'],[.65,'#03031712'],[1,'#010315cd']])fade.addColorStop(pos,col)
+ for(let [pos,col] of [[0,'#050a21ca'],[.32,'#03061b66'],[.65,'#03031712'],[1,'#010315cd']])fade.addColorStop(pos,col)
  g.fillStyle=fade;g.fillRect(0,0,W,H)
  if(bottom<H){
  const base=g.createLinearGradient(0,bottom-dh*.15,0,bottom-1)
@@ -144,7 +201,7 @@ function paintPhoto(){
  let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
  horizon=[]
  for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
- mask.lineTo(W,0);mask.closePath()
+ mask.lineTo(W,0);mask.closePath();nightSky()
 }
 function ceiling(x){
  for(let i=1;i<horizon.length;i++){
@@ -156,7 +213,7 @@ function resize(keep){
 W=innerWidth;H=innerHeight;L=H*.79;D=Math.min(W*.65,H);let d=Math.min(devicePixelRatio,2)
 for(let a of [sky,bg]){a.width=W*d;a.height=H*d;a.getContext('2d').scale(d,d)}
 if(photo)paintPhoto();else{g.fillStyle='#06091d';g.fillRect(0,0,W,H)}
-if(keep===true){draw(0);return}shows=[];if(!live){launch(.48,.32,39,1.74,.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(keep===true){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(.48,.32,39,1.74,.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09){
 let mode=kind.selectedIndex
@@ -193,7 +250,18 @@ c.restore();shows=shows.filter(s=>s.t<3.7)}
 function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{live=!live;run.textContent=live?'■　Stop':'▶　Run';if(live){shows=[];launch(.5,.31);next=1/speed.value;start()}}
-sky.onclick=e=>{if(!last)shows=[];launch(e.clientX/W,Math.min(.7,e.clientY/H));start()}
+let hintTimer
+function leaveSky(){
+ document.body.classList.remove('watching')
+ clearTimeout(hintTimer);hint.style.opacity=0
+}
+watchSky.onclick=()=>{
+ document.body.classList.add('watching')
+ if(!live){shows=[];draw(0)}
+ hint.style.opacity=1;hintTimer=setTimeout(()=>hint.style.opacity=0,2600)
+}
+addEventListener('keydown',e=>{if(e.key==='Escape')leaveSky()})
+sky.onclick=e=>{if(document.body.classList.contains('watching')){leaveSky();return}if(!last)shows=[];launch(e.clientX/W,Math.min(.7,e.clientY/H));start()}
 speed.oninput();onresize=resize;resize()
 const meteorCanvas=document.getElementById('meteors'),mc=meteorCanvas.getContext('2d'),density=document.getElementById('density')
 let stars=[],stamp=0
@@ -204,7 +272,7 @@ return {x:R()*(W+D*.24),y:R()*.26*H,age:initial?R():0,duration:1.6+R()*2.7,len:D
 density.oninput=()=>{document.getElementById('count').textContent=density.value+' vệt';while(stars.length<+density.value)stars.push(spawn(true));stars.length=+density.value}
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo&&scene===5)weather(now);mc.save();mc.clip(mask)
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo&&scene===5)weather(now);mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel,y=s.y+s.dy*a*s.travel
