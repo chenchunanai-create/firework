@@ -42,7 +42,23 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 #wishStatus{position:fixed;z-index:6;left:50%;bottom:16%;pointer-events:none;font-size:14px}#wishStatus:empty{display:none}
 .watching #wishOpen,.flying #wishOpen,.flying header,.flying footer,.flying aside,.flying #watchSky,.flying #hint{display:none!important}
 @media(max-width:650px){#wishOpen,#watchSky{bottom:max(1%,env(safe-area-inset-bottom));transform:none;padding:7px 12px;font-size:12px}#watchSky{right:5%}#wishOpen{left:5%}}
-#moodSelect{color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 10px;cursor:pointer}#moodSelect option{background:#14152a}@media(max-width:940px){header{font-size:0;gap:5px;left:2%;right:2%}header b{display:none}#place,#moodSelect{font-size:12px;min-width:0;padding:9px 5px}#place{margin-left:0;flex:1}}@media(max-width:540px){header{top:2%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}#place{grid-row:1;grid-column:1/3;width:100%}#moodSelect{grid-row:2;grid-column:1}#expand{grid-row:1;grid-column:3}#tune{grid-row:2;grid-column:2;width:100%}#music{grid-row:2;grid-column:3}aside{top:calc(2% + 88px)}#loading{top:21%}}</style>
+#moodSelect{color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 10px;cursor:pointer}#moodSelect option{background:#14152a}@media(max-width:940px){header{font-size:0;gap:5px;left:2%;right:2%}header b{display:none}#place,#moodSelect{font-size:12px;min-width:0;padding:9px 5px}#place{margin-left:0;flex:1}}@media(max-width:540px){header{top:2%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}#place{grid-row:1;grid-column:1/3;width:100%}#moodSelect{grid-row:2;grid-column:1}#expand{grid-row:1;grid-column:3}#tune{grid-row:2;grid-column:2;width:100%}#music{grid-row:2;grid-column:3}aside{top:calc(2% + 88px)}#loading{top:21%}}#studioOpen,#endFilm{position:fixed;z-index:3;bottom:calc(5% + 52px);right:4%;padding:10px 15px;background:#10142cde;font-size:13px}
+#endFilm{top:12%;bottom:auto;background:#741e36ed;font-variant-numeric:tabular-nums}
+#studio{color:#fff;background:radial-gradient(ellipse at top right,#412e49,transparent 62%),#111329;border:1px solid #ffffff40;border-radius:22px;width:min(410px,92vw);box-sizing:border-box;max-height:90dvh;padding:24px;box-shadow:0 18px 80px #0009}
+#studio::backdrop{background:#05061790;backdrop-filter:blur(5px)}
+#studioTitle{margin:0;font-size:23px}#exitFilm{position:absolute;right:13px;top:13px;font-size:22px;border:0;padding:3px 10px}
+#filmPlace{color:#ffcc97;margin:4px 0 18px}#studio p{color:#ced2e8;font-size:13px;line-height:1.5;margin:10px 0}#studio #filmNote{color:#ffcf92}
+.filmRow{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0}
+#filmLength{margin-left:auto;padding:7px;background:#252940;color:white;border-radius:10px;font:inherit}
+#tabFilm{width:17px;height:17px;flex:none;accent-color:#ffc288;margin:0}
+#makeFilm,#saveFilm{display:block;text-align:center;width:100%;box-sizing:border-box;background:linear-gradient(110deg,#ffe0a0,#ffa27d);color:#29162c}
+#studio button:disabled{opacity:.5;cursor:default}#clipLabel{font-size:13px;margin-bottom:5px;color:#dcdaf5}#playFilm{width:100%;max-height:31vh;background:#040414;border-radius:14px;margin-bottom:8px}
+.linkPiece{border-top:1px solid #ffffff30;padding-top:15px;margin-top:17px}.linkPiece strong{padding:0}.linkPiece .filmRow{margin-bottom:0}
+#sceneURL{background:#05071a94;color:#dddffb;border:1px solid #ffffff3b;font-size:14px}#copyFilm{background:#48415f}
+.watching #studioOpen,.flying #studioOpen,.filming #studioOpen,.filming header,.filming footer,.filming aside,.filming #wishOpen,.filming #watchSky,.filming #hint{display:none!important}
+@media(max-width:650px){#studioOpen{bottom:max(1%,env(safe-area-inset-bottom));font-size:11px;padding:8px 6px;right:50%;transform:translateX(50%)}#watchSky{right:2%}#wishOpen{left:2%}#endFilm{top:3%}}
+@media(max-width:365px){#watchSky,#wishOpen{font-size:11px;padding:7px 5px}#studioOpen{font-size:10px}}
+</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><label id="mapLabel">Hiệu ứng khung cảnh<input id="mapMotion" type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#ffbd88"></label>
 <div id="duskPanel" hidden>
@@ -107,6 +123,26 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 <div id="wishCard" dir="auto"></div>
 </div>
 <div id="wishStatus" role="status"></div>
+
+<button id="studioOpen">◉　Quay &amp; chia sẻ</button>
+<button hidden id="endFilm">■　Dừng quay · 00:00</button>
+<dialog id="studio" aria-labelledby="studioTitle">
+<button id="exitFilm" aria-label="Đóng cửa sổ quay">×</button>
+<h2 id="studioTitle">Quay &amp; chia sẻ</h2>
+<div id="filmPlace"></div>
+<div id="resultFilm" hidden>
+<div id="clipLabel"></div><video id="playFilm" controls playsinline></video>
+<a id="saveFilm" download>Tải video</a>
+</div>
+<div class="filmRow"><label for="filmLength">Thời lượng</label><select id="filmLength"><option value="15">15 giây</option><option value="30" selected>30 giây</option><option value="60">1 phút</option><option value="180">3 phút</option></select></div>
+<label class="filmRow"><input id="tabFilm" type="checkbox">Quay tab, gồm giao diện và âm thanh tab</label>
+<p id="filmHelp"></p>
+<button id="makeFilm">●　Bắt đầu quay</button>
+<p role="status" id="filmNote"></p>
+<div class="linkPiece"><strong>Chia sẻ khung cảnh</strong>
+<p>Ai có link cũng mở được cảnh và thiết lập pháo. Link không chứa video, nhạc hay lời ước.</p>
+<div class="filmRow"><input id="sceneURL" readonly aria-label="Link khung cảnh"><button id="copyFilm">Sao chép</button></div></div>
+</dialog>
 
 <script>
 if(location.origin==='http://localhost:18764' && 'serviceWorker' in navigator){
@@ -424,14 +460,14 @@ function loadScene(){
  document.getElementById('duskPanel').hidden=id!==2
  document.getElementById('meteorLabel').hidden=density.hidden=id===2||id===14||atmosphere==='lonely'
  statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
- try{localStorage.setItem('fwScene',id)}catch{}
+ if(!returnShow)try{localStorage.setItem('fwScene',id)}catch{};returnShow=false
  resize(true);if(atmosphere&&!live&&!floating&&!document.body.classList.contains("watching"))previewBurst()
  }
  if(cache.has(id))return ready(cache.get(id))
- const img=new Image();img.referrerPolicy='no-referrer'
+ const img=new Image();img.referrerPolicy='no-referrer';if([0,1,5,8,11,12,13].includes(id))img.crossOrigin='anonymous'
  img.onload=async()=>{try{await img.decode()}catch{}if(!img.naturalWidth)return fail()
  if(key!==requestId)return;if(cache.size>=6)cache.delete(cache.keys().next().value);cache.set(id,img);ready(img)}
- img.onerror=fail;img.src=photos[id][id===5?1:0]
+ img.onerror=()=>{if(key!==requestId)return;if(img.crossOrigin){img.onerror=fail;img.removeAttribute('crossorigin');img.src=photos[id][id===5?1:0]}else fail()};img.src=photos[id][id===5?1:0]
  setTimeout(()=>{if(photo!==img&&key===requestId)fail()},12000)
 }
 notice.onclick=place.onchange=loadScene
@@ -1042,7 +1078,7 @@ watchSky.onclick=()=>{
  hint.style.opacity=1;hintTimer=setTimeout(()=>hint.style.opacity=0,2600)
 }
 addEventListener('keydown',e=>{if(e.key==='Escape')leaveSky()})
-sky.onclick=e=>{if(floating)return;if(document.body.classList.contains('watching')){leaveSky();return}if(!last)shows=[];launch(e.clientX/W,Math.min(.7,e.clientY/H));start()}
+sky.onclick=e=>{if(floating||document.body.classList.contains("filming"))return;if(document.body.classList.contains('watching')){leaveSky();return}if(!last)shows=[];launch(e.clientX/W,Math.min(.7,e.clientY/H));start()}
 speed.oninput();onresize=resize;resize()
 const meteorCanvas=document.getElementById('meteors'),mc=meteorCanvas.getContext('2d'),density=document.getElementById('density')
 let stars=[],stamp=0
@@ -1072,6 +1108,152 @@ glow(mc,x,y,5*s.light,'rgba('+s.color+',.95)')
 mc.fillStyle='#fff';mc.beginPath();mc.arc(x,y,s.light*1.4,0,T);mc.fill()
 }
 mc.restore();requestAnimationFrame(shower)}
-loadScene();resetSky();addEventListener('resize',resetSky);requestAnimationFrame(shower)
+const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFilm'),filmNote=byBeat('filmNote'),endFilm=byBeat('endFilm'),playFilm=byBeat('playFilm'),sceneURL=byBeat('sceneURL')
+let busyFilm=false,filmURL='',returnShow=false
+function shareURL(){
+ const url=new URL(location.href)
+ url.search='?v=13'
+ url.hash=new URLSearchParams({map:place.value,mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
+ return url.href
+}
+function readShow(){
+ const q=new URLSearchParams(location.hash.slice(1))
+ function valid(k,max){
+  const raw=q.get(k)
+  return raw!==null&&/^\d+$/.test(raw)&&+raw<=max
+ }
+ if(!valid('map',place.options.length-1))return
+ returnShow=true
+ priorMood=[+place.value,chosen,kind.selectedIndex,+speed.value]
+ place.value=q.get('map')*1
+ atmosphere='';moodSelect.value='';if(Object.hasOwn(presets,q.get('mood'))){atmosphere=q.get('mood');moodSelect.value=atmosphere}
+ if(valid('shape',kind.options.length-1))kind.selectedIndex=+q.get('shape')
+ if(valid('color',colors.length-1)){
+  chosen=+q.get('color');tone.textContent=palette.children[chosen].title
+  Array.from(palette.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===chosen))
+ }
+ if([...view.options].some(o=>o.value===q.get('zoom')))view.value=q.get('zoom')
+ for(const [el,k] of [[speed,'rate'],[sat,'sat'],[density,'stars'],[clock,'time']]){
+  if(q.has(k)&&Number.isFinite(+q.get(k)))el.value=q.get(k)
+ }
+ if(valid('fx',1))mapMotion.checked=q.get('fx')==='1'
+ if(valid('wind',1))breeze.checked=q.get('wind')==='1'
+ speed.oninput();updateTime();byBeat('strength').textContent=sat.value+'%'
+}
+function canFilm(){
+ try{const probe=document.createElement('canvas')
+ probe.width=probe.height=1;const pen=probe.getContext('2d');pen.drawImage(sky,0,0,1,1);pen.getImageData(0,0,1,1)
+ return !!probe.captureStream}catch{return false}
+}
+function filmHelp(){
+ const direct=!tabFilm.checked
+ byBeat('filmHelp').textContent=direct?'Quay riêng khung cảnh và pháo hoa. Nhạc từ máy đang phát được ghi nếu trình duyệt hỗ trợ. Muốn thu âm thanh khác, chọn quay tab.':'Chọn đúng tab Firework trong Chrome và bật chia sẻ âm thanh tab nếu muốn. Nút dừng cũng sẽ xuất hiện trong video.'
+ makeFilm.disabled=busyFilm||!photo||!notice.hidden||!window.MediaRecorder||(!direct&&!navigator.mediaDevices?.getDisplayMedia)
+ if(!busyFilm&&makeFilm.disabled)filmNote.textContent=!photo||!notice.hidden?'Chờ tải xong ảnh rồi mở lại.':'Trình duyệt này chưa hỗ trợ chế độ quay đã chọn. Thử mở bằng Chrome trên máy tính.'
+}
+function openStudio(){
+ if(busyFilm)return
+ opts.hidden=true;panel.hidden=true
+ byBeat('filmPlace').textContent=place.selectedOptions[0].textContent+(atmosphere?' · '+moodSelect.selectedOptions[0].textContent:'')
+ const required=!canFilm()
+ tabFilm.checked=required;tabFilm.disabled=required
+ sceneURL.value=shareURL();filmNote.textContent='';byBeat('copyFilm').textContent='Sao chép'
+ filmHelp();studio.showModal()
+}
+byBeat('studioOpen').onclick=openStudio
+tabFilm.onchange=()=>{filmNote.textContent='';filmHelp()}
+byBeat('exitFilm').onclick=()=>studio.close()
+studio.onclose=()=>playFilm.pause()
+byBeat('copyFilm').onclick=async()=>{
+ sceneURL.value=shareURL()
+ try{await navigator.clipboard.writeText(sceneURL.value);byBeat('copyFilm').textContent='Đã chép ✓'}
+ catch{sceneURL.select();filmNote.textContent='Link đã được chọn. Nhấn Ctrl+C để sao chép.'}
+}
+makeFilm.onclick=async()=>{
+ if(busyFilm)return
+ const recordingName=byBeat('filmPlace').textContent
+ const useTab=tabFilm.checked,seconds=+byBeat('filmLength').value
+ let stream,recorder,raf,timer,began,stopped=false,ownsRun=false,acSource,failed=false
+ const chunks=[]
+ busyFilm=true;makeFilm.disabled=true;playFilm.pause();filmNote.textContent=''
+ function clean(){
+  cancelAnimationFrame(raf);clearInterval(timer)
+  if(acSource)lakeAudio.master.disconnect(acSource)
+  if(stream)stream.getTracks().forEach(t=>t.stop())
+  if(ownsRun){transport(false);clearSparks()}
+  endFilm.hidden=true;document.body.classList.remove('filming')
+  busyFilm=false;makeFilm.disabled=false
+ }
+ function finish(){
+  if(stopped)return
+  stopped=true
+  if(recorder&&recorder.state!=='inactive')recorder.stop()
+ }
+ try{
+  if(useTab){
+   stream=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser',frameRate:30},audio:true,preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude',monitorTypeSurfaces:'exclude'})
+   const vt=stream.getVideoTracks()[0]
+   if(vt.getSettings().displaySurface!=='browser')throw Error('tab')
+   vt.onended=finish
+  }else{
+   const screen=document.createElement('canvas'),scale=Math.min(1,1920/Math.max(sky.width,sky.height),1080/Math.min(sky.width,sky.height))
+   const w=screen.width=Math.max(2,2*Math.round(sky.width*scale/2)),h=screen.height=Math.max(2,2*Math.round(sky.height*scale/2))
+   const ctx=screen.getContext('2d',{alpha:false})
+   let prev=-100
+   function capture(now){
+    if(now-prev>=31){
+     prev=now
+     const ratio=Math.min(w/sky.width,h/sky.height),sw=sky.width*ratio,sh=sky.height*ratio
+     ctx.globalCompositeOperation='source-over';ctx.fillStyle='#080a18';ctx.fillRect(0,0,w,h)
+     ctx.drawImage(sky,(w-sw)/2,(h-sh)/2,sw,sh)
+     ctx.globalCompositeOperation='screen';ctx.drawImage(meteorCanvas,(w-sw)/2,(h-sh)/2,sw,sh)
+    }
+    raf=requestAnimationFrame(capture)
+   }
+   capture(performance.now());stream=screen.captureStream(30)
+   if(!track.paused&&track.captureStream){
+    try{const a=track.captureStream().getAudioTracks()[0];if(a)stream.addTrack(a)}catch{}
+   }
+   if(!stream.getAudioTracks().length&&soundOn&&lakeAudio){
+    acSource=lakeAudio.ac.createMediaStreamDestination();lakeAudio.master.connect(acSource)
+    stream.addTrack(acSource.stream.getAudioTracks()[0])
+   }
+  }
+  const mimeType=['video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m))
+  recorder=new MediaRecorder(stream,{...(mimeType?{mimeType}:{}),videoBitsPerSecond:5500000})
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+  recorder.onerror=()=>{failed=true;finish()}
+  recorder.onstop=()=>{
+   const hasAudio=stream.getAudioTracks().length>0
+   clean();openStudio()
+   if(!chunks.length||failed){filmNote.textContent='Không ghi được video. Thử lại hoặc đổi chế độ quay.';return}
+   const type=recorder.mimeType||chunks[0].type,ext=type.includes('mp4')?'mp4':'webm'
+   if(filmURL)URL.revokeObjectURL(filmURL)
+   const blob=new Blob(chunks,{type})
+   filmURL=URL.createObjectURL(blob);playFilm.src=filmURL;byBeat('clipLabel').textContent='Bản quay gần nhất · '+recordingName
+   const link=byBeat('saveFilm');link.href=filmURL;link.download='Firework-'+Date.now()+'.'+ext
+   link.textContent='↓ Tải video '+ext.toUpperCase()+' · '+(blob.size/1048576).toFixed(1)+' MB'
+   byBeat('resultFilm').hidden=false
+   filmNote.textContent=(hasAudio?'Có kênh âm thanh. ':'Video không tiếng. ')+'Tải về trước khi quay lại hoặc đóng trang.'
+   studio.scrollTop=0
+  }
+  studio.close();document.body.classList.add('filming')
+  if(!live){ownsRun=true;shows=[];transport(true)}
+  recorder.start(500);began=performance.now()
+  endFilm.hidden=false;endFilm.onclick=finish
+  function tick(){
+   let t=Math.floor((performance.now()-began)/1000)
+   endFilm.textContent='■　Dừng quay · '+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+   if(t>=seconds)finish()
+  }
+  timer=setInterval(tick,200);tick()
+ }catch(err){
+  stopped=true;clean()
+  if(!studio.open)openStudio()
+  filmNote.textContent=err.message==='tab'?'Chỉ chọn tab Firework, không chọn cửa sổ hoặc toàn màn hình.':err.name==='NotAllowedError'?'Đã hủy hoặc chưa được cấp quyền quay tab.':'Không thể bắt đầu quay. Hãy thử trên Chrome máy tính.'
+ }
+}
+
+addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();addEventListener('resize',resetSky);requestAnimationFrame(shower)
 </script></html>
 
