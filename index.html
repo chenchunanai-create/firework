@@ -42,7 +42,7 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 #wishStatus{position:fixed;z-index:6;left:50%;bottom:16%;pointer-events:none;font-size:14px}#wishStatus:empty{display:none}
 .watching #wishOpen,.flying #wishOpen,.flying header,.flying footer,.flying aside,.flying #watchSky,.flying #hint{display:none!important}
 @media(max-width:650px){#wishOpen,#watchSky{bottom:max(1%,env(safe-area-inset-bottom));transform:none;padding:7px 12px;font-size:12px}#watchSky{right:5%}#wishOpen{left:5%}}
-</style>
+#moodSelect{color:white;background:#14152ae6;border:1px solid #ffffff40;border-radius:28px;font:600 14px system-ui;padding:11px 10px;cursor:pointer}#moodSelect option{background:#14152a}@media(max-width:940px){header{font-size:0;gap:5px;left:2%;right:2%}header b{display:none}#place,#moodSelect{font-size:12px;min-width:0;padding:9px 5px}#place{margin-left:0;flex:1}}@media(max-width:540px){header{top:2%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}#place{grid-row:1;grid-column:1/3;width:100%}#moodSelect{grid-row:2;grid-column:1}#expand{grid-row:1;grid-column:3}#tune{grid-row:2;grid-column:2;width:100%}#music{grid-row:2;grid-column:3}aside{top:calc(2% + 88px)}#loading{top:21%}}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><label id="mapLabel">Hiệu ứng khung cảnh<input id="mapMotion" type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#ffbd88"></label>
 <div id="duskPanel" hidden>
@@ -59,7 +59,7 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Chạm vào bầu trời để bắn thêm pháo hoa</footer>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
@@ -327,6 +327,92 @@ const contours=[
 [0,45,53,43,101,47,133,34,159,23,171,24,204,39,224,39,260,31,323,24,400,14],
 [0,81,51,83,100,78,120,80,177,98,200,104,226,96,244,92,266,84,282,88,298,78,341,80,400,75]]
 const cache=new Map()
+photos.push(...[["https://s3-ap-northeast-1.amazonaws.com/thegate/2024/03/07/12/21/48/kyoto-famous-beautiful-cherryblossom-is-lit-up-viewing-spot-popular-hanami-spot-kiyomizudera-temple.jpg"],["https://cdnimg.co/7841ac0f-7ea2-41e6-bee1-97eab6fd59b5/2140baa1-183b-4ae3-96dc-8b1c1f0db5b9/at-what-time-does-the-eiffel-tower-light-up-eiffel-tower.jpg"],["https://wallpaper.forfun.com/fetch/70/70fb9b6d921a27b584cd33f89179eb9b.jpeg"],["https://silveranttattoo.com/public_folder/files_upload/202506/1749266436-da-lat-by-nightjpg.webp"],["https://trungphamphotos.com/cdn/shop/articles/Hoi_An_night_4M.jpg?v=1670579792"],["https://wanderon-images.gumlet.io/blogs/new/2024/04/how-glowing-beaches-of-vaadhoo-island-in-maldives-created.png"],["https://images.prismic.io/visiticeland/13eed82e-ff5b-4f56-95aa-88323a583a67_Kirkjufell_Northern%20Lights_3000.jpg?auto=compress%2Cformat&fit=max&h=1746&ixlib=gatsbyFP&w=2619"],["https://pub-ff5b8854bdbd440ebfb945d56cb7c1fb.r2.dev/destinations/santorini.jpg"]])
+contours.push(...[[0,75,42,75,83,66,144,60,176,63,242,63,260,69,265,53,290,45,301,39,306,17,310,39,328,47,351,52,350,68,400,66],[0,26,26,26,64,48,44,88,26,109,192,107,201,98,210,75,217,18,222,18,229,74,242,102,301,100,400,100],[0,38,62,51,92,61,129,62,147,67,174,71,228,75,241,71,253,59,277,54,323,53,345,47,400,45],[0,40,58,26,147,31,169,41,206,25,267,31,336,40,400,39],[0,55,52,54,95,41,137,51,167,46,192,58,234,47,266,38,322,33,400,44],[0,30,43,43,81,42,103,55,149,59,178,66,179,74,400,74],[0,76,93,81,190,84,222,78,253,59,269,71,328,84,400,84],[0,50,47,49,88,47,138,45,194,49,242,43,273,33,328,33,347,21,400,13]])
+const moodSelect=document.getElementById('moodSelect')
+const presets={
+ chill:[12,4,4,.5],romantic:[8,3,2,1],lonely:[9,2,4,.5],festival:[11,6,0,4],healing:[13,4,3,.5]
+}
+let atmosphere='',priorMood
+function moodSettings(arr){
+ const [id,col,shape,rate]=arr
+ kind.selectedIndex=shape;speed.value=rate;speed.oninput()
+ chosen=col;tone.textContent=palette.children[col].title
+ Array.from(palette.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===col))
+ place.value=id;loadScene()
+}
+moodSelect.onchange=()=>{
+ if(!atmosphere)priorMood=[+place.value,chosen,kind.selectedIndex,+speed.value]
+ atmosphere=moodSelect.value
+ moodSettings(presets[atmosphere]||priorMood)
+}
+function destination(t,m){
+ const {dx,dy,dw,dh}=m
+ c.save()
+ c.translate(dx,dy);c.scale(dw/360,dh/180)
+ const w=360,h=180
+ if(scene===7){
+  for(let i=0;i<48;i++){
+   const z=.4+(i%7)*.12
+   c.save();c.translate((i*97+Math.sin(i+t)*6+t*5)%372-6,(i*47+t*9*z)%194-7)
+   c.rotate(i+t*.8);c.fillStyle=i%3?'#ffd0df':'#fff0ef';c.globalAlpha=.72
+   c.beginPath();c.ellipse(0,0,z*1.6,z*(.6+.35*Math.sin(t*2+i)),0,0,T);c.fill();c.restore()
+  }
+ }
+ if(scene===8){
+  for(let i=0;i<58;i++){
+   const y=24+(i*37)%87,spread=1+.000019*(y-16)**3
+   pointLight(198+(i%2?1:-1)*spread*(.55+.4*Math.sin(i)),y,2.6,'#ffe381',Math.max(0,Math.sin(t*3+i*45))**10)
+  }
+ }
+ if(scene===9){
+  const x=166+Math.sin(t*.08)*21,y=123+Math.sin(t*.35)*1.5
+  c.translate(x,y);c.rotate(.045*Math.sin(t*1.3))
+  c.fillStyle='#120f23';c.beginPath();c.moveTo(-14,-3);c.quadraticCurveTo(0,1,14,-4);c.quadraticCurveTo(2,6,-14,-3);c.fill()
+  c.fillRect(-8,-6,11,5);pointLight(8,-3,4,'#ffc366',1);shimmer(8,2,12,t,'#ffb967',.8)
+ }
+ if(scene===10){
+  const pos=t*2%360;c.globalAlpha=.42
+  for(let x of [pos-360,pos])c.drawImage(mistMap,x,54,360,72)
+  for(let i=0;i<52;i++)pointLight((i*113)%360,123+i*71%44,2,'#ffce78',.5+.42*Math.sin(t+i))
+ }
+ if(scene===11){
+  for(let i=0;i<21;i++){
+   const x=131+(i*37+t*2.8)%80,y=137+(i*23%13)+Math.sin(t+i)*.9
+   const z=(y-118)/31
+   c.globalAlpha=.86;c.fillStyle=i%2?'#fc5261':'#ff9b32'
+   c.beginPath();c.ellipse(x,y,3*z,1.45*z,0,0,T);c.fill()
+   pointLight(x,y-z,6*z,'#ffbd56',.92);shimmer(x,y+1,8*z,t,'#ffb64e',.7)
+  }
+ }
+ if(scene===12){
+  for(let i=0;i<460;i++){
+   const y=86+(i*29.13%66),x=135+(y-86)*.59+Math.sin(y*.23+t*.56)*13+(i*79%42)
+   pointLight(x,y,1.45,'#00eaff',Math.max(0,Math.sin(i+t*1.7))**4*.76)
+  }
+ }
+ if(scene===14){
+  for(let i=0;i<16;i++)shimmer(61+Math.sin(i*77)*17,70+i*2,9,t,'#ffc277',.56)
+ }
+ c.restore()
+ if(scene===13)aurora(t)
+}
+function moodLayer(t){
+ if(!atmosphere||!photo)return
+ c.save()
+ c.fillStyle=({chill:'#0283a315',romantic:'#ff627820',lonely:'#07172d59',festival:'#ff81100a',healing:'#0abc9020'})[atmosphere]
+ c.fillRect(0,0,W,H)
+ if(atmosphere==='lonely'&&mapMotion.checked){
+  c.strokeStyle='#c6e7ff5c';c.lineWidth=.75;c.beginPath()
+  for(let i=0;i<235;i++){
+   const y=(i*311.7+t*(260+i%7*40))%(H+40)-20,x=(i*127.3+W-y*.13)%W
+   c.moveTo(x,y);c.lineTo(x-1.6,y+12)
+  }
+  c.stroke()
+ }
+ c.restore()
+}
+
 function loadScene(){
  const id=+place.value,key=++requestId
  notice.textContent='Đang tải ảnh…';notice.hidden=false;notice.disabled=true
@@ -336,17 +422,17 @@ function loadScene(){
  photo=img;scene=id;notice.hidden=true
  playingTime=false;updateTime();if(id!==2)soundState(false)
  document.getElementById('duskPanel').hidden=id!==2
- document.getElementById('meteorLabel').hidden=density.hidden=id===2
+ document.getElementById('meteorLabel').hidden=density.hidden=id===2||id===14||atmosphere==='lonely'
  statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
  try{localStorage.setItem('fwScene',id)}catch{}
- resize(true)
+ resize(true);if(atmosphere&&!live&&!floating&&!document.body.classList.contains("watching"))previewBurst()
  }
  if(cache.has(id))return ready(cache.get(id))
  const img=new Image();img.referrerPolicy='no-referrer'
  img.onload=async()=>{try{await img.decode()}catch{}if(!img.naturalWidth)return fail()
- cache.set(id,img);ready(img)}
+ if(key!==requestId)return;if(cache.size>=6)cache.delete(cache.keys().next().value);cache.set(id,img);ready(img)}
  img.onerror=fail;img.src=photos[id][id===5?1:0]
- setTimeout(()=>{if(photo!==img)fail()},12000)
+ setTimeout(()=>{if(photo!==img&&key===requestId)fail()},12000)
 }
 notice.onclick=place.onchange=loadScene
 try{place.value=localStorage.getItem('fwScene')||'0';if(place.selectedIndex<0)place.value='0'}catch{}
@@ -447,6 +533,13 @@ function scenic(t){
  const m=frameMap
  if(!m||scene===2||!mapMotion.checked)return
  c.save()
+ if(scene>=7){
+  if(scene===13||scene===12){
+   const edge=m.dy+m.dh*(scene===13?.57:.49)
+   if(edge<H){lakeLine=edge;reflections(c,t*1000)}
+  }
+  destination(t,m);c.restore();return
+ }
  if(scene===6)aurora(t)
  if([0,3,4,6].includes(scene)&&m.water<H){
   c.save()
@@ -745,20 +838,28 @@ function paintPhoto(){
  canopy=null;nightPlate=null;branchBuffer=null
  let w=photo.naturalWidth,h=photo.naturalHeight
  let dw=W*view.value,dh=dw*h/w,dx=(W-dw)/2
- if(scene!==2&&dh<H*.54){
+ if(scene<7&&scene!==2&&dh<H*.54){
   dh=H*.54;dw=dh*w/h;dx=(W-dw)/2
  }
- let dy=H*[.61,.66,.64,.78,.68,.68,.67][scene]-dh*[.47,.45,.42,.65,.45,.33,.59][scene]
+ let dy=scene>=7?0:H*[.61,.66,.64,.78,.68,.68,.67][scene]-dh*[.47,.45,.42,.65,.45,.33,.59][scene]
  if(scene===2){
    dw=Math.max(W,H*w/h)*view.value
    dh=dw*h/w;dx=(W-dw)/2;dy=Math.min(0,H*.71-dh*.655);lakeLine=dy+dh*.655
+ }
+ if(scene>=7){
+   const target=scene===14?1:scene===11?.9:.8
+   dw=Math.max(W,H*target*w/h)*view.value;dh=dw*h/w;dx=Math.max(W-dw,Math.min(0,W*.5-dw*[.73,.55,.5,.5,.5,.5,.59,.41][scene-7]))
+   dy=Math.max(H-dh,Math.min(H*.22,H*.59-dh*.43))
+   if(scene===14)dy=(H-dh)*.22
+   if(scene===11)dy=Math.min(H*.115,H*.87-dh*.79)
+   if(scene===10&&!mistMap)mistMap=makeClouds()
  }
  if(scene===5)dy=H*.35-dh*.15
  if(scene===3)dy=Math.max(dy,H*.16-dh*.105)
 
  // Keep the photograph at its natural aspect ratio. Blend edges into a night sky.
  document.getElementById('mapLabel').hidden=scene===2
- frameMap=scene===2?null:mapFrame(dx,dy,dw,dh)
+ frameMap=scene>=7?{dx,dy,dw,dh}:scene===2?null:mapFrame(dx,dy,dw,dh)
  if(frameMap&&[0,3,4,6].includes(scene)){
   const lift=Math.max(0,frameMap.water-H*(scene===3?.85:.82))
   dy-=lift;frameMap.dy-=lift;frameMap.water-=lift
@@ -784,7 +885,7 @@ function paintPhoto(){
  leaf.globalCompositeOperation='lighten'
  leaf.drawImage(bg,0,0)
  }else{
- const skyColors=['#37235a','#253358','#783e52','#0b3473','#133d7d','#253e63','#08535f']
+ const skyColors=['#37235a','#253358','#783e52','#0b3473','#133d7d','#253e63','#08535f','#284888','#164275','#263873','#552b65','#171631','#18192c','#195456','#bb8994']
  const skyFill=g.createLinearGradient(0,0,0,Math.max(1,dy+dh*.25))
  skyFill.addColorStop(0,'#030718')
  skyFill.addColorStop(Math.max(0,dy)/(Math.max(1,dy+dh*.25)),'#101730')
@@ -795,7 +896,7 @@ function paintPhoto(){
  g.filter='saturate('+sat.value+'%) contrast(108%) brightness(94%)'
  g.drawImage(photo,dx,dy,dw,dh)
  g.restore()
- if(dy>0){
+ if(dy>0&&scene!==14){
  const end=dy+Math.min(dh*(scene===2?.29:scene===3?.10:.18),H*.2)
  const veil=g.createLinearGradient(0,dy-1,0,end)
  veil.addColorStop(0,'#101730');veil.addColorStop(.08,'#101730ff')
@@ -803,7 +904,7 @@ function paintPhoto(){
  g.fillStyle=veil;g.fillRect(0,dy-1,W,end-dy+2)
  }
  let fade=g.createLinearGradient(0,0,0,H)
- for(let [pos,col] of [[0,'#050a21ca'],[.32,'#03061b66'],[.65,'#03031712'],[1,'#010315cd']])fade.addColorStop(pos,col)
+ for(let [pos,col] of [[0,scene===14?'#30172966':'#050a21ca'],[.32,'#03061b66'],[.65,'#03031712'],[1,'#010315cd']])fade.addColorStop(pos,col)
  g.fillStyle=fade;g.fillRect(0,0,W,H)
  }
  if(bottom<H){
@@ -814,7 +915,7 @@ function paintPhoto(){
  let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
  horizon=[]
  for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
- mask.lineTo(W,0);mask.closePath();if(scene===2)glints.length=0;else nightSky()
+ mask.lineTo(W,0);mask.closePath();if(scene===2||scene===14)glints.length=0;else if(atmosphere!=='lonely')nightSky()
 }
 function ceiling(x){
  for(let i=1;i<horizon.length;i++){
@@ -850,7 +951,7 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>28)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let {x,y,h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
 if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(W/2-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
 glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
@@ -957,7 +1058,7 @@ let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(scene=
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  if(scene===5)weather(now)
 }
-mc.save();mc.clip(mask);twinkle(now)
+if(scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel,y=s.y+s.dy*a*s.travel
