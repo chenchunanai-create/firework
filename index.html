@@ -94,7 +94,7 @@ function loadScene(){
  const img=new Image();img.referrerPolicy='no-referrer'
  img.onload=async()=>{try{await img.decode()}catch{}if(!img.naturalWidth)return fail()
  cache.set(id,img);ready(img)}
- img.onerror=fail;img.src=photos[id][0]
+ img.onerror=fail;img.src=photos[id][id===5?1:0]
  setTimeout(()=>{if(photo!==img)fail()},12000)
 }
 notice.onclick=place.onchange=loadScene
