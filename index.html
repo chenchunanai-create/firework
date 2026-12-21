@@ -19,10 +19,15 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 #hint{position:fixed;bottom:7%;text-align:center;left:0;right:0;pointer-events:none;font-size:13px;opacity:0;transition:opacity .45s;text-shadow:0 1px 5px black}
 @media(max-width:650px){#watchSky{bottom:1%;right:50%;transform:translateX(50%);padding:6px 13px}footer{bottom:8%}}
 #duskPanel{border-bottom:1px solid #ffffff25;margin-bottom:16px;padding-bottom:14px}#hour{color:#ffd294;font-variant-numeric:tabular-nums}#autoTime{margin-top:12px;width:100%;padding:8px;background:#50415d}#options{z-index:4;overflow-x:hidden}#options input{box-sizing:border-box;max-width:100%}#options #palette{gap:5px;margin-inline:0}#options #palette button{width:min(30px,10%);height:auto;aspect-ratio:1}#options [hidden]{display:none!important}#options #meteorLabel{margin-top:18px}
-</style>
+#soundBtn{width:100%;margin:2px 0 15px;background:#33324a}#soundBtn[aria-pressed=true]{background:#245754}#volumeLake{width:100%;margin:0 0 18px}#breeze,#volumeLake{accent-color:#ffbd88}#breeze{width:18px;height:18px}#volumeText{color:#ffd294}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options">
 <div id="duskPanel" hidden>
+<label>Gió lay lá và mây trôi<input type="checkbox" id="breeze"></label>
+<button id="soundBtn" aria-pressed="false">♫  Bật tiếng gió và nước</button>
+<label for="volumeLake">Âm lượng <output id="volumeText">35%</output></label>
+<input type="range" id="volumeLake" min="0" max="100" value="35">
+
 <label for="clock">Thời gian <output id="hour">17:30</output></label>
 <input id="clock" type="range" min="0" max="100" step="any" value="0" style="width:100%;accent-color:#ffc38c;margin:0">
 <small><span>Hoàng hôn</span><span>Đêm</span></small>
@@ -99,7 +104,7 @@ function loadScene(){
  function ready(img){
  if(key!==requestId)return
  photo=img;scene=id;notice.hidden=true
- playingTime=false;updateTime()
+ playingTime=false;updateTime();if(id!==2)soundState(false)
  document.getElementById('duskPanel').hidden=id!==2
  document.getElementById('meteorLabel').hidden=density.hidden=id===2
  statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
@@ -228,6 +233,97 @@ function dusk(now){
  c.save();c.globalAlpha=f*f*(3-2*f);c.drawImage(nightPlate,0,0,W,H);c.restore()
 }
 
+let landscape,cloudSheet,branchBuffer
+const breeze=document.getElementById('breeze'),soundBtn=document.getElementById('soundBtn'),volumeLake=document.getElementById('volumeLake')
+breeze.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches
+function makeClouds(){
+ const sheet=document.createElement('canvas')
+ sheet.width=1024;sheet.height=220
+ const pen=sheet.getContext('2d'),pixels=pen.createImageData(1024,220)
+ let seed=731,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const grid=Float32Array.from({length:65536},rand)
+ function noise(x,y,n){
+  let X=Math.floor(x),Y=Math.floor(y),a=x-X,b=y-Y
+  a*=a*(3-2*a);b*=b*(3-2*b)
+  const line=j=>grid[(j*256+(X%n))&65535]*(1-a)+grid[(j*256+((X+1)%n))&65535]*a
+  return line(Y)*(1-b)+line(Y+1)*b
+ }
+ for(let j=0;j<220;j++)for(let i=0;i<1024;i++){
+  let v=0,y=j/220,x=i/1024
+  for(let n=8;n<=256;n*=2)v+=(noise(x*n,y*n*.78,n)-.5)*(8/n)**.74
+  const k=(j*1024+i)*4
+  pixels.data[k]=255;pixels.data[k+1]=222;pixels.data[k+2]=199
+  pixels.data[k+3]=Math.max(0,v-.045)*440*Math.sin(y*Math.PI)**1.25
+ }
+ pen.putImageData(pixels,0,0);return sheet
+}
+function drift(now){
+ if(!breeze.checked||!cloudSheet)return
+ const {dy,dh}=landscape
+ c.save();c.clip(mask)
+ const w=Math.max(W,dh*1.25),x=(now*.009)%w
+ c.globalAlpha=.61-.34*clock.value/100
+ for(let offset of [x-w,x])c.drawImage(cloudSheet,offset,dy,w,dh*.32)
+ c.restore()
+}
+function sway(now){
+ if(!breeze.checked||!branchBuffer)return
+ const t=now*.001
+ const bottom=branchBuffer.height
+ if(!bottom)return
+ const p=branchBuffer.getContext('2d'),w=sky.width
+ p.drawImage(sky,0,0,w,bottom,0,0,w,bottom)
+ c.save();c.resetTransform()
+ const gust=Math.sin(t*1.26)+.46*Math.sin(t*2.1+.8)+.23*Math.sin(t*3.79)
+ for(let y=0;y<bottom;y+=3){
+  const k=y/bottom,offset=Math.sin(Math.PI*k)**2*(gust+.46*Math.sin(k*6-t*2))*Math.min(6,w*.0036)
+  const h=Math.min(3,bottom-y)
+  c.drawImage(branchBuffer,0,y,w,h,offset,y,w,h)
+ }
+ c.restore()
+}
+let lakeAudio=null
+function makeAudio(){
+ const ac=new AudioContext(),master=ac.createGain()
+ master.gain.value=0;master.connect(ac.destination)
+ const buf=ac.createBuffer(1,ac.sampleRate*9,ac.sampleRate)
+ const data=buf.getChannelData(0)
+ for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1
+ function band(freq,q,level,rate,pan){
+  const src=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain(),lfo=ac.createOscillator(),depth=ac.createGain(),stereo=ac.createStereoPanner()
+  src.buffer=buf;src.loop=true;filter.type='bandpass';filter.frequency.value=freq;filter.Q.value=q
+  gain.gain.value=level;lfo.frequency.value=rate;depth.gain.value=level*.56;stereo.pan.value=pan
+  lfo.connect(depth).connect(gain.gain);src.connect(filter).connect(gain).connect(stereo).connect(master)
+  lfo.start();src.start(0,Math.random()*8)
+ }
+ band(340,.84,.38,.083,-.24);band(810,1.2,.15,.13,.3)
+ band(2300,1.4,.046,.37,-.52);band(1650,1.1,.07,.28,.52)
+ return {ac,master}
+}
+let soundOn=false,sleepAudio
+function gainLake(){
+ if(!lakeAudio)return
+ const {ac,master}=lakeAudio
+ const audible=soundOn&&scene===2&&!document.hidden&&+volumeLake.value>0
+ clearTimeout(sleepAudio)
+ if(audible&&ac.state==='suspended')ac.resume()
+ master.gain.setTargetAtTime(audible?+volumeLake.value*.007:0,ac.currentTime,.13)
+ if(!audible)sleepAudio=setTimeout(()=>ac.suspend(),850)
+}
+volumeLake.oninput=()=>{document.getElementById('volumeText').textContent=volumeLake.value+'%';gainLake()}
+function soundState(on){
+ soundOn=on;soundBtn.setAttribute('aria-pressed',String(on))
+ soundBtn.textContent=on?'Ⅱ  Tắt tiếng gió và nước':'♫  Bật tiếng gió và nước'
+ gainLake()
+}
+soundBtn.onclick=async()=>{
+ try{
+  if(!lakeAudio)lakeAudio=makeAudio()
+  await lakeAudio.ac.resume();soundState(scene===2&&!soundOn)
+ }catch{soundBtn.textContent='Thử bật lại âm thanh'}
+}
+document.addEventListener('visibilitychange',gainLake)
+
 let lakeLine=0
 function reflections(ctx,now){
  const depth=H-lakeLine
@@ -261,7 +357,7 @@ function reflections(ctx,now){
  ctx.restore()
 }
 function ripples(ctx,now){
- dusk(now)
+ dusk(now);drift(now)
  if(lakeLine>=H)return
  const t=now*.001, scale=bg.width/W,sy=bg.height/H
  for(let y=lakeLine;y<H;y+=2){
@@ -277,7 +373,7 @@ function ripples(ctx,now){
 
 let canopy
 function paintPhoto(){
- canopy=null;nightPlate=null
+ canopy=null;nightPlate=null;branchBuffer=null
  let w=photo.naturalWidth,h=photo.naturalHeight
  let dw=W*view.value,dh=dw*h/w,dx=(W-dw)/2
  let dy=H*[.61,.66,.64,.78,.68,.68,.67][scene]-dh*[.47,.45,.42,.65,.45,.33,.59][scene]
@@ -296,6 +392,10 @@ function paintPhoto(){
  g.drawImage(photo,dx,dy,dw,dh)
  g.restore()
  // A bright sky passes the sparks through, dark leaves retain their original color.
+ landscape={dy,dh}
+ if(!cloudSheet)cloudSheet=makeClouds()
+ branchBuffer=document.createElement('canvas')
+ branchBuffer.width=bg.width;branchBuffer.height=Math.max(0,Math.floor((dy+dh*.27)*bg.height/H))
  nightView(dx,dy,dw,dh)
  canopy=document.createElement('canvas')
  canopy.width=bg.width;canopy.height=bg.height
@@ -381,8 +481,8 @@ for(let [vx,vy,life,color] of p){if(u>life)continue
 let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
-if(canopy&&shows.length){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
-c.restore();if(scene===2)reflections(c,performance.now());shows=shows.filter(s=>s.t<3.7)}
+if(canopy&&(shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
+c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
 function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{live=!live;run.textContent=live?'■　Stop':'▶　Run';if(live){shows=[];launch(.5,.31);next=1/speed.value;start()}}
