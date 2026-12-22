@@ -58,7 +58,7 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 .watching #studioOpen,.flying #studioOpen,.filming #studioOpen,.filming header,.filming footer,.filming aside,.filming #wishOpen,.filming #watchSky,.filming #hint{display:none!important}
 @media(max-width:650px){#studioOpen{bottom:max(1%,env(safe-area-inset-bottom));font-size:11px;padding:8px 6px;right:50%;transform:translateX(50%)}#watchSky{right:2%}#wishOpen{left:2%}#endFilm{top:3%}}
 @media(max-width:365px){#watchSky,#wishOpen{font-size:11px;padding:7px 5px}#studioOpen{font-size:10px}}
-</style>
+#ytPrefs{margin:12px 0;padding:12px;border-radius:15px;background:#ffffff0a;border:1px solid #ffffff1f;font-size:13px}#ytMode{font:inherit;margin-left:8px;border-radius:9px;border:1px solid #ffffff40;background:#252943;color:white;padding:7px;max-width:100%}#ytAdvice{font-size:12px;line-height:1.5;color:#d6d8ea;margin:9px 0}#ytPrefs a{display:inline-block;color:#ffce99;border:0;padding:3px 0;font-size:12px;background:none}#player strong{overflow-wrap:anywhere}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><label id="mapLabel">Hiệu ứng khung cảnh<input id="mapMotion" type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#ffbd88"></label>
 <div id="duskPanel" hidden>
@@ -82,9 +82,19 @@ header,aside,footer{z-index:2}#density{width:100%;padding:0;accent-color:#a7cfff
 <div class="beatRow"><button id="demoBeat">▶ Nghe thử</button><button id="chooseBeat">Chọn file nhạc</button></div>
 <input hidden type="file" accept="audio/*" id="beatFile">
 <div id="localTrack" hidden><section><strong id="trackName"></strong><button id="closeBeat" style="flex:none;margin-left:auto">Đóng</button></section><audio id="beatAudio" controls preload="auto"></audio></div>
-<div id="beatNote" role="status">Chọn nhạc trên máy để tự dò nhịp. File chỉ được xử lý trên thiết bị này.</div>
+<div id="beatNote" role="status">Nghe không quảng cáo bằng file trên máy. Nhạc được xử lý ngay trên thiết bị.</div>
 </div>
 <div id="tapBox" hidden><div class="beatRow"><button id="tapBeat">Gõ theo nhịp</button><output id="tempo"></output></div><div class="beatRow"><input id="tempoRange" aria-label="Nhịp mỗi phút" type="range" min="50" max="200" value="120"></div></div>
+<div id="ytPrefs">
+<label for="ytMode">Phát YouTube</label>
+<select id="ytMode">
+<option value="embed">Trong Firework</option>
+<option value="direct">Trên YouTube ↗</option>
+<option value="private">Nhúng riêng tư</option>
+</select>
+<p id="ytAdvice"></p>
+<a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer">Kiểm tra YouTube Premium ↗</a>
+</div>
 <details open id="songs"><summary>Danh sách YouTube</summary><div id="list"></div><form><section><input required placeholder="Dán link YouTube" aria-label="Link YouTube"><button style="flex:none">Thêm</button></section></form></details><div id="player"></div></aside>
 <button id="wishOpen">✧　Điều ước</button>
 <dialog id="wishBox" aria-labelledby="wishTitle">
@@ -336,11 +346,49 @@ function beatTick(s,dt){
  }
 }
 
+const ytMode=byBeat('ytMode'),ytAdvice=byBeat('ytAdvice')
+function ytInfo(){
+ ytAdvice.textContent={
+ direct:'Để dùng Premium, mở bằng trình duyệt đã đăng nhập đúng tài khoản. Chọn bài rồi quay lại Firework để ngắm pháo hoa.',
+ embed:'Đăng nhập YouTube Premium trong cùng trình duyệt. Nếu YouTube không nhận tài khoản, bạn vẫn có thể gặp quảng cáo.',
+ private:'Trình phát riêng tư có thể không nhận Premium và vẫn có quảng cáo.'
+ }[ytMode.value]
+}
+try{const saved=localStorage.getItem('fwPlayMode');if(['embed','private','direct'].includes(saved))ytMode.value=saved}catch{}
+ytInfo()
+function closeYouTube(){
+ chooseSource('');noteBeat.textContent='Chọn file nhạc hoặc video YouTube.'
+}
+ytMode.onchange=()=>{
+ if(sourceBeat==='yt')closeYouTube()
+ try{localStorage.setItem('fwPlayMode',ytMode.value)}catch{}
+ ytInfo()
+}
 function add(id,title,artist){
-let s=document.createElement('section')
-s.innerHTML='<button>▷　'+title+'<small>'+artist+'</small></button><a target="_blank" rel="noopener" title="Mở YouTube" href="https://youtu.be/'+id+'">↗</a>'
-s.firstChild.onclick=()=>{youtubeBeat(id);songs.open=false;panel.scrollTop=0;player.innerHTML='<section><strong>'+title+'</strong>'+s.lastChild.outerHTML+'<button style="flex:none;margin-left:auto">Dừng</button></section><iframe referrerpolicy="strict-origin-when-cross-origin" title="YouTube" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1"></iframe>';player.querySelector('button').onclick=()=>{chooseSource('');noteBeat.textContent='Chọn file nhạc hoặc video YouTube.'}}
-list.append(s)}
+ const s=document.createElement('section'),pick=document.createElement('button'),artistText=document.createElement('small'),external=document.createElement('a')
+ external.href='https://www.youtube.com/watch?v='+id
+ external.target='_blank';external.rel='noopener noreferrer';external.title='Mở trên YouTube';external.textContent='↗'
+ pick.textContent='▷　'+title;artistText.textContent=artist;pick.append(artistText)
+ s.append(pick,external);list.append(s)
+ function playHere(direct){
+  youtubeBeat(id);songs.open=false;panel.scrollTop=0
+  const row=document.createElement('section'),caption=document.createElement('strong'),close=document.createElement('button')
+  caption.textContent=title;close.style.cssText='flex:none;margin-left:auto';close.textContent=direct?'Đóng':'Dừng'
+  close.onclick=closeYouTube
+  row.append(caption,external.cloneNode(true),close);player.append(row)
+  if(direct){
+   noteBeat.textContent='Phát ở tab YouTube. Nếu tab chưa mở, nhấn ↗. Gõ theo nhạc để bắn pháo. Dừng nhạc tại tab YouTube.'
+   return
+  }
+  const frame=document.createElement('iframe')
+  frame.referrerPolicy='strict-origin-when-cross-origin';frame.title='YouTube'
+  frame.allow='autoplay; encrypted-media; fullscreen'
+  frame.src=(ytMode.value==='private'?'https://www.youtube-nocookie.com':'https://www.youtube.com')+'/embed/'+id+'?autoplay=1&playsinline=1'
+  player.append(frame)
+ }
+ external.onclick=()=>playHere(true)
+ pick.onclick=()=>{if(ytMode.value==='direct')external.click();else playHere(false)}
+}
 add('QGJuMBdaqIw','Firework','Katy Perry')
 add('VPRjCeoBqrI','A Sky Full of Stars','Coldplay')
 add('UtF6Jej8yb4','The Nights','Avicii')
@@ -1112,7 +1160,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=13'
+ url.search='?v=13.1'
  url.hash=new URLSearchParams({map:place.value,mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
