@@ -312,7 +312,7 @@ body footer{bottom:max(20px,4vh,env(safe-area-inset-bottom))}
 #fxLevel{min-width:50px;accent-color:#ffbb89;padding:0}#fxRead{width:42px;color:#ffd09d;text-align:right}
 @media(max-width:740px){body header{display:flex;gap:5px;left:2.5%;right:2.5%;font-size:0}body header #place{margin-left:0;flex:1;min-width:0;max-width:none;padding-inline:6px}body header #earthOpen{flex:none;width:38px;margin-left:0}body header #music,body header #tune,body header #expand{padding:0 8px}body aside{top:67px}#fwDock #run{width:108px}body #rmOpen.active{bottom:calc(86px + env(safe-area-inset-bottom))}#fwDock :is(#fxPower,#fwMore){width:46px;padding:0}#fwMore span,#fxPower:after{display:none}}
 @media(max-width:390px){body header #tune,body header #music{font-size:0;width:35px;padding:0}body header #tune:before{content:'✧';font-size:21px}body header #music:before{content:'♫';font-size:17px}}
-</style>
+html,body{height:100%;overflow:clip;overscroll-behavior:none}body header,body footer{position:fixed}#fwTools{bottom:max(92px,calc(4vh + 72px),calc(env(safe-area-inset-bottom) + 72px))}#fwDock #fwMore{white-space:nowrap}#fwDock #fwMore svg{flex:none}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
 <div class="cosRow"><button id="cosTitle" aria-expanded="false"><svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="15" cy="15" r="9"/><ellipse cx="15" cy="15" rx="15" ry="4" transform="rotate(-30 15 15)"/><path d="M4 3v6M1 6h6M24 21v6m-3-3h6"/></svg>Dải Ngân Hà <span>⌄</span></button><button id="cosOn" aria-pressed="false" aria-label="Bật Dải Ngân Hà">Bật</button></div>
@@ -1794,7 +1794,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=22&rev=4'
+ url.search='?v=22&rev=5'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -3084,7 +3084,7 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=4#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=5#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 
 var fwBurstSound
