@@ -290,7 +290,7 @@ header #place{margin-left:0}
 #rmBox input{box-sizing:border-box;display:block;width:100%;border-radius:13px;background:#05081f99;border:1px solid #ffffff32;padding:12px;color:white;font:14px system-ui;margin:10px 0}#rmBox input::placeholder{color:#a8adc5}#rmBox p{color:#c5c9df;font:13px/1.5 system-ui;margin:12px 0}#rmEntry p:last-child{font-size:11px;margin-bottom:0}#rmInfo{font-size:13px;color:#ffdb9e;margin:8px 0 13px;overflow-wrap:anywhere}#rmInfo:empty{display:none}
 #rmLog{max-height:min(24dvh,190px);overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}#rmLog div{padding:6px 9px;margin:4px 0;border-radius:10px;background:#ffffff09}#rmLog b{color:#ffce93}#rmFloat{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}#rmFloat div{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);text-align:center;font:600 clamp(16px,2vw,25px) system-ui;color:#ffe5a8;text-shadow:0 0 10px #ff9130,0 2px 6px #040323;overflow-wrap:anywhere;width:min(75vw,540px);animation:rmFly 7s ease-out forwards}@keyframes rmFly{0%{opacity:0}12%,73%{opacity:1}100%{opacity:0;bottom:76%}}
 @media(max-width:940px){#rmOpen{left:2.4%;bottom:calc(4% + 152px)}}@media(max-width:720px){#rmOpen{bottom:calc(157px + env(safe-area-inset-bottom));padding:9px}#rmOpen span{display:none}#rmBox{left:3%;top:14px;max-height:calc(100dvh - 28px);padding:15px}#rmBox input{font-size:16px}}
-</style>
+#rmBox{display:block;text-align:left}#rmLog b{font-size:13px;display:inline}#rmBox button{text-align:center;border-radius:16px}#rmBox .rmRow{flex-wrap:wrap}#rmBox #rmHide{border-radius:50%}</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
 <div class="cosRow"><button id="cosTitle" aria-expanded="false"><svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="15" cy="15" r="9"/><ellipse cx="15" cy="15" rx="15" ry="4" transform="rotate(-30 15 15)"/><path d="M4 3v6M1 6h6M24 21v6m-3-3h6"/></svg>Dải Ngân Hà <span>⌄</span></button><button id="cosOn" aria-pressed="false" aria-label="Bật Dải Ngân Hà">Bật</button></div>
@@ -478,14 +478,14 @@ header #place{margin-left:0}
 <button id="earthGo">Đến đây →</button>
 </div></div></dialog>
 <button id="rmOpen" aria-label="Phòng xem chung"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14q4 .6 4 6"/></svg><span>Xem chung</span></button>
-<section id="rmBox" hidden aria-label="Phòng xem chung">
+<div role="region" id="rmBox" hidden aria-label="Phòng xem chung">
 <div class="rmRow"><strong>Phòng xem chung</strong><button id="rmHide" aria-label="Thu gọn phòng">−</button></div>
 <div id="rmInfo" role="status"></div>
 <div id="rmEntry"><p id="rmDesc"></p><input id="rmName" aria-label="Biệt danh" placeholder="Biệt danh của bạn" maxlength="20" autocomplete="off"><button id="rmJoin" class="rmGold"></button><p>Chỉ gửi link cho người bạn tin tưởng. Phòng dùng PeerJS và kết nối trực tiếp, có thể lộ IP cho người cùng kết nối. Không cần camera hay mic.</p></div>
 <div id="rmInside" hidden><div class="rmRow"><button id="rmCopy">Sao chép link mời</button><button id="rmLeave">Rời phòng</button></div>
 <input id="rmUrl" hidden readonly aria-label="Link mời"><p id="rmGuide"></p><div id="rmLog" role="log"></div>
 <form id="rmForm"><input id="rmMsg" placeholder="Tin nhắn hoặc điều ước…" maxlength="160" autocomplete="off" aria-label="Tin nhắn hoặc điều ước"><div class="rmRow"><button class="rmGold">Gửi</button><button type="button" id="rmWish">✦ Thả điều ước</button></div></form></div>
-<button id="rmCancel" hidden>Hủy kết nối</button></section><div id="rmFloat"></div><script>
+<button id="rmCancel" hidden>Hủy kết nối</button></div><div id="rmFloat"></div><script>
 if(location.origin==='http://localhost:18764' && 'serviceWorker' in navigator){
  navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
  document.getElementById('run').title='Đã lưu Firework trên trình duyệt này'
@@ -3027,7 +3027,7 @@ ui('Join').onclick=async()=>{
  if(!host&&m.op==='sky'&&typeof m.q==='string'&&m.q.length<700&&m.q.startsWith('map=')){
   if(!up){transport(false);shows=[];ready()}
   count=Number.isInteger(m.count)?m.count:2;status()
-  if(prev!==m.q){prev=m.q;readShow(m.q);loadScene();resetSky()}
+  if(prev!==m.q){const old=place.value;prev=m.q;readShow(m.q);if(old!==place.value||!photo||!notice.hidden)loadScene();else{ returnShow=false;resize(true) }resetSky()}
   return
  }
  if(!up)return
@@ -3058,6 +3058,6 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;try{await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 </script></html>
