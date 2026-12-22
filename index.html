@@ -142,6 +142,27 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 #cosPhases button{background:transparent;font:18px system-ui;padding:3px 0;flex:1;border:1px solid transparent;border-radius:9px}
 #cosPhases button[aria-pressed=true]{border-color:#ffd49f;background:#ffc48426}
 #cosmos #cosWatch{margin-top:10px;width:100%;padding:9px;border-color:#b5bffa70;background:#a0a4eb24;font-size:13px}
+
+#wishBox{overflow:auto;padding:22px}
+#lampNav{display:flex;gap:4px;border-radius:30px;background:#100e2088;padding:4px;margin:0 28px 18px 0}
+#lampNav button{flex:1;font-size:13px;padding:9px 3px;border:0;background:transparent;color:#eedade}
+#lampNav button[aria-pressed=true]{background:#ffe0b626;color:#ffe1ad;box-shadow:inset 0 0 0 1px #ffc98a50}
+#lampPanel h2{font-size:21px;text-align:left;margin:0 0 12px;letter-spacing:-.4px}
+#lampDemo{display:block;position:static;width:100%;height:auto;border-radius:16px;background:radial-gradient(ellipse at 45% 130%,#a4503c,#3c243c 47%,#0b1026 93%);cursor:default}
+#lampPanel label{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:15px 0 3px}
+#lampPanel output{color:#ffd29a;font-variant-numeric:tabular-nums}
+#lampPanel input{display:block;box-sizing:border-box;width:100%;accent-color:#ffb478;margin:0;height:24px}
+#lampSwatches{display:flex;gap:6px;margin:13px 0}
+#lampSwatches button{flex:1;color:#f3e8eb;padding:10px 1px;font-size:12px;border-radius:13px}
+#lampSwatches button[aria-pressed=true]{border-color:#ffc588;background:#ffc5871c}
+#lampSwatches i{display:block;margin:0 auto 7px;width:15px;height:15px;background:var(--fire);box-shadow:0 0 11px var(--fire);border-radius:45% 45% 35% 35%}
+#lampPanel p{font-size:12px;color:#cbc8dc;line-height:1.5;margin:12px 0}
+#lampGo,#lampOff{padding:13px;width:100%;font-size:14px}
+#lampGo{color:#30172a;background:linear-gradient(115deg,#ffe3a4,#ffa273)}
+#lampOff{margin-top:8px;background:#ffffff09}
+#lampOff[hidden],#lampPanel[hidden],#wishForm[hidden]{display:none!important}
+body.lit #wishOpen{border-color:#ffbc79aa;box-shadow:0 0 18px #ff873c44}
+@media(max-width:720px){#wishBox{padding:17px}#lampNav button{font-size:12px}#wishOpen{white-space:nowrap}}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
@@ -212,10 +233,22 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 <label><input type="checkbox" id="artRecord">Quay video màn diễn</label><button id="artPlay">▶　Trình diễn</button>
 <p>Chữ và ảnh chỉ xử lý trên máy, không lưu vào link chia sẻ.</p>
 </dialog>
-<button id="wishOpen">✧　Điều ước</button>
-<dialog id="wishBox" aria-labelledby="wishTitle">
-<form id="wishForm">
-<button type="button" id="wishClose" aria-label="Đóng điều ước">×</button>
+<button id="wishOpen" title="Lễ hội đèn trời và Điều ước">✧　Đèn trời</button>
+<dialog id="wishBox" aria-label="Đèn trời và Điều ước">
+<button type="button" id="wishClose" aria-label="Đóng đèn trời">×</button>
+<nav id="lampNav"><button id="lampTab">Lễ hội đèn</button><button id="wishTab">Điều ước</button></nav>
+<div id="lampPanel">
+<h2>Lễ hội đèn trời</h2>
+<canvas id="lampDemo" width="680" height="212" aria-label="Xem trước đèn trời"></canvas>
+<div id="lampSwatches" role="group" aria-label="Màu đèn"><button style="--fire:#ff9c43"><i></i>Hổ phách</button><button style="--fire:#ff7b96"><i></i>Hồng</button><button style="--fire:#c89cff"><i></i>Tím</button><button style="--fire:linear-gradient(125deg,#ffb048,#ff8296,#af98ff)"><i></i>Đa sắc</button></div>
+<label for="lampCount">Số lượng<output id="lampN"></output></label>
+<input id="lampCount" type="range" min="50" max="500" step="50" value="250">
+<label for="lampSpeed">Tốc độ bay<output id="lampV"></output></label>
+<input id="lampSpeed" type="range" min="50" max="200" step="25" value="100">
+<p>Đèn bay liên tục theo gió. Bấm Run nếu muốn bắn thêm pháo hoa.</p>
+<button id="lampGo">Thả đèn ↑</button><button id="lampOff" hidden>Tắt lễ hội</button>
+</div>
+<form id="wishForm" hidden>
 <div class="wishStar">✧</div>
 <h2 id="wishTitle">Thả đèn trời</h2>
 <label for="wishText">Bạn đang ước điều gì?</label>
@@ -618,7 +651,7 @@ function loadScene(){if(artShow)stopArt();
  cosCache=null
  statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
  if(!returnShow)try{localStorage.setItem('fwScene',id)}catch{};returnShow=false
- resize(true);if(atmosphere&&!live&&!floating&&!document.body.classList.contains("watching"))previewBurst()
+ resize(true);if(!lampOn&&atmosphere&&!live&&!floating&&!document.body.classList.contains("watching"))previewBurst()
  }
  if(cache.has(id))return ready(cache.get(id))
  const img=new Image();img.referrerPolicy='no-referrer';if([0,1,5,8,11,12,13].includes(id))img.crossOrigin='anonymous'
@@ -1290,7 +1323,7 @@ if(oldW&&oldH&&oldD&&(oldW!==W||oldH!==H)){
  for(const p of s.p){p[0]*=D/oldD;p[1]*=D/oldD}
  }
 }
-if(live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(lampOn||live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false){
 if(!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
@@ -1450,7 +1483,7 @@ wishInput.oninput=countWish
 document.getElementById('wishOpen').onclick=()=>{
  if(floating)return
  panel.hidden=true;opts.hidden=true
- countWish();wishUI.showModal();wishInput.focus()
+ countWish();lampPage(false);wishUI.showModal();wishUI.scrollTop=0;lampPreview()
 }
 document.getElementById('wishClose').onclick=()=>wishUI.close()
 wishFormEl.onsubmit=e=>{
@@ -1519,7 +1552,7 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled)){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled)){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
@@ -1541,8 +1574,8 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=17.3'
- url.hash=new URLSearchParams({map:place.value,cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
+ url.search='?v=18'
+ url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
 function readShow(){
@@ -1567,7 +1600,7 @@ function readShow(){
  for(const [el,k] of [[speed,'rate'],[sat,'sat'],[density,'stars'],[clock,'time']]){
   if(q.has(k)&&Number.isFinite(+q.get(k)))el.value=q.get(k)
  }
- cosRestore(q.get('cos')==='1',q.get('atlas')?.split(',').map(Number));wxAmount.value=valid('intensity',100)?q.get('intensity'):55
+ lampRead(q.get('lanterns'));cosRestore(q.get('cos')==='1',q.get('atlas')?.split(',').map(Number));wxAmount.value=valid('intensity',100)?q.get('intensity'):55
   wxWind.value=/^-?\d{1,3}$/.test(q.get('drift'))?q.get('drift'):28
   wxFlash.checked=false
   setClimate(valid('wx',6)?+q.get('wx'):0,false)
@@ -1673,7 +1706,7 @@ makeFilm.onclick=async()=>{
    studio.scrollTop=0
   }
   studio.close();document.body.classList.add('filming')
-  if(useArt)beginArt();else if(!live){ownsRun=true;shows=[];transport(true)}
+  if(useArt)beginArt();else if(!live&&!lampOn){ownsRun=true;shows=[];transport(true)}
   recorder.start(500);began=performance.now()
   endFilm.hidden=false;endFilm.onclick=finish
   function tick(){
@@ -1985,6 +2018,107 @@ function cosDraw(now){
  if(world){const r=u*(W<650?.054:.046);cosPlanet(world,W*.191,pos(W*.191,r*2),r)}
  if(luna){const phase=luna===1?(.375+(now-cosEpoch)/60000)%1:cosPhase/8;cosLuna(W*.79,pos(W*.79,u*.06),u*.055,phase)}
  c.restore()
+}
+
+const lamp=id=>byBeat('lamp'+id),lampButtons=[...lamp('Swatches').children]
+var lampOn=false;let lampColor=0,lampTotal=250,lampRate=100,lampTime=0,lampClock=0,lampWind=0,lampSurface
+let lampDraft=0
+function lampSettings(){return [lampTotal,lampRate,lampColor]}
+function lampRead(val){
+ const [n,v,h]=String(val).split(',').map(Number)
+ lampOn=n>=50&&n<=500&&n%50===0&&v>=50&&v<=200&&v%25===0&&[0,1,2,3].includes(h)
+ if(lampOn){lampTotal=n;lampRate=v;lampColor=h}
+ lampRestart()
+}
+function lampRestart(){
+ lampTime=lampClock=lampWind=0
+ document.body.classList.toggle('lit',lampOn)
+ byBeat('wishOpen').textContent=lampOn?'✦　Đèn trời':'✧　Đèn trời'
+ if(lampOn&&!live){shows=[];if(photo)draw(0)}
+}
+function lampPage(wish){
+ lamp('Panel').hidden=wish;wishFormEl.hidden=!wish
+ byBeat('wishTab').setAttribute('aria-pressed',wish)
+ lamp('Tab').setAttribute('aria-pressed',!wish)
+ if(wish){wishInput.focus();return}
+ lamp('Count').value=lampTotal;lamp('Speed').value=lampRate;lampDraft=lampColor
+ lamp('Go').textContent=lampOn?'Áp dụng':'Thả đèn ↑'
+ lamp('Off').hidden=!lampOn;lampPreview()
+}
+lamp('Tab').onclick=()=>lampPage(false)
+byBeat('wishTab').onclick=()=>lampPage(true)
+lamp('Off').onclick=()=>{lampOn=false;lampRestart();wishUI.close();reveal()}
+lamp('Go').onclick=()=>{
+ const restart=!lampOn
+ lampTotal=+lamp('Count').value;lampRate=+lamp('Speed').value;lampColor=lampDraft
+ lampOn=true;wishUI.close();if(restart)lampRestart();reveal()
+}
+lampButtons.forEach((b,i)=>b.onclick=()=>{lampDraft=i;lampPreview()})
+lamp('Count').oninput=lamp('Speed').oninput=()=>lampPreview()
+function lampTexture(hue){
+ const a=document.createElement('canvas');a.width=a.height=256
+ const ctx=a.getContext('2d')
+ ctx.translate(128,128)
+ const tint=(l,alpha=1,d=0)=>'hsla('+(hue+d)+',100%,'+l+'%,'+alpha+')'
+ const halo=ctx.createRadialGradient(0,15,6,0,4,120)
+ halo.addColorStop(0,tint(65,.84));halo.addColorStop(.32,tint(57,.27));halo.addColorStop(.67,tint(54,.07));halo.addColorStop(1,tint(42,0))
+ ctx.fillStyle=halo;ctx.fillRect(-128,-128,256,256)
+ ctx.beginPath();ctx.moveTo(-29,-36);ctx.quadraticCurveTo(0,-52,29,-36);ctx.bezierCurveTo(36,-14,28,13,20,39);ctx.quadraticCurveTo(0,47,-20,39);ctx.bezierCurveTo(-28,13,-36,-14,-29,-36)
+ ctx.closePath()
+ const silk=ctx.createRadialGradient(0,30,1,0,22,73)
+ silk.addColorStop(0,'#fffde4');silk.addColorStop(.19,tint(86,1,14));silk.addColorStop(.48,tint(60));silk.addColorStop(.87,tint(45,.95,-13));silk.addColorStop(1,tint(34,.92,-18))
+ ctx.fillStyle=silk;ctx.fill()
+ ctx.save();ctx.clip()
+ const rib=ctx.createLinearGradient(-32,0,32,0)
+ for(const [pos,col] of [[0,'#35093199'],[.22,'#ffffff15'],[.24,'#54092c33'],[.49,'#fffaac40'],[.51,'#cd622a22'],[.76,'#fffdd22a'],[1,'#2d071f99']])rib.addColorStop(pos,col)
+ ctx.fillStyle=rib;ctx.fillRect(-34,-48,68,98);ctx.restore()
+ ctx.beginPath();ctx.ellipse(0,38,20,5,0,0,T);ctx.fillStyle='#fff5c9';ctx.fill();ctx.strokeStyle=tint(46);ctx.lineWidth=2;ctx.stroke()
+ ctx.beginPath();ctx.moveTo(-5,38);ctx.quadraticCurveTo(-2,24,3,21);ctx.lineTo(6,38);ctx.fillStyle='white';ctx.fill()
+ return a
+}
+const lampSprites=[31,347,273,44,16].map(lampTexture)
+const lampFleet=Array.from({length:500},(_,i)=>({x:R(),age:R(),depth:R()**2,p:R()*T,rate:.74+R()*.56,shade:i%5}))
+function lampPaint(ctx,x,y,h,tilt,alpha,id){
+ const s=h*2.9
+ ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.translate(x,y);ctx.rotate(tilt);ctx.drawImage(lampSprites[id],-s/2,-s/2,s,s);ctx.restore()
+}
+function lampPreview(){
+ const a=lamp('Demo'),ctx=a.getContext('2d')
+ ctx.clearRect(0,0,a.width,a.height)
+ lamp('N').textContent=lamp('Count').value+' đèn'
+ lamp('V').textContent=(lamp('Speed').value/100).toLocaleString('vi-VN')+'×'
+ lampButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===lampDraft))
+ for(let i=0;i<+lamp('Count').value*.24;i++){
+  const d=lampFleet[i];lampPaint(ctx,d.x*680,d.age*212,6+d.depth**3*32,.18*Math.sin(d.p),.82,lampDraft===3?d.shade:lampDraft)
+ }
+ for(let i=0;i<3;i++)lampPaint(ctx,[218,345,454][i],[143,95,125][i],[55,84,51][i],[-.13,.12,-.08][i],1,lampDraft===3?i:lampDraft)
+}
+function lampDraw(dt){
+ if(!airMask)return
+ if(!lampSurface||lampSurface.canvas.width!==airMask.width||lampSurface.canvas.height!==airMask.height){
+  const a=document.createElement('canvas');a.width=airMask.width;a.height=airMask.height;lampSurface=a.getContext('2d')
+ }
+ const ctx=lampSurface
+ ctx.setTransform(airMask.width/W,0,0,airMask.height/H,0,0);ctx.clearRect(0,0,W,H)
+ const wind=wxMode>1?+wxWind.value/100:.12
+ lampTime+=dt;lampClock+=dt*lampRate/100;lampWind+=dt*wind*.042
+ const scale=Math.min(W,H),visible=Math.min(1,lampTime/1.5)
+ for(let i=0;i<lampTotal;i++){
+  const d=lampFleet[i],z=d.depth
+  const age=(d.age+lampClock*(.022+.034*z)*d.rate)%1
+  const sway=Math.sin(d.p+lampTime*.55)
+  const nx=d.x+lampWind*(.5+z)+sway*.014+(cam.x-.5)*.19*z
+  const x=(((nx%1)+1)%1*1.08-.04)*W
+  const y=H*(.665-.72*age)+scale*.004*Math.sin(lampTime*1.2+d.p)
+  if(y>ceiling(x)+scale*.06||y< -scale*.04)continue
+  const h=scale*(.007+.011*z+.062*z**5)*(.99-.48*age)
+  const a=visible*Math.min(1,age*9,(1-age)*11)*(.83+.12*Math.sin(d.p+lampTime*3))
+  const id=lampColor===3?d.shade:lampColor
+  if(h<5){ctx.globalAlpha=a;ctx.drawImage(lampSprites[id],x-h*1.5,y-h*1.5,h*3,h*3);ctx.globalAlpha=1}
+  else lampPaint(ctx,x,y,h,.13*sway+.16*wind,a,id)
+ }
+ soften(ctx,airMask)
+ mc.save();mc.drawImage(ctx.canvas,0,0,W,H);mc.restore()
 }
 
 restoreClimate();addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
