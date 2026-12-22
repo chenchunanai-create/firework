@@ -123,9 +123,39 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 @media(max-width:940px){#artOpen{left:2.4%;bottom:calc(4% + 100px)}}
 @media(max-width:720px){#artOpen{bottom:calc(109px + env(safe-area-inset-bottom));padding:10px 8px;font-size:11px}}
 @media(max-width:375px){#artOpen{font-size:0}#artOpen:before{content:'✦ Aa';font-size:12px}}
+
+#cosmos{background:linear-gradient(120deg,#29305caa,#261e44aa);border:1px solid #a7b6ff40;border-radius:17px;margin:0 0 15px;padding:12px}
+#cosmos .cosRow{display:flex;align-items:center;gap:6px}
+#cosmos #cosTitle{display:flex;align-items:center;gap:7px;background:none;border:0;padding:0;font-size:15px;flex:1;text-align:left}
+#cosTitle svg{color:#ffd9a7}
+#cosTitle span{font-size:12px;color:#aebce5}
+#cosmos #cosOn{padding:6px 12px;background:#0d122f;border-color:#ffffff35;color:#dee6ff;font-size:12px}
+#cosmos #cosOn[aria-pressed=true]{color:#231932;background:#ffd29c}
+#cosmos #cosFields[hidden]{display:none}
+#cosmos #cosFields{border-top:1px solid #ffffff24;margin-top:12px;padding-top:3px}
+#options #cosmos label{font-size:13px;margin:10px 0 3px}
+#cosmos select{font-size:12px;padding:7px 4px;width:57%;background:#161a34}
+#cosmos input[type=range]{width:100%;accent-color:#b2c6ff;margin:0;height:20px}
+#cosmos output{color:#ffdaaf;font-weight:500}
+#cosmos p{font-size:11px;color:#bec6df;margin:10px 0 0;line-height:1.5}
+#cosmos #cosPhases[hidden]{display:none}#cosmos #cosPhases{display:flex;justify-content:space-between;gap:2px;margin:7px 0}
+#cosPhases button{background:transparent;font:18px system-ui;padding:3px 0;flex:1;border:1px solid transparent;border-radius:9px}
+#cosPhases button[aria-pressed=true]{border-color:#ffd49f;background:#ffc48426}
+#cosmos #cosWatch{margin-top:10px;width:100%;padding:9px;border-color:#b5bffa70;background:#a0a4eb24;font-size:13px}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
-<aside hidden id="options"><div id="climate"><strong>Thời tiết<output id="wxName"></output></strong><div id="forecast" role="group" aria-label="Thời tiết"><button type="button" data-wx="0"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></svg>Tự động</button><button type="button" data-wx="1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M19 15A9 9 0 0 1 9 4a9 9 0 1 0 10 11ZM17 3v6m-3-3h6"/></svg>Trời trong</button><button type="button" data-wx="2"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM7 16l-2 4m8-4-2 5m8-5-2 4"/></svg>Mưa</button><button type="button" data-wx="3"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>Tuyết</button><button type="button" data-wx="4"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h13M7 11h14M2 15h14M8 19h11"/></svg>Sương</button><button type="button" data-wx="5"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h10a3 3 0 1 0-3-3M4 13h15a3 3 0 1 0-3-3M2 17h11a2.5 2.5 0 1 1-2.5 2.5"/></svg>Gió</button><button type="button" data-wx="6"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M13 9l-5 7h5l-2 6 6-9h-5Z"/></svg>Giông</button></div>
+<aside hidden id="options"><div id="cosmos">
+<div class="cosRow"><button id="cosTitle" aria-expanded="false"><svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="15" cy="15" r="9"/><ellipse cx="15" cy="15" rx="15" ry="4" transform="rotate(-30 15 15)"/><path d="M4 3v6M1 6h6M24 21v6m-3-3h6"/></svg>Dải Ngân Hà <span>⌄</span></button><button id="cosOn" aria-pressed="false" aria-label="Bật Dải Ngân Hà">Bật</button></div>
+<div id="cosFields" hidden>
+<label>Chòm sao<select id="cosStars"><option>Ẩn</option><option>Thiên Hậu</option><option>Lạp Hộ</option><option>Thiên Nga</option><option>Thiên Cầm</option></select></label>
+<label>Hành tinh<select id="cosWorld"><option>Ẩn</option><option>Sao Thổ</option><option>Sao Mộc</option><option>Sao Hỏa</option><option>Sao Hải Vương</option></select></label>
+<label>Mặt trăng<select id="cosMoon"><option>Ẩn</option><option>Chu kỳ 60 giây</option><option>Chọn pha</option></select></label>
+<div id="cosPhases" role="group" aria-label="Pha trăng"></div>
+<label for="cosGlow">Độ sáng ngân hà<output id="cosLevel"></output></label><input type="range" id="cosGlow" min="0" max="100" value="70">
+<label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="0" max="60" value="25">
+<p>Bầu trời mô phỏng. Chọn hình trăng để giữ một pha cố định.</p>
+<button id="cosWatch">✧　Ngắm toàn cảnh</button>
+</div></div><div id="climate"><strong>Thời tiết<output id="wxName"></output></strong><div id="forecast" role="group" aria-label="Thời tiết"><button type="button" data-wx="0"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></svg>Tự động</button><button type="button" data-wx="1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M19 15A9 9 0 0 1 9 4a9 9 0 1 0 10 11ZM17 3v6m-3-3h6"/></svg>Trời trong</button><button type="button" data-wx="2"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM7 16l-2 4m8-4-2 5m8-5-2 4"/></svg>Mưa</button><button type="button" data-wx="3"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>Tuyết</button><button type="button" data-wx="4"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h13M7 11h14M2 15h14M8 19h11"/></svg>Sương</button><button type="button" data-wx="5"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h10a3 3 0 1 0-3-3M4 13h15a3 3 0 1 0-3-3M2 17h11a2.5 2.5 0 1 1-2.5 2.5"/></svg>Gió</button><button type="button" data-wx="6"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M13 9l-5 7h5l-2 6 6-9h-5Z"/></svg>Giông</button></div>
 <p id="wxNote"></p>
 <div id="wxSettings"><label for="wxAmount">Cường độ<output id="wxLevel"></output></label><input type="range" id="wxAmount" min="1" max="100" value="55">
 <label for="wxWind">Hướng gió<output id="wxDir"></output></label><input type="range" id="wxWind" min="-100" max="100" value="28">
@@ -144,7 +174,7 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Kéo để nhìn quanh · Cuộn hoặc chụm để zoom</footer>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
@@ -585,7 +615,7 @@ function loadScene(){if(artShow)stopArt();
  if(photo!==img)easeScene();photo=img;scene=id;notice.hidden=true
  playingTime=false;updateTime();if(id!==2)soundState(false)
  document.getElementById('duskPanel').hidden=id!==2
- document.getElementById('meteorLabel').hidden=density.hidden=id===2||id===14||atmosphere==='lonely'
+ cosCache=null
  statusPhoto.textContent=img.naturalWidth+' × '+img.naturalHeight
  if(!returnShow)try{localStorage.setItem('fwScene',id)}catch{};returnShow=false
  resize(true);if(atmosphere&&!live&&!floating&&!document.body.classList.contains("watching"))previewBurst()
@@ -837,7 +867,7 @@ function drawClimate(now,dt){
 }
 
 const glints=[]
-function nightSky(){
+function nightSky(g=bg.getContext("2d")){
  let seed=12763
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
  const size=Math.min(1.4,Math.max(.78,Math.sqrt(W*H/920000)))
@@ -880,9 +910,9 @@ function nightSky(){
  }
  g.restore()
 }
-function twinkle(now){
+function twinkle(now){if(cosEnabled&&+cosGlow.value===0)return;
  for(let a of glints){
- mc.globalAlpha=a.alpha*(scene===6&&mapMotion.checked?.53+.47*Math.sin(now*.002*a.rate+a.phase):.28+.26*Math.sin(now*.001*a.rate+a.phase))
+ mc.globalAlpha=a.alpha*(cosEnabled?cosGlow.value/100:1)*(scene===6&&mapMotion.checked?.53+.47*Math.sin(now*.002*a.rate+a.phase):.28+.26*Math.sin(now*.001*a.rate+a.phase))
  mc.fillStyle=a.color;mc.beginPath();mc.arc(a.x,a.y,a.r*1.12,0,T);mc.fill()
  }
 }
@@ -1141,6 +1171,17 @@ function paintPhoto(){
  g.save()
  g.filter='saturate('+sat.value+'%) contrast(108%) brightness(94%)'
  g.drawImage(photo,dx,dy,dw,dh)
+ if(cosEnabled&&scene===0){
+  const patch=document.createElement('canvas');patch.width=patch.height=240
+  const brush=patch.getContext('2d')
+  const a=photo.naturalWidth,b=photo.naturalHeight
+  brush.drawImage(photo,.329*a,.179*b-.057*a,.114*a,.114*a,0,0,240,240)
+  brush.globalCompositeOperation='destination-in'
+  const blend=brush.createRadialGradient(120,120,64,120,120,118)
+  blend.addColorStop(0,'white');blend.addColorStop(1,'transparent')
+  brush.fillStyle=blend;brush.fillRect(0,0,240,240)
+  g.drawImage(patch,dx+.23*dw,dy+.179*dh-.057*dw,.114*dw,.114*dw)
+ }
  g.restore()
  if(dy>0&&scene!==14){
  const end=dy+Math.min(dh*(scene===2?.29:scene===3?.10:.18),H*.2)
@@ -1161,7 +1202,7 @@ function paintPhoto(){
  let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
  horizon=[]
  for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
- mask.lineTo(W,0);mask.closePath();if(scene===2||scene===14)glints.length=0;else if(atmosphere!=='lonely')nightSky()
+ mask.lineTo(W,0);mask.closePath();cosCache=null;glints.length=0;if(!cosEnabled&&scene!==2&&scene!==14&&atmosphere!=='lonely')nightSky()
 }
 function ceiling(x){
  for(let i=1;i<horizon.length;i++){
@@ -1198,7 +1239,7 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({depth:manual||wish?0:.06+R()*.16,x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>28)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let [x,y]=projectShell(s),{h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
 if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(cam.x*W-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
 glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
@@ -1207,7 +1248,7 @@ for(let [vx,vy,life,color] of p){if(u>life)continue
 let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
-if(canopy&&(shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
+if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
 c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
 function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
@@ -1399,11 +1440,11 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}requestAnimationFrame(shower);return}if(photo&&mapMotion.checked){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled)){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
-if(artShow||wxMode===6||scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
+if(artShow||(!cosEnabled&&(wxMode===6||scene===14||atmosphere==='lonely'))){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel+(cam.x-.5)*W*.31,y=s.y+s.dy*a*s.travel+(cam.y-.5)*H*.31
@@ -1421,8 +1462,8 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=16'
- url.hash=new URLSearchParams({map:place.value,wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
+ url.search='?v=17'
+ url.hash=new URLSearchParams({map:place.value,cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
 function readShow(){
@@ -1447,7 +1488,7 @@ function readShow(){
  for(const [el,k] of [[speed,'rate'],[sat,'sat'],[density,'stars'],[clock,'time']]){
   if(q.has(k)&&Number.isFinite(+q.get(k)))el.value=q.get(k)
  }
- wxAmount.value=valid('intensity',100)?q.get('intensity'):55
+ cosRestore(q.get('cos')==='1',q.get('atlas')?.split(',').map(Number));wxAmount.value=valid('intensity',100)?q.get('intensity'):55
   wxWind.value=/^-?\d{1,3}$/.test(q.get('drift'))?q.get('drift'):28
   wxFlash.checked=false
   setClimate(valid('wx',6)?+q.get('wx'):0,false)
@@ -1721,6 +1762,153 @@ function drawArt(now){
   }
  }
  mc.restore()
+}
+
+var cosCache=null,cosEnabled=false
+const cosEl=k=>byBeat('cos'+k),cosLists=['Stars','World','Moon'].map(cosEl),cosGlow=cosEl('Glow')
+let cosPhase=3,cosEpoch=performance.now()
+const cosValues=()=>[...cosLists.map(s=>s.selectedIndex),cosPhase,+cosGlow.value]
+function cosExpand(show){
+ cosEl('Fields').hidden=!show
+ cosEl('Title').setAttribute('aria-expanded',show)
+ cosEl('Title').querySelector('span').textContent=show?'⌃':'⌄'
+}
+function cosSync(){
+ const btn=cosEl('On')
+ btn.textContent=cosEnabled?'Đang bật':'Bật'
+ btn.setAttribute('aria-pressed',cosEnabled)
+ btn.setAttribute('aria-label',(cosEnabled?'Tắt':'Bật')+' Dải Ngân Hà')
+ cosEl('Level').textContent=cosGlow.value+'%'
+ cosEl('Phases').hidden=!cosLists[2].selectedIndex
+ Array.from(cosEl('Phases').children).forEach((b,i)=>b.setAttribute('aria-pressed',cosLists[2].selectedIndex===2&&cosPhase===i))
+}
+function cosRestore(on,a){
+ cosEnabled=on
+ if(!Array.isArray(a)||a.length!==5||!a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=[4,4,2,7,100][i]))a=[1,1,2,3,70]
+ cosLists.forEach((s,i)=>s.selectedIndex=a[i]);cosPhase=a[3];cosGlow.value=a[4];cosEpoch=performance.now()
+ cosSync();cosExpand(on);cosCache=null
+}
+function cosSave(){
+ try{localStorage.setItem('fwSpace17',JSON.stringify([cosEnabled,cosValues(),+density.value]))}catch{}
+}
+function cosApply(on=true){
+ const changed=cosEnabled!==on
+ cosEnabled=on;cosSync();cosSave()
+ if(changed&&photo)paintPhoto()
+ if(photo)draw(0)
+}
+cosEl('Title').onclick=()=>cosExpand(cosEl('Fields').hidden)
+cosEl('On').onclick=()=>{cosApply(!cosEnabled);cosExpand(cosEnabled)}
+cosEl('Watch').onclick=()=>{if(!cosEnabled)cosApply();opts.hidden=true;resetCamera();watchSky.click()}
+cosLists.forEach(s=>s.onchange=()=>{if(s===cosLists[2])cosEpoch=performance.now();cosApply()})
+cosGlow.oninput=()=>cosApply()
+density.addEventListener('input',()=>{if(!cosEnabled)cosApply();else cosSave()})
+;['Trăng mới','Trăng lưỡi liềm đầu tháng','Thượng huyền','Trăng khuyết đầu tháng','Trăng tròn','Trăng khuyết cuối tháng','Hạ huyền','Trăng lưỡi liềm cuối tháng'].forEach((name,i)=>{
+ const btn=document.createElement('button');btn.title=name;btn.setAttribute('aria-label',name)
+ btn.textContent=String.fromCodePoint(0x1f311+i)
+ btn.onclick=()=>{cosPhase=i;cosLists[2].selectedIndex=2;cosApply()}
+ cosEl('Phases').append(btn)
+})
+let cosStored
+try{cosStored=JSON.parse(localStorage.getItem('fwSpace17'))}catch{}
+cosRestore(cosStored?.[0]===true,cosStored?.[1])
+if(Number.isInteger(cosStored?.[2]))density.value=cosStored[2]
+const cosPatterns=[null,
+ [[0,.04],[.23,.48],[.49,.17],[.74,.58],[1,0]],
+ [[.16,.12],[.76,0],[.63,.47],[.49,.52],[.36,.56],[.12,1],[.82,.93],[.63,.47],null,[.36,.56],[.16,.12]],
+ [[0,.52],[.46,.39],[1,.24],null,[.38,0],[.46,.39],[.54,.66],[.66,.98]],
+ [[0,0],[.32,.28],[.77,.21],[1,.71],[.55,.8],[.32,.28]]]
+function cosAtlas(n,x,y,size){
+ const points=cosPatterns[n],h=size*(n===1?.8:.93)
+ c.save();c.translate(x-size/2,y-h*(n===1?.28:.5))
+ c.lineWidth=1;c.strokeStyle='#b4dfff99';c.beginPath()
+ let first=true
+ for(const p of points){
+  if(!p){first=true;continue}
+  const X=size*p[0],Y=h*p[1]
+  if(first)c.moveTo(X,Y);else c.lineTo(X,Y)
+  first=false
+ }
+ c.stroke()
+ for(const p of points){
+  if(!p)continue
+  const X=size*p[0],Y=h*p[1],r=Math.min(2.6,size*.02)
+  glow(c,X,Y,r*5,'#88bfff');c.fillStyle='#fffbed'
+  c.beginPath();c.arc(X,Y,Math.max(1.2,r*.82),0,T);c.fill()
+  c.fillRect(X-.45,Y-r*2.5,.9,r*5);c.fillRect(X-r*2,Y-.45,r*4,.9)
+ }
+ c.restore()
+}
+function cosPlanet(n,x,y,r){
+ c.save();c.translate(x,y);c.rotate(n===1?-.36:.2)
+ const ring=front=>{
+  for(let i=0;i<17;i++){
+   if(i===5||i===12)continue
+   c.strokeStyle=i>12?'#ffddb39c':i<3?'#efcdb363':'#ffedc1c9'
+   c.lineWidth=Math.max(.66,r*.045)
+   c.beginPath();c.ellipse(0,0,r*(1.27+i*.053),r*(.27+i*.012),0,front?0:Math.PI,front?Math.PI:T);c.stroke()
+  }
+ }
+ const palette=[null,['#fff3c0','#d79869','#ffe3b7','#b6755c'],['#f4d5b0','#b56641','#ffefc8','#a85638'],['#d65136','#ff9f57','#c55637','#e2804b'],['#6fbdff','#2380dd','#588bf5','#3e6ad8']][n]
+ glow(c,0,0,r*1.7,palette[0]+'4d')
+ if(n===1)ring(false)
+ c.save();c.beginPath();c.arc(0,0,r,0,T);c.clip()
+ c.fillStyle=palette[0];c.fillRect(-r,-r,r*2,r*2)
+ for(let j=0;j<48;j++){
+  c.fillStyle=palette[Math.floor(j/3)%4];c.globalAlpha=(n===3?.23:.48)+.15*Math.sin(j*42)
+  c.beginPath();let v=r*(j/23-1)
+  c.moveTo(-r,v);c.quadraticCurveTo(0,v+r*.19,r,v);c.lineTo(r,v+r*.065);c.quadraticCurveTo(0,v+r*.19+r*.065,-r,v+r*.065);c.fill()
+ }
+ c.globalAlpha=1
+ if(n===2){c.fillStyle='#bd5535';c.beginPath();c.ellipse(-r*.24,r*.32,r*.22,r*.1,0,0,T);c.fill()}
+ if(n===3)for(let i=0;i<40;i++){c.fillStyle='#622e2966';c.beginPath();c.arc(Math.cos(i*5)*r*.9,Math.sin(i*7)*r,r*(.025+.05*(i%3)),0,T);c.fill()}
+ const shade=c.createRadialGradient(-r*.48,-r*.5,r*.07,-r*.32,-r*.32,r*1.32)
+ shade.addColorStop(0,'#fff5dc88');shade.addColorStop(.44,'#08092505');shade.addColorStop(.85,'#0c0929b8');shade.addColorStop(1,'#090c2bf5')
+ c.fillStyle=shade;c.fillRect(-r,-r,r*2,r*2);c.restore()
+ if(n===1)ring(true)
+ c.restore()
+}
+function cosLuna(x,y,r,phase){
+ c.save();c.translate(x,y);c.rotate(-.21)
+ const k=Math.cos(phase*T)
+ c.globalAlpha=(1-k)*.36;glow(c,0,0,3.1*r,'#fff0c7');c.globalAlpha=1
+ c.fillStyle='#171d39';c.beginPath();c.arc(0,0,r,0,T);c.fill()
+ if(phase>.5)c.scale(-1,1)
+ c.beginPath();c.arc(0,0,r,-Math.PI/2,Math.PI/2)
+ for(let i=0;i<=72;i++){const a=i*Math.PI/72;c.lineTo(k*r*Math.sin(a),r*Math.cos(a))}
+ c.closePath();c.clip()
+ const stone=c.createRadialGradient(r*.45,-r*.4,0,0,0,r*1.2)
+ stone.addColorStop(0,'#fffff4');stone.addColorStop(.68,'#fff2d3');stone.addColorStop(1,'#bca88d')
+ c.fillStyle=stone;c.fillRect(-r,-r,r*2,r*2)
+ for(let j=0;j<58;j++){
+  c.fillStyle=j%3?'#92897b22':'#73696530'
+  c.beginPath();c.arc(Math.cos(j*19)*r*.91,Math.sin(j*11)*r*.91,r*(.02+.032*(j%6)),0,T);c.fill()
+ }
+ c.restore()
+}
+function cosDraw(now){
+ if(!cosCache){
+  cosCache=document.createElement('canvas');cosCache.width=bg.width;cosCache.height=bg.height
+  const pen=cosCache.getContext('2d');pen.scale(bg.width/W,bg.height/H);nightSky(pen)
+ }
+ c.save();c.clip(mask)
+ const dim=wxMode===6?.45:1
+ c.globalAlpha=dim*+cosGlow.value/100
+ const veil=c.createLinearGradient(0,0,0,H*.55)
+ veil.addColorStop(0,'#080923cc');veil.addColorStop(1,'#16133900')
+ c.fillStyle=veil;c.fillRect(0,0,W,H)
+ c.globalCompositeOperation='lighter';c.drawImage(cosCache,0,0,W,H)
+ c.globalCompositeOperation='source-over';c.globalAlpha=dim
+ const u=Math.min(W,H),[atlas,world,luna]=cosLists.map(s=>s.selectedIndex)
+ function pos(x,half){
+  let roof=H*.64
+  for(let j=-4;j<=4;j++)roof=Math.min(roof,ceiling(x+j*half*.25))
+  return Math.max(half*.65,Math.min(H*(W<650?.22:.205),roof*.54))
+ }
+ if(atlas){const s=Math.min(W*.32,H*.215);cosAtlas(atlas,W*.49,pos(W*.49,s*.5),s)}
+ if(world){const r=u*(W<650?.054:.046);cosPlanet(world,W*.191,pos(W*.191,r*2),r)}
+ if(luna){const phase=luna===1?(.375+(now-cosEpoch)/60000)%1:cosPhase/8;cosLuna(W*.79,pos(W*.79,u*.06),u*.055,phase)}
+ c.restore()
 }
 
 restoreClimate();addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
