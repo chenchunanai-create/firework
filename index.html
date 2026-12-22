@@ -174,7 +174,7 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0" max="6" step="0.5" value="3"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Kéo để nhìn quanh · Cuộn hoặc chụm để zoom</footer>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
@@ -299,7 +299,7 @@ b.onclick=()=>{chosen=i;tone.textContent=name;for(let el of palette.children)el.
 palette.append(b)})
 function previewBurst(){if(!live){shows=[];launch(.48,.38);start()}else next=0}
 kind.onchange=previewBurst
-speed.oninput=()=>{rateText.textContent=(+speed.value).toLocaleString('vi-VN')+' quả/giây';next=1/speed.value}
+speed.oninput=()=>{rateText.textContent=Math.round(100*speed.value/speed.max)+'% · '+(+speed.value).toLocaleString('vi-VN')+' quả/giây';speed.setAttribute('aria-valuetext',rateText.textContent);next=+speed.value?1/speed.value:Infinity}
 
 function scanBeats(samples,sr){
  const hop=Math.round(sr*.01),n=Math.floor(samples.length/hop)
@@ -1250,7 +1250,7 @@ for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
 if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
 c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
-function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
+function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&+speed.value>0&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{
  if(live){transport(false);clearSparks();if(sourceBeat==='local'&&sync.checked)track.pause();return}
@@ -1260,7 +1260,7 @@ run.onclick=()=>{
   rewindBeats();track.play().then(()=>transport(true)).catch(()=>{panel.hidden=false});return
  }
  if(sync.checked&&sourceBeat==='yt'){anchorBeat(performance.now()/1000);return}
- transport(true);launch(.5,.31);next=1/speed.value
+ transport(true);if(+speed.value)launch(.5,.31);next=+speed.value?1/speed.value:Infinity
 }
 const cam={z:1.12,x:.5,y:.5},fingers=new Map(),zoomRead=document.getElementById('zoomRead')
 const clipValue=(v,a,b)=>Math.max(a,Math.min(b,v))
@@ -1462,7 +1462,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=17'
+ url.search='?v=17.1'
  url.hash=new URLSearchParams({map:place.value,cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
