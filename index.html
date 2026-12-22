@@ -210,6 +210,49 @@ body.lit #wishOpen{border-color:#ffbc79aa;box-shadow:0 0 18px #ff873c44}
 #blowNote{font-size:13px;color:#fff;text-shadow:0 1px 4px #000;padding:5px}
 @media(max-width:420px){#artBox.magic{padding:14px}#themeGrid button{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.parcel{animation:none}}
+#cdOpen{position:fixed;right:3.5%;bottom:calc(5% + 105px);z-index:3;display:flex;gap:8px;align-items:center;padding:11px 16px;color:#ffdfb1;background:var(--glass);backdrop-filter:blur(18px);transition:opacity .4s}
+#cdOpen:hover{background:#54364e}
+.quiet #cdOpen:not(:focus-visible){opacity:0;pointer-events:none}
+:is(.performing,.watching,.filming,.flying,.focusMode) #cdOpen,#cdStage[hidden],#cdBox [hidden],#cdStage [hidden]{display:none!important}
+#cdBox{background:radial-gradient(ellipse at 90% 0,#4a3050,transparent 50%),#10132a;color:#fff;width:min(430px,95vw);max-height:94dvh;box-sizing:border-box;border:1px solid #ffffff30;border-radius:24px;padding:20px;overflow:auto;box-shadow:0 18px 90px #070818a0}
+#cdBox::backdrop{background:#04051a85;backdrop-filter:blur(5px)}
+#cdClose{float:right;padding:2px 10px;font-size:20px}
+#cdTitle{font-size:22px;margin:0 0 16px}
+#cdBox button{font-size:13px;padding:10px 4px}
+#cdBox #cdClose{padding:3px 10px;font-size:18px}
+#cdTabs,#cdRow{display:flex;gap:6px}
+#cdTabs button,#cdRow button{flex:1}
+#cdTabs button[aria-pressed=true],#cdBox #cdStart{background:linear-gradient(115deg,#ffe4a3,#ff9f83);color:#291528;border-color:transparent}
+#cdCard{margin:14px 0;background:radial-gradient(ellipse at bottom,#493351,transparent 90%),#080b21;border:1px solid #ffffff19;border-radius:17px;padding:15px 8px;text-align:center}
+#cdBox small{font-size:12px;color:#ffdcaa;letter-spacing:.2px;margin:0}
+#cdDigits,#cdBig{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+#cdDigits{margin-top:7px}
+#cdDigits div,#cdBig div{flex:1;min-width:0;text-align:center}
+#cdDigits span,#cdBig span{display:block;letter-spacing:-.04em;font-weight:700;line-height:1.2}
+#cdDigits span{font-size:clamp(22px,7vw,33px)}
+#cdDigits i,#cdBig i{font-style:normal;text-transform:uppercase;letter-spacing:1.4px;font-weight:500}
+#cdDigits i{font-size:10px;color:#cec8e5}
+#cdBox label{display:flex;justify-content:space-between;margin:10px 0 5px;font-size:13px;font-weight:550}
+#cdBox input{display:block;box-sizing:border-box;width:100%;min-width:0;background:#080b20;border:1px solid #ffffff36;border-radius:12px;font:14px system-ui;color:#fff;padding:10px;color-scheme:dark}
+#cdBox p{font-size:12px;color:#c4c7df;line-height:1.45;margin:10px 0}
+#cdBox #cdNote{color:#ffda99}#cdNote:empty{display:none}
+#cdBox #cdStart{width:100%;font-size:15px;padding:12px;margin-bottom:8px}
+#cdStage{position:fixed;inset:0;z-index:8;background:radial-gradient(ellipse at center,#090a2175,transparent 72%);display:grid;place-items:center;text-align:center;pointer-events:none}
+#cdCenter{width:min(90vw,910px);transform:translateY(-5vh);text-shadow:0 2px 12px #000b}
+#cdKicker{font-weight:600;font-size:clamp(11px,1.6vw,16px);color:#ffdfa0;letter-spacing:.17em;text-transform:uppercase}
+#cdHeading{margin:12px 0 20px;font-size:clamp(22px,min(5vw,7vh),60px);line-height:1.14;overflow-wrap:anywhere;text-wrap:balance}
+#cdBig{margin:auto;max-width:800px}
+#cdBig span,#cdBig em{color:#fff2cf;text-shadow:0 0 27px #ffb34891,0 0 4px #813a28}
+#cdBig span{font-size:clamp(24px,min(11vw,16vh),102px)}
+#cdBig i{font-size:clamp(10px,1.6vw,15px)}
+#cdBig em{font:800 min(45vw,36vh)/1 system-ui;letter-spacing:-.04em}
+#cdSub{font:550 clamp(14px,min(3.8vw,4vh),30px)/1.32 system-ui;margin:21px auto 0;overflow-wrap:anywhere;text-wrap:balance}
+#cdActions{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));pointer-events:auto}
+#cdActions button{background:#11143096;margin:3px}
+#cdStage.final #cdHeading{color:#ffe4a0;text-shadow:0 0 28px #ff773699,0 2px 10px #18112c}
+@media(max-width:940px){#cdOpen{right:2.4%;bottom:calc(4% + 100px)}}
+@media(max-width:720px){#cdOpen{bottom:calc(157px + env(safe-area-inset-bottom));padding:9px}#cdOpen span{display:none}#cdBox{padding:16px}#cdBox button{font-size:12px}#cdBox input{font-size:16px}}
+@media(max-height:440px){#cdHeading{font-size:20px;margin:6px 0}#cdSub{margin-top:6px;font-size:14px}#cdActions{bottom:1%}#cdActions button{padding:6px 11px}}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
@@ -243,6 +286,28 @@ body.lit #wishOpen{border-color:#ffbc79aa;box-shadow:0 0 18px #ff873c44}
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
 <input id="rate" type="range" min="0" max="12" step="0.5" value="6"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<button id="cdOpen" aria-label="Đếm ngược" title="Đếm ngược"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M12 14l3-4M9 2h6m-3 0v3M19 7l2-2"/></svg><span>Đếm ngược</span></button>
+<dialog id="cdBox" aria-labelledby="cdTitle">
+<button id="cdClose" aria-label="Đóng đếm ngược">×</button>
+<h2 id="cdTitle">Đếm ngược</h2>
+<div id="cdTabs"><button>Năm mới</button><button>Tết Âm lịch</button><button>Kỷ niệm</button></div>
+<div id="cdCard"><small id="cdWhen"></small><div id="cdDigits"></div></div>
+<label for="cdName">Tên sự kiện</label>
+<input id="cdName" maxlength="44" autocomplete="off" placeholder="Ngày đặc biệt của chúng mình">
+<label for="cdDate">Ngày và giờ <small>Việt Nam · UTC+7</small></label>
+<input id="cdDate" type="datetime-local" min="2026-01-01T00:00" max="2099-12-31T23:59">
+<label for="cdWish">Lời chúc khi pháo nổ</label>
+<input id="cdWish" maxlength="84" autocomplete="off" placeholder="Chúc mừng ngày đặc biệt!">
+<p id="cdInfo">Giữ trang mở để xem pháo hoa đúng giờ. Link chia sẻ chứa tên sự kiện và lời chúc.</p>
+<button id="cdStart">Bắt đầu đếm ngược</button>
+<div id="cdRow"><button id="cdTry">Xem thử 10 giây</button><button id="cdShare">Sao chép link</button></div>
+<p id="cdNote" role="status"></p><input hidden id="cdLink" readonly aria-label="Link đếm ngược">
+</dialog>
+<div id="cdStage" hidden>
+<div id="cdCenter"><div id="cdKicker"></div><h2 id="cdHeading"></h2><div id="cdBig"></div><div id="cdSub"></div></div>
+<div id="cdActions"><button id="cdExit">✕　Thoát</button><button id="cdReplay" hidden>Xem lại</button></div>
+</div>
+
 <button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Kéo để nhìn quanh · Cuộn hoặc chụm để zoom</footer>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
@@ -702,7 +767,7 @@ function moodLayer(t){
  c.restore()
 }
 
-function loadScene(){if(artShow)stopArt();
+function loadScene(){if(clockShow)closeClock(false);if(artShow)stopArt();
  const id=+place.value,key=++requestId
  notice.textContent='Đang tải ảnh…';notice.hidden=false;notice.disabled=true
  function fail(){if(key!==requestId)return;notice.hidden=false;notice.disabled=false;notice.textContent='Không tải được ảnh · Thử lại'}
@@ -1386,7 +1451,7 @@ if(oldW&&oldH&&oldD&&(oldW!==W||oldH!==H)){
  for(const p of s.p){p[0]*=D/oldD;p[1]*=D/oldD}
  }
 }
-if(lampOn||live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(clockShow||lampOn||live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false){
 if(!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
@@ -1432,7 +1497,7 @@ let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
 soften(c,airMask)}
-function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&+speed.value>0&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next+=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
+function frame(ms){if(clockShow||artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&+speed.value>0&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next+=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{
  if(live){transport(false);clearSparks();if(sourceBeat==='local'&&sync.checked)track.pause();return}
@@ -1462,7 +1527,7 @@ function zoomAt(z,x=W/2,y=H/2){
  cam.x=a-(x/W-.5)/cam.z;cam.y=b-(y/H-.5)/cam.z;cameraUpdate()
 }
 function resetCamera(){cam.x=cam.y=.5;cam.z=1.12;cameraUpdate()}
-function cameraBusy(){return !!artShow||floating||document.body.classList.contains('filming')}
+function cameraBusy(){return !!clockShow||!!artShow||floating||document.body.classList.contains('filming')}
 function reveal(){
  document.body.classList.remove('quiet')
  clearTimeout(hideTimer)
@@ -1622,11 +1687,11 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled||artShow?.birthday)){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(clockShow)tickClock();if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled||artShow?.birthday)){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
-if(artShow||(!cosEnabled&&(wxMode===6||scene===14||atmosphere==='lonely'))){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
+if(clockShow||artShow||(!cosEnabled&&(wxMode===6||scene===14||atmosphere==='lonely'))){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel+(cam.x-.5)*W*.31,y=s.y+s.dy*a*s.travel+(cam.y-.5)*H*.31
@@ -1644,7 +1709,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=19.5'
+ url.search='?v=20'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -2614,6 +2679,134 @@ function lampDraw(dt){
  mc.save();mc.drawImage(ctx.canvas,0,0,W,H);mc.restore()
 }
 
-restoreClimate();readGift();addEventListener('hashchange',readGift);addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
+var clockShow=null
+const cd=k=>byBeat('cd'+k),cdTabs=[...cd('Tabs').children],vnOffset=7*3600000
+const vnInput=ms=>new Date(ms+vnOffset).toISOString().slice(0,16)
+const vnStamp=()=>Date.parse(cd('Date').value+':00+07:00')
+const vnFormat=ms=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric',hourCycle:'h23'}).format(ms)
+let cdTimer,cdMode=0,cdDraft=null
+function cdMark(i){
+ cdMode=i
+ cdTabs.forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+}
+function cdPreset(i){
+ const now=Date.now(),year=new Date(now+vnOffset).getUTCFullYear()+1
+ const tet=['2027-02-06','2028-01-26','2029-02-13','2030-02-03'].map(d=>Date.parse(d+'T00:00:00+07:00')).find(v=>v>now)
+ if(i===1&&!tet){cd('Note').textContent='Hãy chọn ngày Tết trong mục Kỷ niệm.';return}
+ if(cdMode===2)cdDraft=['Name','Wish','Date'].map(k=>cd(k).value)
+ const data=i===0?['Chào '+year,'Chúc mừng năm mới!',year+'-01-01T00:00']:i===1?['Tết '+vnInput(tet).slice(0,4),'Vạn sự như ý · An khang thịnh vượng',vnInput(tet)]:cdDraft||['Ngày kỷ niệm','Mừng ngày đặc biệt của chúng mình!',vnInput(now+86400000)]
+ ;['Name','Wish','Date'].forEach((k,j)=>cd(k).value=data[j]);cdMark(i);cdChange()
+}
+function cdDigits(box,secs){
+ if(box.children.length!==4){
+  box.replaceChildren()
+  for(const unit of ['Ngày','Giờ','Phút','Giây']){
+   const el=document.createElement('div'),label=document.createElement('i')
+   label.textContent=unit;el.append(document.createElement('span'),label);box.append(el)
+  }
+ }
+ const values=[Math.floor(secs/86400),Math.floor(secs/3600)%24,Math.floor(secs/60)%60,secs%60]
+ values.forEach((v,i)=>{
+  const n=box.children[i].firstChild,str=String(v).padStart(2,'0')
+  if(n.textContent!==str)n.textContent=str
+  if(i===0)n.style.fontSize=str.length>2?(box===cd('Big')?'min('+19/str.length+'vw,'+156/str.length+'px)':Math.min(26,88/str.length)+'px'):''
+ })
+}
+function cdPreview(){
+ const end=vnStamp(),ok=Number.isFinite(end)&&cd('Date').validity.valid
+ cd('When').textContent=ok?vnFormat(end)+' · UTC+7':'Chọn ngày và giờ hợp lệ'
+ cdDigits(cd('Digits'),ok?Math.max(0,Math.ceil((end-Date.now())/1000)):0)
+}
+function cdChange(){cd('Note').textContent='';cd('Link').hidden=true;cdPreview()}
+function cdEvent(trial){
+ const end=vnStamp(),title=cd('Name').value.trim(),wish=cd('Wish').value.trim()
+ if(!title){cd('Note').textContent='Hãy nhập tên sự kiện.';return}
+ if(!trial&&(!Number.isFinite(end)||!cd('Date').validity.valid||end<=Date.now())){cd('Note').textContent='Chọn một thời điểm trong tương lai theo giờ Việt Nam.';return}
+ return {title,wish:wish||'Chúc mừng!',end,trial}
+}
+cdTabs.forEach((btn,i)=>btn.onclick=()=>cdPreset(i))
+for(const k of ['Name','Date','Wish'])cd(k).oninput=()=>{if(k==='Date')cdMark(2);cdChange()}
+function editClock(){
+ panel.hidden=opts.hidden=true
+ if(!cd('Date').value)cdPreset(0)
+ cdPreview();cd('Box').showModal();cd('Box').scrollTop=0
+ clearInterval(cdTimer);cdTimer=setInterval(cdPreview,250)
+}
+cd('Box').onclose=()=>{clearInterval(cdTimer);reveal()}
+cd('Open').onclick=editClock
+cd('Close').onclick=()=>cd('Box').close()
+cd('Share').onclick=async()=>{
+ const e=cdEvent(false);if(!e)return
+ const url=new URL(shareURL()),q=new URLSearchParams(url.hash.slice(1))
+ q.set('until',e.end);q.set('title',e.title);q.set('wish',e.wish);url.hash=q.toString()
+ const input=cd('Link');input.hidden=false;input.value=url.href
+ try{await navigator.clipboard.writeText(url.href);cd('Note').textContent='Đã sao chép link đếm ngược.'}
+ catch{input.select();cd('Note').textContent='Link đã được chọn. Hãy sao chép để gửi.'}
+ input.scrollIntoView({block:'nearest'})
+}
+function startClock(e){
+ if(!e||busyFilm||artShow||floating)return
+ if(cd('Box').open)cd('Box').close()
+ if(e.trial)e.end=Date.now()+10000
+ clockShow={title:e.title,wish:e.wish,end:e.end,trial:e.trial,prev:performance.now(),lastTick:null,shot:0}
+ shows=[];last=0;panel.hidden=opts.hidden=true;leaveSky()
+ cd('Stage').hidden=false;cd('Stage').classList.remove('final');cd('Replay').hidden=true
+ document.body.classList.add('performing')
+ if(photo)draw(0)
+ tickClock()
+}
+function closeClock(edit){
+ if(!clockShow)return
+ const e=clockShow;clockShow=null;shows=[];cd('Stage').hidden=true
+ document.body.classList.remove('performing');reveal()
+ if(photo)draw(0)
+ if(live)start()
+ if(edit&&e.trial)editClock()
+}
+cd('Exit').onclick=()=>closeClock(true)
+cd('Replay').onclick=()=>startClock({...clockShow,trial:true})
+cd('Try').onclick=()=>startClock(cdEvent(true))
+cd('Start').onclick=()=>startClock(cdEvent(false))
+addEventListener('keydown',e=>{if(e.key==='Escape'&&clockShow)closeClock(true)})
+function restoreClock(){
+ const q=new URLSearchParams(location.hash.slice(1))
+ if(!q.has('until')||q.has('gift')||busyFilm)return
+ const end=Number(q.get('until')),title=(q.get('title')||'').trim().slice(0,44),wish=(q.get('wish')||'Chúc mừng!').slice(0,84)
+ if(!title||!Number.isSafeInteger(end)||end<1767200400000||end>=4102419600000)return
+ cdMark(2);cd('Name').value=title;cd('Date').value=vnInput(end);cd('Wish').value=wish;cdChange()
+ startClock({end,title,wish,trial:false})
+}
+function tickClock(){
+ const s=clockShow,now=performance.now(),t=(Date.now()-s.end)/1000,secs=Math.max(0,Math.ceil(-t))
+ const dt=Math.min(.09,(now-s.prev)/1000);s.prev=now
+ if(secs!==s.lastTick){
+  s.lastTick=secs
+  const big=cd('Big')
+  cd('Heading').textContent=s.title
+  cd('Kicker').textContent=s.trial?'✦   Xem thử   ✦':secs?'Sắp đến khoảnh khắc':'✦   Chúc mừng   ✦'
+  cd('Sub').textContent=secs>10?vnFormat(s.end)+' · Giờ Việt Nam':''
+  if(secs>10)cdDigits(big,secs)
+  else if(secs){
+   const digit=document.createElement('em');digit.textContent=secs;big.replaceChildren(digit)
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)digit.animate([{opacity:.35,transform:'scale(.68)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'})
+  }else{
+   big.replaceChildren();cd('Stage').classList.add('final')
+   cd('Sub').textContent=s.wish;cd('Replay').hidden=false
+  }
+ }
+ if(t<0||!photo||!notice.hidden)return
+ if(s.origin===undefined){
+  s.origin=now
+  for(let i=0;i<7;i++)launch(.1+i*.133,.17+(i%3)*.085,32+i*49,1.01,.14+.03*(i%3),true)
+ }
+ const elapsed=(now-s.origin)/1000
+ if(elapsed<15&&elapsed>=s.shot&&+speed.value>0){
+  launch(.1+R()*.8,.15+R()*.31);s.shot=elapsed+1/speed.value
+ }
+ if(shows.length)draw(dt)
+ else if(!s.cleared){draw(0);s.cleared=true}
+}
+
+restoreClimate();readGift();addEventListener('hashchange',readGift);addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky();restoreClock()}});readShow();loadScene();resetSky();cameraUpdate();reveal();restoreClock();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
 </script></html>
 
