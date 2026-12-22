@@ -84,9 +84,27 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 @media(max-width:540px){header{top:max(12px,env(safe-area-inset-top));gap:6px}header #place,header #moodSelect,header button,#expand{height:37px}body aside{top:102px}body #studioOpen{font-size:0;width:38px;height:38px;display:grid;place-items:center;padding:0}body #studioOpen:before{content:'◉';font-size:20px}body.flying #studioOpen,body.filming #studioOpen,body.watching #studioOpen{display:none}#lens button{width:26px}#lens svg{display:none}}
 @media(max-width:355px){#lens #homeView{padding:0 1px}body #wishOpen,body #watchSky{padding:9px 4px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:none}}
+
+#climate{display:block;margin:0;padding:0;border-bottom:1px solid #ffffff26;margin-bottom:14px;padding-bottom:12px}
+#climate strong{font-size:16px;display:flex;align-items:center;justify-content:space-between;padding:0;margin:0 0 11px}
+#climate output{font-size:12px;color:#ffd29e;font-weight:600}
+#forecast{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:12px}
+#forecast button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid #ffffff20;background:#adbfff0c;border-radius:13px;font:500 12px system-ui;color:#e4ebff;padding:9px 1px;height:auto;white-space:nowrap}
+#forecast button:first-child{grid-column:span 2;flex-direction:row}
+#forecast button:hover{background:#ffffff1c}
+#forecast button[aria-pressed=true]{color:#2f1c2a;background:linear-gradient(120deg,#ffe1a5,#ffad86);font-weight:700}
+#options #climate label{margin:7px 0 2px;font-size:13px}
+#climate input[type=range]{accent-color:#ffc68d;width:100%;margin:0;display:block;height:23px}
+#climate input[type=checkbox]{accent-color:#ffc68d;width:18px;height:18px}
+#climate [hidden]{display:none!important}
+#climate p{font-size:12px;color:#c4cde3;margin:0;line-height:1.45}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
-<aside hidden id="options"><label id="mapLabel">Hiệu ứng khung cảnh<input id="mapMotion" type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#ffbd88"></label>
+<aside hidden id="options"><div id="climate"><strong>Thời tiết<output id="wxName"></output></strong><div id="forecast" role="group" aria-label="Thời tiết"><button type="button" data-wx="0"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></svg>Tự động</button><button type="button" data-wx="1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M19 15A9 9 0 0 1 9 4a9 9 0 1 0 10 11ZM17 3v6m-3-3h6"/></svg>Trời trong</button><button type="button" data-wx="2"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM7 16l-2 4m8-4-2 5m8-5-2 4"/></svg>Mưa</button><button type="button" data-wx="3"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>Tuyết</button><button type="button" data-wx="4"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h13M7 11h14M2 15h14M8 19h11"/></svg>Sương</button><button type="button" data-wx="5"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h10a3 3 0 1 0-3-3M4 13h15a3 3 0 1 0-3-3M2 17h11a2.5 2.5 0 1 1-2.5 2.5"/></svg>Gió</button><button type="button" data-wx="6"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M13 9l-5 7h5l-2 6 6-9h-5Z"/></svg>Giông</button></div>
+<p id="wxNote"></p>
+<div id="wxSettings"><label for="wxAmount">Cường độ<output id="wxLevel"></output></label><input type="range" id="wxAmount" min="1" max="100" value="55">
+<label for="wxWind">Hướng gió<output id="wxDir"></output></label><input type="range" id="wxWind" min="-100" max="100" value="28">
+<label id="wxBolt">Chớp sáng nhẹ<input type="checkbox" id="wxFlash"></label></div></div><label id="mapLabel">Hiệu ứng khung cảnh<input id="mapMotion" type="checkbox" style="width:18px;height:18px;flex:none;accent-color:#ffbd88"></label>
 <div id="duskPanel" hidden>
 <label>Gió lay lá và mây trôi<input type="checkbox" id="breeze"></label>
 <button id="soundBtn" aria-pressed="false">♫  Bật tiếng gió và nước</button>
@@ -101,7 +119,7 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0.5" max="6" step="0.5" value="2"><small><span>Chậm</span><span>Nhanh</span></small><label id="meteorLabel" for="density">Sao băng <output id="count">25 vệt</output></label><input id="density" type="range" min="20" max="30" value="25"></aside><header><b>✳</b> Firework<select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Kéo để nhìn quanh · Cuộn hoặc chụm để zoom</footer>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
@@ -197,7 +215,7 @@ if(location.protocol==='file:'){
 
 const opts=document.getElementById('options'),kind=document.getElementById('shape'),speed=document.getElementById('rate')
 music.onclick=()=>{opts.hidden=true;panel.hidden=!panel.hidden}
-tune.onclick=()=>{panel.hidden=true;opts.hidden=!opts.hidden}
+tune.onclick=()=>{panel.hidden=true;opts.hidden=!opts.hidden;if(!opts.hidden)opts.scrollTop=0}
 let chosen=0,previous=0
 const colors=[[],[350,24,48],[185,217,269],[287,326,352],[116,159,188],[35,46,52],[355,206,48,156,280]]
 ;['Cầu vồng','Hoàng hôn','Băng lam','Hồng tím','Ngọc bích','Vàng kim','Ngẫu nhiên'].forEach((name,i)=>{
@@ -512,14 +530,7 @@ function moodLayer(t){
  c.save()
  c.fillStyle=({chill:'#0283a315',romantic:'#ff627820',lonely:'#07172d59',festival:'#ff81100a',healing:'#0abc9020'})[atmosphere]
  c.fillRect(0,0,W,H)
- if(atmosphere==='lonely'&&mapMotion.checked){
-  c.strokeStyle='#c6e7ff5c';c.lineWidth=.75;c.beginPath()
-  for(let i=0;i<235;i++){
-   const y=(i*311.7+t*(260+i%7*40))%(H+40)-20,x=(i*127.3+W-y*.13)%W
-   c.moveTo(x,y);c.lineTo(x-1.6,y+12)
-  }
-  c.stroke()
- }
+
  c.restore()
 }
 
@@ -550,7 +561,7 @@ view.onchange=()=>resize(true)
 sat.oninput=()=>{document.getElementById('strength').textContent=sat.value+'%';resize(true)}
 full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focusMode')}}
 document.onfullscreenchange=()=>{full.title=full.ariaLabel=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'}
-let flakes=Array.from({length:260},()=>[R(),R(),R()])
+
 let frameMap=null,mistMap=null
 const mapMotion=document.getElementById('mapMotion')
 mapMotion.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -687,15 +698,98 @@ function scenic(t){
  }
  c.restore()
 }
-function weather(time){
- const t=time*.001
+const wxEl=id=>document.getElementById('wx'+id)
+const wxAmount=wxEl('Amount'),wxWind=wxEl('Wind'),wxFlash=wxEl('Flash'),wxButtons=[...document.querySelectorAll('[data-wx]')]
+let wxMode=0,wxPower=.55,wxNext=0,wxStrike=null
+const wxDrops=Array.from({length:1800},()=>({x:R(),y:R(),z:R(),p:R()*T}))
+function setClimate(n,save=true){
+ wxMode=n;wxPower=+wxAmount.value/100
+ wxButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+ wxEl('Name').textContent=wxButtons[n].textContent
+ wxEl('Note').textContent=n===0?'Theo khung cảnh và tâm trạng đã chọn.':n===1?'Đã tắt các hiệu ứng thời tiết.':''
+ wxEl('Settings').hidden=n<2
+ wxEl('Bolt').hidden=n!==6
+ if(n!==6)wxFlash.checked=false
+ wxEl('Level').textContent=wxAmount.value+'%'
+ const w=+wxWind.value
+ wxEl('Dir').textContent=w?(w<0?'← Trái ':'Phải → ')+Math.abs(w)+'%':'Lặng'
+ wxStrike=null;wxNext=0
+ if(save)try{localStorage.setItem('fwClimate',JSON.stringify([n,+wxAmount.value,w]))}catch{}
+ if(photo)draw(0)
+}
+function restoreClimate(){
+ let a
+ try{a=JSON.parse(localStorage.getItem('fwClimate'))}catch{}
+ if(Array.isArray(a)&&Number.isInteger(a[0])&&wxButtons[a[0]]){
+ wxAmount.value=a[1];wxWind.value=a[2];setClimate(a[0],false)
+ }else setClimate(0,false)
+}
+wxButtons.forEach((b,i)=>b.onclick=()=>setClimate(i))
+wxAmount.oninput=wxWind.oninput=wxFlash.onchange=()=>setClimate(wxMode)
+function lightning(now){
+ if(!wxFlash.checked)return
+ if(now>=wxNext){
+  wxNext=now+5700+R()*6500
+  let x=W*(cam.x+(R()-.5)*.68/cam.z),y=0
+  const end=Math.min(H*.7,ceiling(x)),path=new Path2D()
+  path.moveTo(x,y)
+  for(let i=1;i<=25;i++){
+   x+=(R()-.5)*D*.053;y=end*i/25;path.lineTo(x,y)
+   if(i%7===0){path.moveTo(x,y);path.lineTo(x+D*.043,y+D*.02);path.lineTo(x+D*.031,y+D*.025);path.lineTo(x+D*.088,y+D*.062);path.moveTo(x,y)}
+  }
+  wxStrike={path,now,x}
+ }
+ if(!wxStrike)return
+ const age=(now-wxStrike.now)/950
+ if(age>=1)return
+ mc.save();mc.clip(mask);mc.globalAlpha=Math.sin(Math.PI*Math.pow(age,.55))*(.35+.55*wxPower)
+ const halo=mc.createRadialGradient(wxStrike.x,H*.21,0,wxStrike.x,H*.21,D*.65)
+ halo.addColorStop(0,'#a9bcff66');halo.addColorStop(1,'#839af000')
+ mc.fillStyle=halo;mc.fillRect(0,0,W,H)
+ mc.shadowBlur=11;mc.shadowColor='#a8afff';mc.strokeStyle='#e3efff';mc.lineWidth=1.4;mc.stroke(wxStrike.path);mc.restore()
+}
+function drawClimate(now,dt){
+ const n=wxMode||(mapMotion.checked?(atmosphere==='lonely'?2:scene===5?3:0):0)
+ if(n<2)return
+ const a=wxMode?wxPower:.4,w=wxMode?wxWind.value/100:.15,t=now/1000
  mc.save()
- for(let [x,y,z] of flakes){
-  const layer=z<.54?0:z<.9?1:2
-  const X=(x*W+t*(4+layer*5)+16*Math.sin(t*.75+y*16)+W)%(W+10)-5,Y=(y*H+t*[16,35,68][layer])%(H+10)-5
-  mc.globalAlpha=[.37,.62,.78][layer]
-  if(layer===2)glow(mc,X,Y,5,'#c4deffad')
-  mc.fillStyle='#edf8ff';mc.beginPath();mc.arc(X,Y,[.68,1.25,2.05][layer],0,T);mc.fill()
+ if(n===6)lightning(now)
+ if(n===4||n===6){
+  mc.save();mc.scale(W,H)
+  for(let j=0;j<12;j++){
+   const x=((j*.618+t*w*.036+Math.sin(t*.1+j)*.03)%1.8+1.8)%1.8-.4
+   const y=(n===4?.58:.18)+.17*Math.sin(j*31+t*.11)
+   mc.save();mc.translate(x,y);mc.scale(1,.48)
+   const mist=mc.createRadialGradient(0,0,0,0,0,.45)
+   mist.addColorStop(0,'#c8ddff');mist.addColorStop(1,'#b0c7e500')
+   mc.globalAlpha=(.03+a*.19)*(n===4?1:.45)
+   mc.fillStyle=mist;mc.fillRect(-.45,-.45,.9,.9);mc.restore()
+  }
+  mc.restore()
+ }
+ const total=Math.floor(Math.min(1.65,Math.max(.42,W*H/950000))*(.08+a*.92)*[0,0,680,460,0,100,1050][n])
+ mc.lineCap='round'
+ for(let layer=0;layer<3;layer++){
+  const z=(layer+1)/3
+  mc.beginPath();mc.strokeStyle=mc.fillStyle='#d8eeff'
+  mc.lineWidth=.38+z*.78;mc.globalAlpha=n===3?.22+.62*z:n===5?.04+.21*z:.07+.29*z
+  for(let i=layer;i<total;i+=3){
+   const d=wxDrops[i],speed=(.25+.75*z)*(.85+.3*d.z)
+   const vx=(w*(n===5?620:n===3?145:410)*(1+.18*Math.sin(t*1.2))+ (n===3?19*Math.cos(t+d.p):0))*speed
+   const vy=(n===5?7:n===3?91:n===6?1000:710)*speed
+   d.x=(d.x+dt*vx/(W+90)+1)%1;d.y=(d.y+dt*vy/(H+90))%1
+   const x=d.x*(W+90)-45,y=d.y*(H+90)-45
+   if(n===3){
+    const r=(.35+1.95*z*z)*(.6+.6*d.z)
+    mc.moveTo(x+r,y);mc.arc(x,y,r,0,T)
+   }else if(n===5){
+    const length=vx*.13
+    mc.moveTo(x,y);mc.quadraticCurveTo(x-length*.47,y+6*Math.sin(t+d.p),x-length,y-2)
+   }else{
+    mc.moveTo(x,y);mc.lineTo(x-vx*.023,y-vy*.023)
+   }
+  }
+  if(n===3)mc.fill();else mc.stroke()
  }
  mc.restore()
 }
@@ -1062,7 +1156,7 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({depth:manual||wish?0:.06+R()*.16,x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>28)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let [x,y]=projectShell(s),{h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
 if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(cam.x*W-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
 glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
@@ -1263,11 +1357,11 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}requestAnimationFrame(shower);return}if(photo&&mapMotion.checked){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo)drawClimate(now,dt);if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}requestAnimationFrame(shower);return}if(photo&&mapMotion.checked){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
- if(scene===5)weather(now)
+ 
 }
-if(scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
+if(wxMode===6||scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel+(cam.x-.5)*W*.31,y=s.y+s.dy*a*s.travel+(cam.y-.5)*H*.31
@@ -1285,8 +1379,8 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=14'
- url.hash=new URLSearchParams({map:place.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
+ url.search='?v=15'
+ url.hash=new URLSearchParams({map:place.value,wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
 function readShow(){
@@ -1311,7 +1405,11 @@ function readShow(){
  for(const [el,k] of [[speed,'rate'],[sat,'sat'],[density,'stars'],[clock,'time']]){
   if(q.has(k)&&Number.isFinite(+q.get(k)))el.value=q.get(k)
  }
- if(valid('fx',1))mapMotion.checked=q.get('fx')==='1'
+ wxAmount.value=valid('intensity',100)?q.get('intensity'):55
+  wxWind.value=/^-?\d{1,3}$/.test(q.get('drift'))?q.get('drift'):28
+  wxFlash.checked=false
+  setClimate(valid('wx',6)?+q.get('wx'):0,false)
+  if(valid('fx',1))mapMotion.checked=q.get('fx')==='1'
  if(valid('wind',1))breeze.checked=q.get('wind')==='1'
  speed.oninput();updateTime();byBeat('strength').textContent=sat.value+'%'
 }
@@ -1429,6 +1527,6 @@ makeFilm.onclick=async()=>{
  }
 }
 
-addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
+restoreClimate();addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
 </script></html>
 
