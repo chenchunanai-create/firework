@@ -98,6 +98,31 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 #climate input[type=checkbox]{accent-color:#ffc68d;width:18px;height:18px}
 #climate [hidden]{display:none!important}
 #climate p{font-size:12px;color:#c4cde3;margin:0;line-height:1.45}
+
+#artOpen{position:fixed;z-index:3;left:3.5%;bottom:calc(5% + 106px);color:#ffdda9;background:var(--glass);backdrop-filter:blur(18px);box-shadow:var(--shadow);transition:opacity .4s}
+#artOpen:hover{background:#533951}
+.quiet #artOpen:not(:focus-visible){opacity:0;pointer-events:none}
+:is(.watching,.filming,.flying) #artOpen,.performing :is(header,footer,aside,#artOpen,#wishOpen,#watchSky,#studioOpen,#lens){display:none!important}
+#artStop{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#111329a6;z-index:4}
+#artBox{box-sizing:border-box;width:min(410px,94vw);max-height:94dvh;overflow:auto;color:#fff;padding:20px;border:1px solid #ffffff32;border-radius:25px;background:linear-gradient(150deg,#23263ef7,#101323fa 67%);box-shadow:0 28px 120px #05051899;font:14px system-ui}
+#artBox::backdrop{background:#05071d72;backdrop-filter:blur(6px)}
+#artBox h2{margin:2px 0 16px;font-size:20px;letter-spacing:-.4px}
+#artClose{float:right;padding:3px 10px;font-size:19px}
+#artBox canvas{position:static;display:block;width:100%;height:auto;border-radius:16px;margin:12px 0;background:radial-gradient(ellipse at bottom,#432e54,#090c22 82%);cursor:default}
+#artBox nav{display:flex;gap:6px}
+#artBox nav button{flex:1;padding:9px 0;font-size:13px}
+#artBox button[aria-pressed=true]{background:#ffce9b;color:#251532;border-color:transparent}
+#artBox input:not([type=checkbox]),#artBox select{width:100%;border-radius:12px;border:1px solid #ffffff32;font:inherit;background:#101429;color:white;padding:11px;box-sizing:border-box}
+#artBox input[type=checkbox]{accent-color:#ffbd80;width:17px;height:17px}
+#artBox label{display:flex;gap:6px;align-items:center;margin:12px 0}
+#artBox select{width:53%;margin-left:auto}
+#artBox p{color:#c4cce2;font-size:12px;line-height:1.5;margin:8px 0}
+#artPlay{width:100%;padding:13px;color:#311c28;background:linear-gradient(115deg,#ffe2a3,#ffa584);font-size:15px}
+#artPlay:disabled{opacity:.45}
+#artBox #artIcons button{font-size:21px}
+@media(max-width:940px){#artOpen{left:2.4%;bottom:calc(4% + 100px)}}
+@media(max-width:720px){#artOpen{bottom:calc(109px + env(safe-area-inset-bottom));padding:10px 8px;font-size:11px}}
+@media(max-width:375px){#artOpen{font-size:0}#artOpen:before{content:'✦ Aa';font-size:12px}}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="climate"><strong>Thời tiết<output id="wxName"></output></strong><div id="forecast" role="group" aria-label="Thời tiết"><button type="button" data-wx="0"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></svg>Tự động</button><button type="button" data-wx="1"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M19 15A9 9 0 0 1 9 4a9 9 0 1 0 10 11ZM17 3v6m-3-3h6"/></svg>Trời trong</button><button type="button" data-wx="2"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13a4 4 0 0 1 1-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM7 16l-2 4m8-4-2 5m8-5-2 4"/></svg>Mưa</button><button type="button" data-wx="3"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>Tuyết</button><button type="button" data-wx="4"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h13M7 11h14M2 15h14M8 19h11"/></svg>Sương</button><button type="button" data-wx="5"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9h10a3 3 0 1 0-3-3M4 13h15a3 3 0 1 0-3-3M2 17h11a2.5 2.5 0 1 1-2.5 2.5"/></svg>Gió</button><button type="button" data-wx="6"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M6 14a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 1 7M13 9l-5 7h5l-2 6 6-9h-5Z"/></svg>Giông</button></div>
@@ -140,6 +165,23 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 <a href="https://www.youtube.com/paid_memberships" target="_blank" rel="noopener noreferrer">Kiểm tra YouTube Premium ↗</a>
 </div>
 <details open id="songs"><summary>Danh sách YouTube</summary><div id="list"></div><form><section><input required placeholder="Dán link YouTube" aria-label="Link YouTube"><button style="flex:none">Thêm</button></section></form></details><div id="player"></div></aside>
+
+<button id="artOpen" aria-label="Pháo nghệ thuật" title="Pháo nghệ thuật">✦　Tạo chữ</button>
+<button id="artStop" hidden>■　Dừng màn diễn</button>
+<dialog id="artBox" aria-labelledby="artTitle">
+<button id="artClose" aria-label="Đóng pháo nghệ thuật">×</button>
+<h2 id="artTitle">Pháo nghệ thuật</h2>
+<nav id="artTabs"><button>Chữ</button><button>Biểu tượng</button><button>Ảnh</button></nav>
+<canvas id="artPreview" width="720" height="262" aria-label="Xem trước hạt sáng"></canvas>
+<div id="artWords"><input id="artText" aria-label="Tên hoặc lời nhắn" maxlength="36" placeholder="Nhập tên hoặc lời nhắn" value="I LOVE YOU" autocomplete="off"><p>Tối đa 36 ký tự. Câu ngắn sẽ dễ đọc hơn.</p></div>
+<div id="artShapes" hidden><nav id="artIcons"><button aria-label="Trái tim">♥</button><button aria-label="Ngôi sao">★</button><button aria-label="Vô cực">∞</button><button aria-label="Mặt trăng">☾</button><button aria-label="Bông hoa">✿</button></nav></div>
+<div id="artImage" hidden><input type="file" id="artFile" aria-label="Chọn ảnh" accept="image/png,image/jpeg,image/webp"><p>Chọn PNG, JPG hoặc WebP. Ảnh có nền trong suốt hoặc tương phản cao sẽ rõ nhất.</p></div>
+<label>Màu hạt sáng<select id="artColor"><option>Vàng champagne</option><option>Hồng đào</option><option>Xanh băng</option><option>Cầu vồng</option><option hidden>Màu ảnh gốc</option></select></label>
+<label><input type="checkbox" id="artHearts" checked>Pháo trái tim hai bên</label>
+<p role="status" id="artNote"></p>
+<label><input type="checkbox" id="artRecord">Quay video màn diễn</label><button id="artPlay">▶　Trình diễn</button>
+<p>Chữ và ảnh chỉ xử lý trên máy, không lưu vào link chia sẻ.</p>
+</dialog>
 <button id="wishOpen">✧　Điều ước</button>
 <dialog id="wishBox" aria-labelledby="wishTitle">
 <form id="wishForm">
@@ -534,7 +576,7 @@ function moodLayer(t){
  c.restore()
 }
 
-function loadScene(){
+function loadScene(){if(artShow)stopArt();
  const id=+place.value,key=++requestId
  notice.textContent='Đang tải ảnh…';notice.hidden=false;notice.disabled=true
  function fail(){if(key!==requestId)return;notice.hidden=false;notice.disabled=false;notice.textContent='Không tải được ảnh · Thử lại'}
@@ -1131,7 +1173,7 @@ function resize(keep){
 W=innerWidth;H=innerHeight;L=H*.79;D=Math.min(W*.65,H);let d=Math.min(devicePixelRatio,2)
 for(let a of [sky,bg]){a.width=W*d;a.height=H*d;a.getContext('2d').scale(d,d)}
 if(photo)paintPhoto();else{g.fillStyle='#06091d';g.fillRect(0,0,W,H)}
-if(keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false){
 if(!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
@@ -1167,7 +1209,7 @@ for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
 if(canopy&&(shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
 c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
-function frame(ms){let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
+function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{
  if(live){transport(false);clearSparks();if(sourceBeat==='local'&&sync.checked)track.pause();return}
@@ -1197,7 +1239,7 @@ function zoomAt(z,x=W/2,y=H/2){
  cam.x=a-(x/W-.5)/cam.z;cam.y=b-(y/H-.5)/cam.z;cameraUpdate()
 }
 function resetCamera(){cam.x=cam.y=.5;cam.z=1.12;cameraUpdate()}
-function cameraBusy(){return floating||document.body.classList.contains('filming')}
+function cameraBusy(){return !!artShow||floating||document.body.classList.contains('filming')}
 function reveal(){
  document.body.classList.remove('quiet')
  clearTimeout(hideTimer)
@@ -1357,11 +1399,11 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo)drawClimate(now,dt);if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}requestAnimationFrame(shower);return}if(photo&&mapMotion.checked){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}requestAnimationFrame(shower);return}if(photo&&mapMotion.checked){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
-if(wxMode===6||scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
+if(artShow||wxMode===6||scene===14||atmosphere==='lonely'){requestAnimationFrame(shower);return}mc.save();mc.clip(mask);twinkle(now)
 for(let i=0;i<stars.length;i++){
 let s=stars[i];s.age+=dt/s.duration;if(s.age>=1)s=stars[i]=spawn(false)
 let a=s.age,x=s.x+s.dx*a*s.travel+(cam.x-.5)*W*.31,y=s.y+s.dy*a*s.travel+(cam.y-.5)*H*.31
@@ -1379,7 +1421,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=15'
+ url.search='?v=16'
  url.hash=new URLSearchParams({map:place.value,wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -1424,14 +1466,14 @@ function filmHelp(){
  makeFilm.disabled=busyFilm||!photo||!notice.hidden||!window.MediaRecorder||(!direct&&!navigator.mediaDevices?.getDisplayMedia)
  if(!busyFilm&&makeFilm.disabled)filmNote.textContent=!photo||!notice.hidden?'Chờ tải xong ảnh rồi mở lại.':'Trình duyệt này chưa hỗ trợ chế độ quay đã chọn. Thử mở bằng Chrome trên máy tính.'
 }
-function openStudio(){
+function openStudio(withArt=false){
  if(busyFilm)return
  opts.hidden=true;panel.hidden=true
  byBeat('filmPlace').textContent=place.selectedOptions[0].textContent+(atmosphere?' · '+moodSelect.selectedOptions[0].textContent:'')
  const required=!canFilm()
  tabFilm.checked=required;tabFilm.disabled=required
  sceneURL.value=shareURL();filmNote.textContent='';byBeat('copyFilm').textContent='Sao chép'
- filmHelp();studio.showModal()
+ recordArt=withArt===true;byBeat('filmLength').disabled=recordArt;byBeat('filmPlace').textContent+=recordArt?' · Pháo nghệ thuật · 9 giây':'';byBeat('filmLength').parentElement.hidden=recordArt;byBeat('filmLength').parentElement.style.display=recordArt?'none':'';filmHelp();studio.showModal()
 }
 byBeat('studioOpen').onclick=openStudio
 tabFilm.onchange=()=>{filmNote.textContent='';filmHelp()}
@@ -1445,7 +1487,7 @@ byBeat('copyFilm').onclick=async()=>{
 makeFilm.onclick=async()=>{
  if(busyFilm)return
  const recordingName=byBeat('filmPlace').textContent
- const useTab=tabFilm.checked,seconds=+byBeat('filmLength').value
+ const useArt=recordArt,useTab=tabFilm.checked,seconds=useArt?9:+byBeat('filmLength').value
  let stream,recorder,raf,timer,began,stopped=false,ownsRun=false,acSource,failed=false
  const chunks=[]
  busyFilm=true;makeFilm.disabled=true;playFilm.pause();filmNote.textContent=''
@@ -1453,7 +1495,7 @@ makeFilm.onclick=async()=>{
   cancelAnimationFrame(raf);clearInterval(timer)
   if(acSource)lakeAudio.master.disconnect(acSource)
   if(stream)stream.getTracks().forEach(t=>t.stop())
-  if(ownsRun){transport(false);clearSparks()}
+  if(useArt&&artShow)stopArt();if(ownsRun){transport(false);clearSparks()}
   endFilm.hidden=true;document.body.classList.remove('filming')
   busyFilm=false;makeFilm.disabled=false
  }
@@ -1511,7 +1553,7 @@ makeFilm.onclick=async()=>{
    studio.scrollTop=0
   }
   studio.close();document.body.classList.add('filming')
-  if(!live){ownsRun=true;shows=[];transport(true)}
+  if(useArt)beginArt();else if(!live){ownsRun=true;shows=[];transport(true)}
   recorder.start(500);began=performance.now()
   endFilm.hidden=false;endFilm.onclick=finish
   function tick(){
@@ -1525,6 +1567,160 @@ makeFilm.onclick=async()=>{
   if(!studio.open)openStudio()
   filmNote.textContent=err.message==='tab'?'Chỉ chọn tab Firework, không chọn cửa sổ hoặc toàn màn hình.':err.name==='NotAllowedError'?'Đã hủy hoặc chưa được cấp quyền quay tab.':'Không thể bắt đầu quay. Hãy thử trên Chrome máy tính.'
  }
+}
+
+var artShow=null,recordArt=false
+const art=id=>document.getElementById('art'+id),artTabs=[...art('Tabs').children],artIcons=[...art('Icons').children]
+let artType=0,artIcon=0,artBitmap=null,artPoints=[],artAspect=1,artError='',artSeq=0
+const artColors=[['#ffd178','#fff3c1','#ffad56'],['#ff619c','#ffbd95','#ffe8e5'],['#52d6ff','#9bafff','#e1ffff']]
+function artPreview(){
+ const preview=art('Preview'),ctx=preview.getContext('2d'),buf=document.createElement('canvas')
+ const value=artType===1?artIcons[artIcon].textContent:art('Text').value.trim().normalize('NFC').replace(/\s+/g,' ')
+ let w=buf.width=900,h=buf.height=300
+ const b=buf.getContext('2d',{willReadFrequently:true})
+ const font='bold 130px Arial, sans-serif'
+ if(artType===2){
+  if(artBitmap){
+   const r=Math.min(800/artBitmap.width,450/artBitmap.height)
+   w=buf.width=Math.max(1,Math.round(artBitmap.width*r));h=buf.height=Math.max(1,Math.round(artBitmap.height*r));b.drawImage(artBitmap,0,0,w,h)
+  }
+ }else if(value){
+  b.font=font
+  const lines=[]
+  let row=''
+  for(let word of value.split(' ')){
+   if(row&&b.measureText(row+' '+word).width>960){lines.push(row);row=''}
+   for(let ch of Array.from(word)){
+    if(b.measureText(row+ch).width>1040){lines.push(row);row=''}
+    row+=ch
+   }
+   row+=' '
+  }
+  if(row.trim())lines.push(row)
+  w=buf.width=Math.ceil(Math.max(...lines.map(l=>b.measureText(l.trim()).width)))+36;h=buf.height=lines.length*165
+  b.font=font;b.fillStyle='white';b.textAlign='center'
+  lines.forEach((l,i)=>b.fillText(l.trim(),w/2,127+i*165))
+ }
+ const data=b.getImageData(0,0,w,h).data
+ const imageMode=artType===2,opaque=imageMode&&data[3]>220&&data[w*4-1]>220
+ const light=idx=>data[idx]*.3+data[idx+1]*.58+data[idx+2]*.12
+ const whiteBg=opaque&&light(0)>170&&light(w*4-4)>170
+ const colors=art('Color').selectedIndex
+ let raw=[],left=w,right=0,top=h,bottom=0
+ for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){
+  const k=(y*w+x)*4,l=light(k)
+  if(data[k+3]<90||opaque&&(whiteBg?l>225:l<27))continue
+  left=Math.min(x,left);right=Math.max(x,right);top=Math.min(y,top);bottom=Math.max(y,bottom)
+  raw.push(k)
+ }
+ const dw=Math.max(2,right-left+2),dh=Math.max(2,bottom-top+2)
+ artAspect=dw/dh;artPoints=[]
+ const count=Math.min(raw.length,imageMode?4200:3200,Math.round(dw*dh*.115))
+ for(let j=0;j<count;j++){
+  const k=raw[Math.floor((j+R())*raw.length/count)],x=(k/4%w-left+1)/dw,y=(Math.floor(k/4/w)-top+1)/dh
+  const ink=colors===4?'rgb('+[0,1,2].map(i=>Math.min(255,Math.round(data[k+i]*.89+43))).join(',')+')':colors===3?'hsl('+Math.round(315*x+20*y)+',100%,69%)':artColors[colors][j%3]
+  artPoints.push({x,y,ink,r:R(),p:R()*T,a:R(),b:R()})
+ }
+ ctx.clearRect(0,0,720,262)
+ for(let j=0;j<96;j++){ctx.fillStyle='#f4eaff77';ctx.fillRect((j*137)%720,(j*j*77)%262,1.6,1.6)}
+ const size=Math.min(art('Hearts').checked?488:650,194*artAspect)
+ for(const p of artPoints){ctx.fillStyle=p.ink;ctx.fillRect(358+(p.x-.5)*size,129+(p.y-.5)*size/artAspect,3.2,3.2)}
+ if(art('Hearts').checked)for(const x of [64,656])heart16(ctx,x,131,35,1)
+ art('Play').disabled=!artPoints.length
+ art('Note').textContent=artPoints.length?'':imageMode?(artError||(artBitmap?'Ảnh thiếu tương phản. Hãy thử ảnh khác.':'Chọn ảnh để xem trước.')):'Nhập nội dung để trình diễn.'
+}
+function heart16(ctx,x,y,r,alpha){
+ ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#ff80a5';ctx.shadowColor='#ff2660';ctx.shadowBlur=5
+ for(let i=0;i<110;i++){
+  let a=T*i/110
+  ctx.fillRect(x+r*Math.sin(a)**3,y-r*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)+2)/16,2.4,2.4)
+ }
+ ctx.restore()
+}
+function artSwitch(n){
+ artType=n
+ artTabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(n===i));art(['Words','Shapes','Image'][i]).hidden=i!==n})
+ artIcons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===artIcon)))
+ art('Color').options[4].hidden=n!==2
+ if(n!==2&&art('Color').selectedIndex===4)art('Color').selectedIndex=0
+ artPreview()
+}
+artTabs.forEach((b,i)=>b.onclick=()=>{if(i===2)art('Color').selectedIndex=4;artSwitch(i)})
+artIcons.forEach((b,i)=>b.onclick=()=>{artIcon=i;artSwitch(1)})
+art('Open').onclick=()=>{opts.hidden=panel.hidden=true;artSwitch(artType);art('Box').showModal();art('Box').scrollTop=0}
+art('Close').onclick=()=>art('Box').close()
+art('Text').oninput=art('Color').onchange=art('Hearts').onchange=artPreview
+art('File').onchange=async e=>{
+ const file=e.target.files[0],seq=++artSeq
+ artBitmap?.close();artBitmap=null;artError='';artPreview()
+ if(!file)return
+ try{
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>20971520)throw Error()
+  const bitmap=await createImageBitmap(file)
+  if(seq!==artSeq){bitmap.close();return}
+  artBitmap=bitmap
+ }catch{if(seq===artSeq)artError='Chọn ảnh PNG, JPG hoặc WebP đọc được, tối đa 20 MB.'}
+ artPreview()
+}
+art('Play').onclick=()=>{
+ if(!photo||!notice.hidden){art('Note').textContent='Chờ tải xong cảnh rồi bấm lại nhé.';return}
+ if(!artPoints.length)return
+ art('Box').close();if(art('Record').checked)openStudio(true);else beginArt()
+}
+function beginArt(){
+ shows=[];draw(0)
+ artShow={start:performance.now(),z:cam.z,x:cam.x,y:cam.y}
+ cam.x=cam.y=.5;cam.z=1;cameraUpdate()
+ document.body.classList.add('performing');art('Stop').hidden=busyFilm
+}
+function stopArt(){
+ if(!artShow)return
+ const {x,y,z}=artShow;artShow=null;Object.assign(cam,{x,y,z});cameraUpdate()
+ art('Stop').hidden=true;document.body.classList.remove('performing');reveal();if(live)start()
+}
+art('Stop').onclick=stopArt
+addEventListener('keydown',e=>{if(e.key==='Escape'&&artShow&&!busyFilm)stopArt()})
+function drawArt(now){
+ const t=Math.max(0,(now-artShow.start)/1000)
+ if(t>=8.6){if(!busyFilm)stopArt();return}
+ const hearts=art('Hearts').checked,span=hearts?.66:.88
+ let limit=H*.65
+ for(let i=0;i<=70;i++)limit=Math.min(limit,ceiling(W*(.5+span*(i/70-.5))))
+ const band=Math.max(.13*H,limit*.78),width=Math.min(W*span,band*artAspect),height=width/artAspect
+ const mid=Math.max(height*.55,limit*.52),scale=Math.min(W,H)
+ mc.save();mc.clip(mask);mc.globalCompositeOperation='lighter'
+ for(let i=0;i<5;i++){
+  const age=t-i*.19,tx=W*(.5+(i-2)*.125),base=W*(.5+(i-2)*.06)
+  if(age<0||age>1.55)continue
+  for(let j=0;j<38;j++){
+   const u=age-j*.01
+   if(u<0||u>1.16)continue
+   const f=u/1.16,x=base+(tx-base)*f,y=mid+(H-mid)*(1-f)**1.62
+   mc.globalAlpha=1-j/38;mc.fillStyle='#ffdf9c';mc.fillRect(x,y,2,4)
+   if(!j)glow(mc,x,y,17,'#ffc279')
+  }
+ }
+ const dot=Math.min(2.6,Math.max(.95,Math.sqrt(width*height/artPoints.length)*.49))
+ for(const p of artPoints){
+  const i=Math.min(4,Math.floor(p.x*5)),u=t-1.16-i*.19-p.a*.23
+  if(u<0)continue
+  const f=Math.min(1,u/1.56),ease=1-(1-f)**3,drift=Math.max(0,t-5.85-p.b*.95)
+  if(drift>1.75)continue
+  const spread=scale*.15*Math.sin(f*Math.PI)*p.r
+  const x=W*.5+(i-2)*W*.125*(1-ease)+(p.x-.5)*width*ease+spread*Math.cos(p.p)+(p.a-.5)*drift*scale*.14
+  const y=mid+(p.y-.5)*height*ease+spread*Math.sin(p.p)+drift*drift*scale*(.09+.18*p.r)
+  mc.globalAlpha=(.74+.25*Math.sin(p.p+t*4))*(1-drift/1.75)
+  mc.fillStyle=p.ink;mc.fillRect(x,y,dot,dot*(1+drift*1.7))
+  if(p.r>.91){mc.globalAlpha*=.15;mc.fillRect(x-dot,y-dot,dot*3,dot*3)}
+ }
+ if(hearts)for(const side of [-1,1]){
+  const age=t-3.15-(side+1)*.17
+  if(age>0&&age<3.6){
+   const x=W*(.5+side*.414),r=Math.min(W*.064,band*.34)*(1-Math.exp(-age*4))
+   heart16(mc,x,Math.min(mid,ceiling(x)-r*1.15),r,Math.min(1,(3.6-age)*1.8))
+  }
+ }
+ mc.restore()
 }
 
 restoreClimate();addEventListener('hashchange',()=>{if(!busyFilm&&location.hash.startsWith('#map=')){readShow();loadScene();resetSky()}});readShow();loadScene();resetSky();cameraUpdate();reveal();addEventListener('resize',cameraUpdate);addEventListener('resize',resetSky);requestAnimationFrame(shower)
