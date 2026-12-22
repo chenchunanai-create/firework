@@ -528,7 +528,7 @@ const contours=[
 [0,81,51,83,100,78,120,80,177,98,200,104,226,96,244,92,266,84,282,88,298,78,341,80,400,75]]
 const cache=new Map()
 photos.push(...[["https://s3-ap-northeast-1.amazonaws.com/thegate/2024/03/07/12/21/48/kyoto-famous-beautiful-cherryblossom-is-lit-up-viewing-spot-popular-hanami-spot-kiyomizudera-temple.jpg"],["https://cdnimg.co/7841ac0f-7ea2-41e6-bee1-97eab6fd59b5/2140baa1-183b-4ae3-96dc-8b1c1f0db5b9/at-what-time-does-the-eiffel-tower-light-up-eiffel-tower.jpg"],["https://wallpaper.forfun.com/fetch/70/70fb9b6d921a27b584cd33f89179eb9b.jpeg"],["https://silveranttattoo.com/public_folder/files_upload/202506/1749266436-da-lat-by-nightjpg.webp"],["https://trungphamphotos.com/cdn/shop/articles/Hoi_An_night_4M.jpg?v=1670579792"],["https://wanderon-images.gumlet.io/blogs/new/2024/04/how-glowing-beaches-of-vaadhoo-island-in-maldives-created.png"],["https://images.prismic.io/visiticeland/13eed82e-ff5b-4f56-95aa-88323a583a67_Kirkjufell_Northern%20Lights_3000.jpg?auto=compress%2Cformat&fit=max&h=1746&ixlib=gatsbyFP&w=2619"],["https://pub-ff5b8854bdbd440ebfb945d56cb7c1fb.r2.dev/destinations/santorini.jpg"]])
-contours.push(...[[0,75,42,75,83,66,144,60,176,63,242,63,260,69,265,53,290,45,301,39,306,17,310,39,328,47,351,52,350,68,400,66],[0,26,26,26,64,48,44,88,26,109,192,107,201,98,210,75,217,18,222,18,229,74,242,102,301,100,400,100],[0,38,62,51,92,61,129,62,147,67,174,71,228,75,241,71,253,59,277,54,323,53,345,47,400,45],[0,40,58,26,147,31,169,41,206,25,267,31,336,40,400,39],[0,55,52,54,95,41,137,51,167,46,192,58,234,47,266,38,322,33,400,44],[0,30,43,43,81,42,103,55,149,59,178,66,179,74,400,74],[0,76,93,81,190,84,222,78,253,59,269,71,328,84,400,84],[0,50,47,49,88,47,138,45,194,49,242,43,273,33,328,33,347,21,400,13]])
+contours.push(...[[0,75,42,75,83,66,144,60,176,63,242,63,260,69,265,53,290,45,301,39,306,17,310,39,328,47,351,52,350,68,400,66],[0,26,26,26,64,48,44,88,26,109,192,107,201,98,210,75,217,18,222,18,229,74,242,102,301,100,400,100],[0,38,62,51,92,61,129,62,147,67,174,71,228,75,241,71,253,59,277,54,323,53,345,47,400,45],[0,40,58,26,147,31,169,41,206,25,267,31,336,40,400,39],[0,55,52,54,95,41,137,51,167,46,192,58,234,47,266,38,322,33,400,44],[0,30,13,26,36,31,41,37,52,46,68,47,74,43,82,46,95,49,101,55,115,57,135,58,155,64,172,65,179,68,180,74,400,74],[0,76,93,81,190,84,222,78,253,59,269,71,328,84,400,84],[0,50,47,49,88,47,138,45,194,49,242,43,273,33,328,33,347,21,400,13]])
 const moodSelect=document.getElementById('moodSelect')
 const presets={
  chill:[12,4,4,.5],romantic:[8,3,2,1],lonely:[9,2,4,.5],festival:[11,6,0,4],healing:[13,4,3,.5]
@@ -1109,6 +1109,74 @@ function ripples(ctx,now){
  }
 }
 
+var airMask,airFade,burstLayer,coast
+function prepareAir(dx,dy,dw,dh){
+ coast=null
+ const ratio=Math.min(bg.width/W,1.5),width=Math.ceil(W*ratio),height=Math.ceil(H*ratio)
+ function layer(){
+  const a=document.createElement('canvas');a.width=width;a.height=height
+  const ctx=a.getContext('2d');ctx.scale(width/W,height/H);return ctx
+ }
+ const edge=layer()
+ if(scene===12){
+  try{
+   const raw=document.createElement('canvas')
+   raw.width=900;raw.height=600
+   const src=raw.getContext('2d');src.drawImage(photo,0,0,900,600)
+   const pix=src.getImageData(0,0,900,600).data
+   const heights=new Float32Array(900)
+   for(let x=0;x<900;x++){
+    let y=280
+    if(x<404)for(let j=90;j<280;j++){
+     const a=(900*j+x)*4
+     if(pix[a]+pix[a+1]+pix[a+2]<125&&pix[a+3600]+pix[a+3601]+pix[a+3602]<148){y=j;break}
+    }
+    heights[x]=dy+dh*y/600
+   }
+   coast={dx,dw,heights}
+   mask=new Path2D();mask.moveTo(dx,0)
+   for(let x=0;x<900;x++)mask.lineTo(dx+x*dw/900,heights[x])
+   mask.lineTo(dx+dw,heights[899]);mask.lineTo(dx+dw,0);mask.closePath()
+  }catch{}
+ }
+ const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+ const bands=new Float32Array(width)
+ for(let x=0;x<width;x++)bands[x]=Math.max(0,ceiling(x*W/width)*height/H)
+ function gradient(ctx,depth,soft){
+  const data=ctx.createImageData(width,height),rgba=data.data
+  for(let x=0;x<width;x++){
+   const end=Math.min(height,Math.ceil(bands[x])),span=depth*height
+   for(let y=0;y<end;y++){const k=(y*width+x)*4;rgba[k]=8;rgba[k+1]=9;rgba[k+2]=35;rgba[k+3]=255*smooth((bands[x]-y)/span)*(soft?.80*(1-smooth(y/(height*.65))):1)}
+  }
+  ctx.putImageData(data,0,0)
+  if(soft){
+   const blurred=layer()
+   blurred.filter='blur('+Math.max(2,height*.019)+'px)'
+   blurred.drawImage(ctx.canvas,0,-H*.043,W,H*1.09)
+   ctx.globalCompositeOperation='copy';ctx.drawImage(blurred.canvas,0,0,W,H);ctx.globalCompositeOperation='destination-in';ctx.drawImage(airMask,0,0,W,H)
+  }
+ }
+ gradient(edge,scene===12?.026:.045,false)
+ airMask=edge.canvas
+ const fade=layer();gradient(fade,.20,true);airFade=fade.canvas
+ burstLayer=layer()
+}
+function soften(ctx,alpha){
+ ctx.save();ctx.globalCompositeOperation='destination-in';ctx.globalAlpha=1
+ ctx.drawImage(alpha,0,0,W,H);ctx.restore()
+}
+function stellarPlate(){
+ const layer=document.createElement('canvas')
+ layer.width=bg.width;layer.height=bg.height
+ const pen=layer.getContext('2d');pen.scale(bg.width/W,bg.height/H)
+ nightSky(pen);soften(pen,airFade)
+ return layer
+}
+function ambientSky(){
+ const layer=stellarPlate()
+ g.save();g.globalCompositeOperation='lighter';g.drawImage(layer,0,0,W,H);g.restore()
+}
+
 let canopy
 function paintPhoto(){
  canopy=null;nightPlate=null;branchBuffer=null
@@ -1202,19 +1270,27 @@ function paintPhoto(){
  let p=contours[scene];mask=new Path2D();mask.moveTo(0,0)
  horizon=[]
  for(let i=0;i<p.length;i+=2){let x=dx+dw*p[i]/400,y=dy+dh*p[i+1]/160-2;mask.lineTo(x,y);horizon.push([x,y])}
- mask.lineTo(W,0);mask.closePath();cosCache=null;glints.length=0;if(!cosEnabled&&scene!==2&&scene!==14&&atmosphere!=='lonely')nightSky()
+ mask.lineTo(W,0);mask.closePath();prepareAir(dx,dy,dw,dh);cosCache=null;glints.length=0;if(!cosEnabled&&scene!==2&&scene!==14&&atmosphere!=='lonely')ambientSky()
 }
 function ceiling(x){
+ if(coast)return coast.heights[Math.min(899,Math.max(0,Math.floor((x-coast.dx)*900/coast.dw)))]
  for(let i=1;i<horizon.length;i++){
  let [a,b]=horizon[i-1],[d,e]=horizon[i]
  if(d>=x)return b+(e-b)*(x-a)/(d-a||1)}
  return H*.7
 }
 function resize(keep){
+ const oldW=W,oldH=H,oldD=D
 W=innerWidth;H=innerHeight;L=H*.79;D=Math.min(W*.65,H);let d=Math.min(devicePixelRatio,2)
 for(let a of [sky,bg]){a.width=W*d;a.height=H*d;a.getContext('2d').scale(d,d)}
 if(photo)paintPhoto();else{g.fillStyle='#06091d';g.fillRect(0,0,W,H)}
-if(artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
+if(oldW&&oldH&&oldD&&(oldW!==W||oldH!==H)){
+ for(const s of shows){
+ s.x*=W/oldW;s.y*=H/oldH
+ for(const p of s.p){p[0]*=D/oldD;p[1]*=D/oldD}
+ }
+}
+if(live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false){
 if(!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
@@ -1239,7 +1315,11 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({depth:manual||wish?0:.06+R()*.16,x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>48)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};c.save();c.clip(mask);c.globalCompositeOperation='lighter';c.lineCap='round'
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};if(shows.length&&burstLayer){drawBurstLayer(dt,burstLayer);c.save();c.globalCompositeOperation='lighter';c.drawImage(burstLayer.canvas,0,0,W,H);c.restore()}
+ c.save();c.clip(mask)
+if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
+c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
+function drawBurstLayer(dt,c){c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let [x,y]=projectShell(s),{h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
 if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(cam.x*W-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
 glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
@@ -1248,8 +1328,7 @@ for(let [vx,vy,life,color] of p){if(u>life)continue
 let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
 c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
-if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
-c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
+soften(c,airMask)}
 function frame(ms){if(artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&+speed.value>0&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next+=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
 run.onclick=()=>{
@@ -1462,7 +1541,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=17.2'
+ url.search='?v=17.3'
  url.hash=new URLSearchParams({map:place.value,cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -1888,15 +1967,12 @@ function cosLuna(x,y,r,phase){
 }
 function cosDraw(now){
  if(!cosCache){
-  cosCache=document.createElement('canvas');cosCache.width=bg.width;cosCache.height=bg.height
-  const pen=cosCache.getContext('2d');pen.scale(bg.width/W,bg.height/H);nightSky(pen)
+  cosCache=stellarPlate()
  }
  c.save();c.clip(mask)
  const dim=wxMode===6?.45:1
  c.globalAlpha=dim*+cosGlow.value/100
- const veil=c.createLinearGradient(0,0,0,H*.55)
- veil.addColorStop(0,'#080923cc');veil.addColorStop(1,'#16133900')
- c.fillStyle=veil;c.fillRect(0,0,W,H)
+ c.drawImage(airFade,0,0,W,H)
  c.globalCompositeOperation='lighter';c.drawImage(cosCache,0,0,W,H)
  c.globalCompositeOperation='source-over';c.globalAlpha=dim
  const u=Math.min(W,H),[atlas,world,luna]=cosLists.map(s=>s.selectedIndex)
