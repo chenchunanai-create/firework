@@ -279,6 +279,17 @@ header #place{margin-left:0}
 @media(max-width:740px) and (orientation:portrait){
 #earthBox{padding:14px;width:min(96vw,460px)}.egHead strong{font-size:19px}.egLayout{display:block}.egSky{width:100%;font-size:12px}#earthView{width:min(100%,36dvh);margin:auto}.egPhoto{height:clamp(76px,14dvh,148px)}.egPhoto div{padding:10px 14px}.egPhoto strong{font-size:21px}#earthList{margin:10px 0;gap:4px}#earthList button{font-size:12px;padding:7px 0}}
 @media(orientation:landscape) and (max-height:550px){#earthBox{padding:10px 18px}.egSky{width:43%;font-size:11px}.egPhoto{height:65px}.egPhoto div{padding:6px 12px}.egPhoto strong{font-size:18px}#earthList{gap:3px;margin:6px 0}#earthList button{padding:4px 0;font-size:11px}.egPanel{padding:0}#earthGo{padding:7px}}
+
+#rmOpen,#rmBox{position:fixed;left:3.5%;color:#fff;background:#101329ed;border:1px solid #ffffff38;box-shadow:0 12px 44px #04031866;backdrop-filter:blur(18px)}
+#rmOpen{z-index:3;bottom:calc(5% + 159px);display:flex;gap:7px;align-items:center;color:#ffe0b2;padding:11px 16px;transition:opacity .3s;background:var(--glass)}
+#rmOpen.active:before{content:'';background:#6efdc1;width:8px;height:8px;box-shadow:0 0 12px #53ffbf;border-radius:50%}#rmOpen.unread:after{content:'';position:absolute;top:0;right:1px;width:10px;height:10px;border-radius:50%;background:#ff8a7c}
+.quiet #rmOpen:not(.active){opacity:0;pointer-events:none}
+#rmBox[hidden],#rmBox [hidden],:is(.performing,.watching,.filming,.flying,.focusMode) :is(#rmOpen,#rmBox),.rmGuest :is(#place,#earthOpen,#moodSelect,#run,#tune),.rmOn :is(#cdOpen,#artOpen,#wishOpen,#studioOpen){display:none!important}
+#rmBox{top:max(88px,12%);z-index:9;width:min(348px,94vw);max-height:calc(100dvh - 110px);overflow:auto;box-sizing:border-box;border-radius:24px;padding:18px;font:14px system-ui;background:radial-gradient(ellipse at 100% 0%,#433250aa,transparent 55%),#0b1025ed}
+.rmRow{display:flex;align-items:center;gap:8px;justify-content:space-between}#rmBox strong{font-size:19px;letter-spacing:-.45px}#rmBox button{color:white;border:1px solid #ffffff24;background:#ffffff0e;font:600 13px system-ui;padding:10px 13px;flex:1;white-space:nowrap}#rmBox #rmHide{flex:none;padding:0;width:33px;height:33px;font-size:20px}#rmBox #rmLeave{color:#ffbfb9}#rmBox .rmGold{background:linear-gradient(110deg,#ffe19e,#ffa586);color:#291834}#rmJoin,#rmCancel{width:100%}#rmBox button:hover{filter:brightness(1.16);border-color:#ffc79088}
+#rmBox input{box-sizing:border-box;display:block;width:100%;border-radius:13px;background:#05081f99;border:1px solid #ffffff32;padding:12px;color:white;font:14px system-ui;margin:10px 0}#rmBox input::placeholder{color:#a8adc5}#rmBox p{color:#c5c9df;font:13px/1.5 system-ui;margin:12px 0}#rmEntry p:last-child{font-size:11px;margin-bottom:0}#rmInfo{font-size:13px;color:#ffdb9e;margin:8px 0 13px;overflow-wrap:anywhere}#rmInfo:empty{display:none}
+#rmLog{max-height:min(24dvh,190px);overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}#rmLog div{padding:6px 9px;margin:4px 0;border-radius:10px;background:#ffffff09}#rmLog b{color:#ffce93}#rmFloat{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}#rmFloat div{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);text-align:center;font:600 clamp(16px,2vw,25px) system-ui;color:#ffe5a8;text-shadow:0 0 10px #ff9130,0 2px 6px #040323;overflow-wrap:anywhere;width:min(75vw,540px);animation:rmFly 7s ease-out forwards}@keyframes rmFly{0%{opacity:0}12%,73%{opacity:1}100%{opacity:0;bottom:76%}}
+@media(max-width:940px){#rmOpen{left:2.4%;bottom:calc(4% + 152px)}}@media(max-width:720px){#rmOpen{bottom:calc(157px + env(safe-area-inset-bottom));padding:9px}#rmOpen span{display:none}#rmBox{left:3%;top:14px;max-height:calc(100dvh - 28px);padding:15px}#rmBox input{font-size:16px}}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
@@ -466,7 +477,15 @@ header #place{margin-left:0}
 <div id="earthList"></div>
 <button id="earthGo">Đến đây →</button>
 </div></div></dialog>
-<script>
+<button id="rmOpen" aria-label="Phòng xem chung"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14q4 .6 4 6"/></svg><span>Xem chung</span></button>
+<section id="rmBox" hidden aria-label="Phòng xem chung">
+<div class="rmRow"><strong>Phòng xem chung</strong><button id="rmHide" aria-label="Thu gọn phòng">−</button></div>
+<div id="rmInfo" role="status"></div>
+<div id="rmEntry"><p id="rmDesc"></p><input id="rmName" aria-label="Biệt danh" placeholder="Biệt danh của bạn" maxlength="20" autocomplete="off"><button id="rmJoin" class="rmGold"></button><p>Chỉ gửi link cho người bạn tin tưởng. Phòng dùng PeerJS và kết nối trực tiếp, có thể lộ IP cho người cùng kết nối. Không cần camera hay mic.</p></div>
+<div id="rmInside" hidden><div class="rmRow"><button id="rmCopy">Sao chép link mời</button><button id="rmLeave">Rời phòng</button></div>
+<input id="rmUrl" hidden readonly aria-label="Link mời"><p id="rmGuide"></p><div id="rmLog" role="log"></div>
+<form id="rmForm"><input id="rmMsg" placeholder="Tin nhắn hoặc điều ước…" maxlength="160" autocomplete="off" aria-label="Tin nhắn hoặc điều ước"><div class="rmRow"><button class="rmGold">Gửi</button><button type="button" id="rmWish">✦ Thả điều ước</button></div></form></div>
+<button id="rmCancel" hidden>Hủy kết nối</button></section><div id="rmFloat"></div><script>
 if(location.origin==='http://localhost:18764' && 'serviceWorker' in navigator){
  navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
  document.getElementById('run').title='Đã lưu Firework trên trình duyệt này'
@@ -1488,28 +1507,33 @@ if(oldW&&oldH&&oldD&&(oldW!==W||oldH!==H)){
 }
 if(clockShow||lampOn||live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
-function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false){
-if(!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
-let mode=wish?1:kind.selectedIndex
-if(!mode){mode=t?1:1+Math.floor(R()*8);if(!t&&mode===previous)mode=mode%8+1;previous=mode}
-const p=[],n=mode===4?84:150,pal=colors[chosen],scale=D*r
-if(!wish&&chosen===6)h=R()*360
+function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false,remote=null){
+const colorIndex=remote?remote.color:chosen
+let seed=remote?remote.seed:Math.floor(Math.random()*4294967296)
+const initialSeed=seed,rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+if(!remote&&!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
+let mode=remote?remote.mode:wish?1:kind.selectedIndex
+if(!mode){mode=t?1:1+Math.floor(rand()*8);if(!t&&mode===previous)mode=mode%8+1;previous=mode}
+const p=[],n=mode===4?84:150,pal=colors[colorIndex],scale=D*r
+if(!remote&&!wish&&colorIndex===6)h=rand()*360
+if(!remote&&fwRoom&&(fwRoom.host||manual))fwRoom.fire([x,y,h,t,r,+wish,+manual,mode,colorIndex,initialSeed])
+seed=initialSeed
 for(let i=0;i<n;i++){
-let a=i*T/n,v=1,life=1.55+R()*.55,dx,dy
+let a=i*T/n,v=1,life=1.55+rand()*.55,dx,dy
 switch(mode){
-case 1:a=i*2.39996;v=Math.sqrt(1-R()**2);break
+case 1:a=i*2.39996;v=Math.sqrt(1-rand()**2);break
 case 2:dx=Math.sin(a)**3;dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)+2)/16;break
 case 3:v=i%2?1:.57;break
-case 4:a=Math.PI+.12+R()*(Math.PI-.24);v=.48+R()*.62;life=2.1+R()*.55;break
+case 4:a=Math.PI+.12+rand()*(Math.PI-.24);v=.48+rand()*.62;life=2.1+rand()*.55;break
 case 5:{let j=i/15,m=Math.floor(j),u=j-m,z=m*T/10-T/4,w=z+T/10,l=m%2?.44:1;dx=Math.cos(z)*l*(1-u)+Math.cos(w)*(1.44-l)*u;dy=Math.sin(z)*l*(1-u)+Math.sin(w)*(1.44-l)*u;break}
 case 6:v=.09+.93*i/n;a=a*1.65+(i%3)*T/3;break
 case 7:v=.2+.82*Math.abs(Math.cos(a*3));break
-case 8:if(i%2){dx=Math.cos(a);dy=.23*Math.sin(a)-.34*dx}else v=.46*Math.sqrt(1-R()**2);break
+case 8:if(i%2){dx=Math.cos(a);dy=.23*Math.sin(a)-.34*dx}else v=.46*Math.sqrt(1-rand()**2);break
 }
-let color=wish?(h+(i%5===0?26:0)+R()*14+352)%360:chosen===6?h+(i%4)*72:chosen?pal[i%pal.length]:h+360*i/n
+let color=wish?(h+(i%5===0?26:0)+rand()*14+352)%360:colorIndex===6?h+(i%4)*72:colorIndex?pal[i%pal.length]:h+360*i/n
 p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(color%360)])
 }
-shows.push({depth:manual||wish?0:.06+R()*.16,x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
+shows.push({depth:manual||wish?0:.06+rand()*.16,x:x*W,y:y*H,h:!wish&&colorIndex&&colorIndex!==6?pal[0]:h,t,p,mode})
 if(shows.length>48)shows.shift()}
 function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(artShow?.birthday){
  const elapsed=(performance.now()-artShow.start)/1000
@@ -1744,12 +1768,12 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=21'
+ url.search='?v=22'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
-function readShow(){
- const q=new URLSearchParams(location.hash.slice(1))
+function readShow(raw=location.hash.slice(1)){
+ const q=new URLSearchParams(raw)
  function valid(k,max){
   const raw=q.get(k)
   return raw!==null&&/^\d+$/.test(raw)&&+raw<=max
@@ -2956,5 +2980,84 @@ box.onclose=()=>{cancelAnimationFrame(frame);drag=null;reveal()}
 el('Go').onclick=()=>{box.close();place.value=id;loadScene()}
 
 
+})()
+
+var fwRoom
+;(()=>{
+const ui=k=>document.getElementById('rm'+k),box=ui('Box'),open=ui('Open'),log=ui('Log'),msg=ui('Msg'),invite=new URLSearchParams(location.hash.slice(1)).get('room')
+let target=/^fw22-[0-9a-f]{32}$/.test(invite)?invite:'',current=null
+function note(s){ui('Info').textContent=s}
+function toggle(show){box.hidden=!show;if(show){panel.hidden=opts.hidden=true;open.classList.remove('unread');log.scrollTop=log.scrollHeight;reveal()}}
+function entry(){ui('Join').textContent=target?'Vào phòng':'Tạo phòng riêng';ui('Desc').textContent=target?'Bạn được mời xem pháo hoa. Vào phòng để theo dõi bầu trời của chủ phòng.':'Mời bạn cùng xem pháo hoa, trò chuyện và thả điều ước. Tối đa 8 người kể cả bạn.'}
+function display(connected,pending=false){ui('Entry').hidden=connected||pending;ui('Inside').hidden=!connected;ui('Cancel').hidden=!pending;open.classList.toggle('active',connected);open.querySelector('span').textContent=connected?'Trong phòng':'Xem chung';document.body.classList.toggle('rmOn',connected);document.body.classList.toggle('rmGuest',connected&&!!target)}
+open.onclick=()=>toggle(box.hidden);ui('Hide').onclick=()=>toggle(false)
+entry();if(target&&!clockShow&&!document.querySelector('dialog[open]'))toggle(true)
+function end(text='',forget=false){
+ const s=current;current=fwRoom=null
+ if(s){clearTimeout(s.timer);clearInterval(s.poll);s.peer?.destroy()}
+ if(forget&&target){target='';history.replaceState(null,'',location.pathname+location.search)}
+ ui('Url').hidden=true;ui('Url').value='';msg.value='';log.replaceChildren();ui('Float').replaceChildren();display(false);entry();note(text);toggle(!!text)
+}
+ui('Leave').onclick=ui('Cancel').onclick=()=>end('',true)
+addEventListener('pagehide',()=>end())
+function line(name,text,wish=false){
+ const row=document.createElement('div'),label=document.createElement('b');label.textContent=(wish?'✦ ':'')+name+'  ';row.append(label,document.createTextNode(text));log.append(row);if(log.children.length>60)log.firstChild.remove();log.scrollTop=log.scrollHeight
+ if(box.hidden)open.classList.add('unread')
+ if(wish){const float=ui('Float'),n=document.createElement('div');n.textContent='✦ '+text+' · '+name;float.append(n);if(float.children.length>3)float.firstChild.remove();setTimeout(()=>n.remove(),7400)}
+}
+function library(){return new Promise((ok,no)=>{
+ if(window.Peer)return ok();const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.onload=()=>window.Peer?ok():no();script.onerror=no;document.head.append(script)
+})}
+ui('Join').onclick=async()=>{
+ if(current)return
+ const host=!target,name=ui('Name').value.trim()||(host?'Chủ phòng':'Khách'),id=target||'fw22-'+crypto.randomUUID().replaceAll('-','')
+ const s=current={host,id},clients=new Set();let up=false,prev='',count=1,peer
+ const active=()=>current===s,fail=()=>{if(active())end(host?'Không kết nối được máy chủ phòng. Hãy thử lại.':'Không vào được phòng. Kiểm tra link, mạng và hỏi xem chủ phòng còn mở trang không.')}
+ display(false,true);note('Đang kết nối…');s.timer=setTimeout(fail,25000)
+ function send(data,skip){for(const c of clients)if(c.open&&c!==skip){try{c.send(data)}catch{c.close()}}}
+ function status(){note((host?'Chủ phòng':'Khách')+' · '+count+'/8 người · '+name)}
+ function state(){return new URL(shareURL()).hash.slice(1)}
+ function update(force=false){if(!host||!active())return;count=clients.size+1;const q=state();if(force||prev!==q){prev=q;send({op:'sky',q,count});status()}}
+ function ready(){clearTimeout(s.timer);up=true;fwRoom=s;display(true);status();ui('Copy').hidden=!host;ui('Guide').textContent=host?'Chọn cảnh rồi bấm Run hoặc chạm bầu trời. Giữ tab mở để duy trì phòng.':'Chủ phòng chọn cảnh và điều khiển Run. Chạm bầu trời để bắn cùng nhau.';if(host)s.poll=setInterval(()=>update(),850)}
+ function speak(wish){const text=msg.value.trim();if(!text)return;if(!clients.size){note('Chưa có khách. Hãy gửi link mời trước.');return}const m={op:'chat',name,text,wish};send(m);line(name,text,wish);msg.value=''}
+ ui('Form').onsubmit=e=>{e.preventDefault();speak(false)};ui('Wish').onclick=()=>speak(true)
+ s.fire=(p)=>{if(clients.size)send({op:'fire',p})}
+ function receive(c,m){
+ if(!active()||!clients.has(c)||!m)return
+ if(!host&&m.op==='sky'&&typeof m.q==='string'&&m.q.length<700&&m.q.startsWith('map=')){
+  if(!up){transport(false);shows=[];ready()}
+  count=Number.isInteger(m.count)?m.count:2;status()
+  if(prev!==m.q){prev=m.q;readShow(m.q);loadScene();resetSky()}
+  return
+ }
+ if(!up)return
+ if(m.op==='chat'&&typeof m.name==='string'&&typeof m.text==='string'&&m.text.length<=160&&m.name.length<=20){
+  if(Date.now()-(c.chatAt||0)<250)return;c.chatAt=Date.now();line(m.name,m.text,!!m.wish);if(host)send({op:'chat',name:m.name,text:m.text,wish:!!m.wish},c)
+ }else if(m.op==='fire'){
+  const p=m.p;if(!Array.isArray(p)||p.length!==10||!p.every(Number.isFinite))return
+  const [x,y,h,t,r,w,a,mode,color,seed]=p
+  if(x<-.5||x>1.5||y<-.5||y>1.5||r<0||r>.6||t<0||t>2||!Number.isInteger(mode)||mode<1||mode>8||!Number.isInteger(color)||!colors[color])return
+  if(Date.now()-(c.fireAt||0)>1000){c.fireAt=Date.now();c.shots=0}if(++c.shots>24)return
+  if(host)send({op:'fire',p},c)
+  if(photo&&!cameraBusy()){launch(x,y,h,t,r,!!w,!!a,{mode,color,seed});start()}
+ }
+ }
+ function attach(c){
+  const drop=()=>{if(!active())return;if(clients.delete(c)&&host)update(true);if(!host)fail()}
+  c.on('error',drop);c.on('close',drop);c.on('data',m=>receive(c,m));c.on('open',()=>{
+   if(!active()||clients.size>=7){c.close();return}
+   clients.add(c);if(host)update(true)
+  })
+ }
+ try{
+  await library();if(!active())return
+  peer=s.peer=new Peer(host?id:'fwguest-'+crypto.randomUUID(),{secure:true,debug:0})
+  peer.on('error',e=>{if(!active())return;if(!up||e.type==='unavailable-id')fail();else if(host)note('Lỗi kết nối. Hãy kiểm tra mạng nếu khách không vào được.')})
+  peer.on('disconnected',()=>{if(active()&&!peer.destroyed){note('Đang kết nối lại máy chủ…');setTimeout(()=>{if(active()&&peer.disconnected&&!peer.destroyed)peer.reconnect()},2500)}})
+  peer.on('connection',c=>{if(host&&clients.size<7)attach(c);else c.close()})
+  peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
+ }catch{fail()}
+}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;try{await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 </script></html>
