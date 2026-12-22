@@ -163,6 +163,17 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 #lampOff[hidden],#lampPanel[hidden],#wishForm[hidden]{display:none!important}
 body.lit #wishOpen{border-color:#ffbc79aa;box-shadow:0 0 18px #ff873c44}
 @media(max-width:720px){#wishBox{padding:17px}#lampNav button{font-size:12px}#wishOpen{white-space:nowrap}}
+
+#artBox #artTabs button{font-size:12px;white-space:nowrap;min-width:0}
+#artBox #artTabs button:last-child{flex:1.25;color:#ffca9e;border-color:#ffbd8266}
+#artBox #artTabs button:last-child[aria-pressed=true]{color:#261b2a}
+#artBox #artBirthday .birthRow{display:grid;grid-template-columns:1fr 84px;gap:10px}
+#artBox #artBirthday label{display:block;margin:0 0 9px;color:#f1e7e5;font-size:13px}
+#artBox #artBirthday input,#artBox #artBirthday textarea{margin-top:5px;padding:9px 10px;display:block;font:14px system-ui}
+#artBirthday textarea{box-sizing:border-box;resize:vertical;width:100%;min-height:56px;border-radius:12px;background:#101429;color:white;border:1px solid #ffffff32}
+#birthLength{float:right;color:#b9c1d9;font-size:11px}
+#artBox #birthHelp{color:#ffce9b}
+@media(max-width:420px){#artBox{padding:15px}#artBox #artTabs{gap:4px}#artBox #artTabs button{font-size:11px}}
 </style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
@@ -217,21 +228,25 @@ body.lit #wishOpen{border-color:#ffbc79aa;box-shadow:0 0 18px #ff873c44}
 </div>
 <details open id="songs"><summary>Danh sách YouTube</summary><div id="list"></div><form><section><input required placeholder="Dán link YouTube" aria-label="Link YouTube"><button style="flex:none">Thêm</button></section></form></details><div id="player"></div></aside>
 
-<button id="artOpen" aria-label="Pháo nghệ thuật" title="Pháo nghệ thuật">✦　Tạo chữ</button>
+<button id="artOpen" aria-label="Pháo nghệ thuật" title="Tạo chữ, biểu tượng, ảnh và sinh nhật">✦　Tạo chữ</button>
 <button id="artStop" hidden>■　Dừng màn diễn</button>
 <dialog id="artBox" aria-labelledby="artTitle">
 <button id="artClose" aria-label="Đóng pháo nghệ thuật">×</button>
 <h2 id="artTitle">Pháo nghệ thuật</h2>
-<nav id="artTabs"><button>Chữ</button><button>Biểu tượng</button><button>Ảnh</button></nav>
+<nav id="artTabs"><button>Chữ</button><button>Biểu tượng</button><button>Ảnh</button><button>Sinh nhật</button></nav>
 <canvas id="artPreview" width="720" height="262" aria-label="Xem trước hạt sáng"></canvas>
-<div id="artWords"><input id="artText" aria-label="Tên hoặc lời nhắn" maxlength="36" placeholder="Nhập tên hoặc lời nhắn" value="I LOVE YOU" autocomplete="off"><p>Tối đa 36 ký tự. Câu ngắn sẽ dễ đọc hơn.</p></div>
+<div id="artBirthday" hidden>
+<div class="birthRow"><label>Tên người nhận<input id="birthName" placeholder="Ví dụ: Minh Anh" maxlength="28" autocomplete="off"></label><label>Tuổi<input id="birthAge" type="number" min="1" max="120" placeholder="18" inputmode="numeric" autocomplete="off"></label></div>
+<label><output id="birthLength">0 / 140</output>Lời chúc<textarea id="birthWish" aria-label="Lời chúc" maxlength="140" rows="2" placeholder="Chúc bạn tuổi mới thật nhiều niềm vui!" autocomplete="off"></textarea></label>
+<p id="birthHelp">Chỉ cần nhập tên. Màn diễn kéo dài 18 giây.</p>
+</div><div id="artWords"><input id="artText" aria-label="Tên hoặc lời nhắn" maxlength="36" placeholder="Nhập tên hoặc lời nhắn" value="I LOVE YOU" autocomplete="off"><p>Tối đa 36 ký tự. Câu ngắn sẽ dễ đọc hơn.</p></div>
 <div id="artShapes" hidden><nav id="artIcons"><button aria-label="Trái tim">♥</button><button aria-label="Ngôi sao">★</button><button aria-label="Vô cực">∞</button><button aria-label="Mặt trăng">☾</button><button aria-label="Bông hoa">✿</button></nav></div>
 <div id="artImage" hidden><input type="file" id="artFile" aria-label="Chọn ảnh" accept="image/png,image/jpeg,image/webp"><p>Chọn PNG, JPG hoặc WebP. Ảnh có nền trong suốt hoặc tương phản cao sẽ rõ nhất.</p></div>
 <label>Màu hạt sáng<select id="artColor"><option>Vàng champagne</option><option>Hồng đào</option><option>Xanh băng</option><option>Cầu vồng</option><option hidden>Màu ảnh gốc</option></select></label>
 <label><input type="checkbox" id="artHearts" checked>Pháo trái tim hai bên</label>
 <p role="status" id="artNote"></p>
 <label><input type="checkbox" id="artRecord">Quay video màn diễn</label><button id="artPlay">▶　Trình diễn</button>
-<p>Chữ và ảnh chỉ xử lý trên máy, không lưu vào link chia sẻ.</p>
+<p>Tên, tuổi, lời chúc và ảnh chỉ xử lý trên máy. Link chia sẻ chỉ lưu khung cảnh và hiệu ứng.</p>
 </dialog>
 <button id="wishOpen" title="Lễ hội đèn trời và Điều ước">✧　Đèn trời</button>
 <dialog id="wishBox" aria-label="Đèn trời và Điều ước">
@@ -1348,7 +1363,14 @@ p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(colo
 }
 shows.push({depth:manual||wish?0:.06+R()*.16,x:x*W,y:y*H,h:!wish&&chosen&&chosen!==6?pal[0]:h,t,p,mode})
 if(shows.length>48)shows.shift()}
-function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};if(shows.length&&burstLayer){drawBurstLayer(dt,burstLayer);c.save();c.globalCompositeOperation='lighter';c.drawImage(burstLayer.canvas,0,0,W,H);c.restore()}
+function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(artShow?.birthday){
+ const elapsed=(performance.now()-artShow.start)/1000
+ const dark=Math.min(1,elapsed*2,Math.max(0,18-elapsed)*2)
+ const shade=c.createLinearGradient(0,0,0,H)
+ shade.addColorStop(0,'#06061e00');shade.addColorStop(.24,'#07071d80');shade.addColorStop(.56,'#07071dad');shade.addColorStop(.84,'#07071d00')
+ c.save();c.globalAlpha=Math.max(0,dark);c.fillStyle=shade;c.fillRect(0,0,W,H);c.restore()
+}
+if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};if(shows.length&&burstLayer){drawBurstLayer(dt,burstLayer);c.save();c.globalCompositeOperation='lighter';c.drawImage(burstLayer.canvas,0,0,W,H);c.restore()}
  c.save();c.clip(mask)
 if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
 c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
@@ -1552,7 +1574,7 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled)){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled||artShow?.birthday)){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
@@ -1574,7 +1596,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=18'
+ url.search='?v=19'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -1626,7 +1648,7 @@ function openStudio(withArt=false){
  const required=!canFilm()
  tabFilm.checked=required;tabFilm.disabled=required
  sceneURL.value=shareURL();filmNote.textContent='';byBeat('copyFilm').textContent='Sao chép'
- recordArt=withArt===true;byBeat('filmLength').disabled=recordArt;byBeat('filmPlace').textContent+=recordArt?' · Pháo nghệ thuật · 9 giây':'';byBeat('filmLength').parentElement.hidden=recordArt;byBeat('filmLength').parentElement.style.display=recordArt?'none':'';filmHelp();studio.showModal()
+ recordArt=withArt===true;byBeat('filmLength').disabled=recordArt;byBeat('filmPlace').textContent+=recordArt?(artType===3?' · Sinh nhật · 18 giây':' · Pháo nghệ thuật · 9 giây'):'';byBeat('filmLength').parentElement.hidden=recordArt;byBeat('filmLength').parentElement.style.display=recordArt?'none':'';filmHelp();studio.showModal()
 }
 byBeat('studioOpen').onclick=openStudio
 tabFilm.onchange=()=>{filmNote.textContent='';filmHelp()}
@@ -1640,7 +1662,7 @@ byBeat('copyFilm').onclick=async()=>{
 makeFilm.onclick=async()=>{
  if(busyFilm)return
  const recordingName=byBeat('filmPlace').textContent
- const useArt=recordArt,useTab=tabFilm.checked,seconds=useArt?9:+byBeat('filmLength').value
+ const useArt=recordArt,useTab=tabFilm.checked,seconds=useArt?(artType===3?18:9):+byBeat('filmLength').value
  let stream,recorder,raf,timer,began,stopped=false,ownsRun=false,acSource,failed=false
  const chunks=[]
  busyFilm=true;makeFilm.disabled=true;playFilm.pause();filmNote.textContent=''
@@ -1726,7 +1748,7 @@ var artShow=null,recordArt=false
 const art=id=>document.getElementById('art'+id),artTabs=[...art('Tabs').children],artIcons=[...art('Icons').children]
 let artType=0,artIcon=0,artBitmap=null,artPoints=[],artAspect=1,artError='',artSeq=0
 const artColors=[['#ffd178','#fff3c1','#ffad56'],['#ff619c','#ffbd95','#ffe8e5'],['#52d6ff','#9bafff','#e1ffff']]
-function artPreview(){
+function artPreview(){if(artType===3)return birthPreview()
  const preview=art('Preview'),ctx=preview.getContext('2d'),buf=document.createElement('canvas')
  const value=artType===1?artIcons[artIcon].textContent:art('Text').value.trim().normalize('NFC').replace(/\s+/g,' ')
  let w=buf.width=900,h=buf.height=300
@@ -1782,6 +1804,140 @@ function artPreview(){
  art('Play').disabled=!artPoints.length
  art('Note').textContent=artPoints.length?'':imageMode?(artError||(artBitmap?'Ảnh thiếu tương phản. Hãy thử ảnh khác.':'Chọn ảnh để xem trước.')):'Nhập nội dung để trình diễn.'
 }
+const bd=id=>byBeat('birth'+id)
+const birthData=()=>({
+ name:bd('Name').value.trim().normalize('NFC').replace(/\s+/g,' '),
+ age:bd('Age').value,
+ message:bd('Wish').value.trim().normalize('NFC').replace(/\s+/g,' ')||'Chúc bạn tuổi mới thật nhiều niềm vui!',
+ colors:artColors[art('Color').selectedIndex]||['#ffa4c7','#ffe8a7','#84e8ff'],
+ hearts:art('Hearts').checked
+})
+function birthText(ctx,text,x,y,maxWidth,size,color,weight=700){
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='middle'
+ ctx.font=weight+' '+size+'px system-ui, sans-serif'
+ const fit=Math.min(1,maxWidth/Math.max(1,ctx.measureText(text).width))
+ ctx.translate(x,y);ctx.scale(fit,fit)
+ ctx.fillStyle=color;ctx.shadowColor=typeof color==='string'?color:'#ffa05a80';ctx.shadowBlur=3;ctx.fillText(text,0,0);ctx.restore()
+}
+function birthGradient(ctx,x,w,b){
+ const grad=ctx.createLinearGradient(x-w*.5,0,x+w*.5,0)
+ b.colors.forEach((v,i)=>grad.addColorStop(i/2,v));return grad
+}
+function birthPreview(){
+ const b=birthData(),a=art('Preview'),p=a.getContext('2d')
+ bd('Length').textContent=bd('Wish').value.length+' / 140'
+ const valid=bd('Age').validity.valid&&(!b.age||/^\d{1,3}$/.test(b.age))
+ art('Play').disabled=!b.name||!valid
+ art('Note').textContent=!valid?'Nhập tuổi từ 1 đến 120 hoặc để trống.':''
+ p.clearRect(0,0,720,262)
+ for(let i=0;i<154;i++){
+  p.fillStyle=b.colors[i%3];p.globalAlpha=.24+.65*(i%9)/9
+  p.fillRect(i*137%720,i*i*71%262,1+i%3,1+i%3)
+ }
+ p.globalAlpha=1
+ birthText(p,'CHÚC MỪNG SINH NHẬT',360,49,530,26,b.colors[1])
+ birthText(p,b.name||'Tên của bạn',360,129,b.hearts?490:640,78,birthGradient(p,360,500,b),800)
+ birthText(p,b.age?b.age+' tuổi':'✦   ✧   ✦',360,213,540,36,b.colors[0])
+ if(b.hearts)for(const x of [57,663])heart16(p,x,129,33,1)
+ return !!b.name&&valid
+}
+for(const key of ['Name','Age','Wish'])bd(key).oninput=birthPreview
+function birthBuild(){
+ const b=birthData()
+ b.sparks=Array.from({length:24},(_,i)=>{
+  const side=i%2?1:-1
+  return {x:.5+side*(.23+R()*.21),y:.11+R()*.24,at:.7+Math.floor(i/2)*1.4+R()*.29,
+   particles:Array.from({length:78},(_,j)=>{
+    const angle=j*2.39996,r=Math.sqrt(1-R()**2)*(.8+R()*.2)
+    return [Math.cos(angle)*r,Math.sin(angle)*r,1.1+R()*.7,b.colors[j%3]]
+   })}
+ })
+ b.confetti=Array.from({length:180},()=>[R(),R(),R(),R()*T])
+ return b
+}
+function birthLines(ctx,s,width,font){
+ ctx.font='600 '+font+'px system-ui'
+ const lines=[];let line=''
+ for(const word of s.split(' ')){
+  if(line&&ctx.measureText(line+' '+word).width>width){lines.push(line);line=''}
+  for(const ch of Array.from(word)){
+   if(ctx.measureText(line+ch).width>width&&line){lines.push(line);line=''}
+   line+=ch
+  }
+  line+=' '
+ }
+ if(line.trim())lines.push(line.trim())
+ return lines
+}
+function birthDraw(t,b){
+ const ctx=mc,S=Math.min(W,H),x=W/2,mid=H*.39
+ const fade=(start,end)=>Math.max(0,Math.min(1,(t-start)*2,(end-t)*1.6))
+ ctx.save();ctx.clip(mask);ctx.globalCompositeOperation='lighter'
+ for(const s of b.sparks){
+  const u=t-s.at
+  if(u<-.7||u>1.8)continue
+  const X=W*s.x,Y=Math.min(H*s.y,ceiling(X)-S*.065)
+  if(u<0){
+   const y=Y+(H-Y)*(-u/.7)**1.75
+   glow(ctx,X,y,14,b.colors[0]);ctx.fillStyle='#fff';ctx.fillRect(X,y,2,13);continue
+  }
+  const radius=S*.157
+  const pos=(a,v,w)=>[X+radius*v*(1-Math.exp(-2.7*a)),Y+radius*w*(1-Math.exp(-2.7*a))+S*.048*a*a]
+  for(const [vx,vy,life,col] of s.particles){
+   if(u>life)continue
+   ctx.globalAlpha=Math.min(1,(life-u)*1.7);ctx.strokeStyle=col;ctx.lineWidth=1.65
+   ctx.beginPath();ctx.moveTo(...pos(Math.max(0,u-.09),vx,vy));ctx.lineTo(...pos(u,vx,vy));ctx.stroke()
+  }
+  ctx.globalAlpha=1
+ }
+ ctx.restore()
+ ctx.save()
+ if(t<3){
+  ctx.globalAlpha=Math.sin(Math.PI*(t%1))**.4
+  birthText(ctx,String(3-Math.floor(t)),x,mid,W*.55,S*.24,b.colors[1],800)
+ }
+ if(t>3){
+  const radius=S*.66
+  ctx.globalAlpha=fade(3,18)*.65
+  const halo=ctx.createRadialGradient(x,mid,0,x,mid,radius)
+  halo.addColorStop(0,'#431a4b');halo.addColorStop(1,'#00000000')
+  ctx.fillStyle=halo;ctx.fillRect(0,0,W,H)
+  for(let i=0;i<b.confetti.length;i++){
+   const [a,v,k,p]=b.confetti[i]
+   const age=(t-3)*(1+k*.7)*.105-v
+   if(age<0)continue
+   ctx.save();ctx.translate(W*a+Math.sin(t*1.5+p)*S*.056,(age%1)*H)
+   ctx.rotate(t*2+p);ctx.globalAlpha=fade(3,18)*(.36+.4*k);ctx.fillStyle=b.colors[i%3]
+   ctx.fillRect(-2,-3,4*Math.sin(p+t*3),6);ctx.restore()
+  }
+ }
+ if(t>=3&&t<9.6){
+  ctx.globalAlpha=fade(3,9.6)
+  birthText(ctx,'CHÚC MỪNG SINH NHẬT',x,mid-S*.153,W*.78,S*.05,b.colors[1])
+  birthText(ctx,b.name,x,mid,b.hearts?W*.69:W*.88,S*.155,birthGradient(ctx,x,W*.74,b),800)
+  if(b.hearts)for(const d of [-1,1])heart16(ctx,x+W*.413*d,mid,S*(.053+.004*Math.sin(t*5)),ctx.globalAlpha)
+  ctx.globalAlpha=fade(4.4,9.6)
+  if(b.age)birthText(ctx,b.age+' tuổi',x,mid+S*.154,W*.75,S*.084,b.colors[0])
+  else birthText(ctx,'✦   ✧   ✦',x,mid+S*.146,W*.75,S*.04,b.colors[0])
+ }
+ if(t>=9.4){
+  ctx.globalAlpha=fade(9.4,18)
+  const f=Math.min(S*.052,W*.055),width=W*.79
+  if(b.width!==W||b.height!==H){
+   b.lines=birthLines(ctx,b.message,width,f);b.width=W;b.height=H
+  }
+  const step=Math.min(f*1.44,H*.47/b.lines.length)
+  const top=mid-(b.lines.length-1)*step*.5
+  birthText(ctx,b.name,x,top-step*1.32,width,Math.min(S*.082,step*1.15),b.colors[0])
+  b.lines.forEach((line,i)=>{
+   ctx.globalAlpha=fade(9.65+i*.14,18)
+   birthText(ctx,line,x,top+i*step,width,Math.min(f,step*.75),'#fff1d5',600)
+  })
+  if(b.hearts)heart16(ctx,x,top+b.lines.length*step+S*.032,S*.035,fade(11,18))
+ }
+ ctx.restore()
+}
+
 function heart16(ctx,x,y,r,alpha){
  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#ff80a5';ctx.shadowColor='#ff2660';ctx.shadowBlur=5
  for(let i=0;i<110;i++){
@@ -1792,7 +1948,7 @@ function heart16(ctx,x,y,r,alpha){
 }
 function artSwitch(n){
  artType=n
- artTabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(n===i));art(['Words','Shapes','Image'][i]).hidden=i!==n})
+ artTabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(n===i));art(['Words','Shapes','Image','Birthday'][i]).hidden=i!==n})
  artIcons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===artIcon)))
  art('Color').options[4].hidden=n!==2
  if(n!==2&&art('Color').selectedIndex===4)art('Color').selectedIndex=0
@@ -1817,24 +1973,25 @@ art('File').onchange=async e=>{
 }
 art('Play').onclick=()=>{
  if(!photo||!notice.hidden){art('Note').textContent='Chờ tải xong cảnh rồi bấm lại nhé.';return}
- if(!artPoints.length)return
+ if(artType===3?!birthPreview():!artPoints.length)return
  art('Box').close();if(art('Record').checked)openStudio(true);else beginArt()
 }
 function beginArt(){
  shows=[];draw(0)
- artShow={start:performance.now(),z:cam.z,x:cam.x,y:cam.y}
+ artShow={birthday:artType===3?birthBuild():null,start:performance.now(),z:cam.z,x:cam.x,y:cam.y}
  cam.x=cam.y=.5;cam.z=1;cameraUpdate()
  document.body.classList.add('performing');art('Stop').hidden=busyFilm
 }
 function stopArt(){
  if(!artShow)return
  const {x,y,z}=artShow;artShow=null;Object.assign(cam,{x,y,z});cameraUpdate()
- art('Stop').hidden=true;document.body.classList.remove('performing');reveal();if(live)start()
+ if(photo)draw(0);art('Stop').hidden=true;document.body.classList.remove('performing');reveal();if(live)start()
 }
 art('Stop').onclick=stopArt
 addEventListener('keydown',e=>{if(e.key==='Escape'&&artShow&&!busyFilm)stopArt()})
 function drawArt(now){
  const t=Math.max(0,(now-artShow.start)/1000)
+ if(artShow.birthday){if(t>=18){if(!busyFilm)stopArt();return}birthDraw(t,artShow.birthday);return}
  if(t>=8.6){if(!busyFilm)stopArt();return}
  const hearts=art('Hearts').checked,span=hearts?.66:.88
  let limit=H*.65
