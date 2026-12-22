@@ -290,7 +290,29 @@ header #place{margin-left:0}
 #rmBox input{box-sizing:border-box;display:block;width:100%;border-radius:13px;background:#05081f99;border:1px solid #ffffff32;padding:12px;color:white;font:14px system-ui;margin:10px 0}#rmBox input::placeholder{color:#a8adc5}#rmBox p{color:#c5c9df;font:13px/1.5 system-ui;margin:12px 0}#rmEntry p:last-child{font-size:11px;margin-bottom:0}#rmInfo{font-size:13px;color:#ffdb9e;margin:8px 0 13px;overflow-wrap:anywhere}#rmInfo:empty{display:none}
 #rmLog{max-height:min(24dvh,190px);overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}#rmLog div{padding:6px 9px;margin:4px 0;border-radius:10px;background:#ffffff09}#rmLog b{color:#ffce93}#rmFloat{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}#rmFloat div{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);text-align:center;font:600 clamp(16px,2vw,25px) system-ui;color:#ffe5a8;text-shadow:0 0 10px #ff9130,0 2px 6px #040323;overflow-wrap:anywhere;width:min(75vw,540px);animation:rmFly 7s ease-out forwards}@keyframes rmFly{0%{opacity:0}12%,73%{opacity:1}100%{opacity:0;bottom:76%}}
 @media(max-width:940px){#rmOpen{left:2.4%;bottom:calc(4% + 152px)}}@media(max-width:720px){#rmOpen{bottom:calc(157px + env(safe-area-inset-bottom));padding:9px}#rmOpen span{display:none}#rmBox{left:3%;top:14px;max-height:calc(100dvh - 28px);padding:15px}#rmBox input{font-size:16px}}
-#rmBox{display:block;text-align:left}#rmLog b{font-size:13px;display:inline}#rmBox button{text-align:center;border-radius:16px}#rmBox .rmRow{flex-wrap:wrap}#rmBox #rmHide{border-radius:50%}</style>
+#rmBox{display:block;text-align:left}#rmLog b{font-size:13px;display:inline}#rmBox button{text-align:center;border-radius:16px}#rmBox .rmRow{flex-wrap:wrap}#rmBox #rmHide{border-radius:50%}
+body :is(#cdOpen,#artOpen,#wishOpen,#studioOpen,#watchSky),body #rmOpen:not(.active),#fwTools[hidden],.rmGuest #fwMood,.rmOn #fwGrid button:not([data-fw=rmOpen]):not([data-fw=watchSky]),:is(.performing,.watching,.filming,.flying,.focusMode) #fwTools,#fxPower[aria-pressed=false] .on,#fxPower[aria-pressed=true] .off{display:none!important}
+body #rmOpen.active{bottom:max(22px,4vh);left:3%}
+body header #music,body header #tune{margin:0;width:auto;white-space:nowrap}
+body footer{bottom:max(20px,4vh,env(safe-area-inset-bottom))}
+#fwDock{display:flex;gap:5px;align-items:center;pointer-events:auto;background:#090f24cc;border:1px solid #ffffff38;box-shadow:0 8px 32px #03051d59;backdrop-filter:blur(18px);border-radius:40px;padding:5px;width:max-content;margin:auto}
+.quiet #fwDock{pointer-events:none}
+#fwDock button{display:flex;align-items:center;justify-content:center;margin:0;height:46px;gap:7px;padding:0 12px}
+#fwDock #run{width:130px;font-size:16px;box-shadow:inset 0 1px #fff7,0 2px 16px #ffb46a24}
+#fwDock :is(#fxPower,#fwMore){background:transparent;border:0;font-size:13px;width:96px}
+#fxPower:after{content:'Âm'}
+#fwDock button:is(:hover,[aria-expanded=true],[aria-pressed=true]){background-color:#ffffff19;color:#ffcf93}
+#fwTools{position:fixed;bottom:max(92px,calc(4vh + 72px),calc(env(safe-area-inset-bottom) + 72px));left:50%;transform:translateX(-50%);width:min(364px,94vw);box-sizing:border-box;max-height:calc(92dvh - 105px);overflow:auto;padding:16px 18px;background:linear-gradient(145deg,#202540f5,#0c1024f7);border:1px solid #ffffff30;border-radius:24px;box-shadow:0 16px 64px #02041e78;z-index:10;color:white;font:14px system-ui}
+.fwLine{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.fwLine strong{font-size:18px;padding:0}
+#fwGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 13px}
+#fwTools button,#fwTools #moodSelect{font:550 13px system-ui;border:1px solid #ffffff20;background:#ffffff0b;padding:11px 4px;border-radius:13px;color:#fff}
+#fwTools button:hover{background:#ffffff20}#fwTools #fwClose{width:34px;height:34px;border-radius:50%;padding:0}#fwTools #moodSelect{flex:none;width:148px;padding:8px 10px}
+#fwTools #lens{position:static;transform:none;display:flex;opacity:1;pointer-events:auto;box-shadow:none;width:140px;justify-content:space-between;backdrop-filter:none}
+#fwTools #lens button{background:none;border:none;padding:0;font-size:18px}#fwTools #lens #homeView{font-size:13px}
+#fxLevel{min-width:50px;accent-color:#ffbb89;padding:0}#fxRead{width:42px;color:#ffd09d;text-align:right}
+@media(max-width:740px){body header{display:flex;gap:5px;left:2.5%;right:2.5%;font-size:0}body header #place{margin-left:0;flex:1;min-width:0;max-width:none;padding-inline:6px}body header #earthOpen{flex:none;width:38px;margin-left:0}body header #music,body header #tune,body header #expand{padding:0 8px}body aside{top:67px}#fwDock #run{width:108px}body #rmOpen.active{bottom:calc(86px + env(safe-area-inset-bottom))}#fwDock :is(#fxPower,#fwMore){width:46px;padding:0}#fwMore span,#fxPower:after{display:none}}
+@media(max-width:390px){body header #tune,body header #music{font-size:0;width:35px;padding:0}body header #tune:before{content:'✧';font-size:21px}body header #music:before{content:'♫';font-size:17px}}
+</style>
 <canvas id="meteors" style="pointer-events:none;mix-blend-mode:screen;z-index:1"></canvas><canvas id="sky"></canvas>
 <aside hidden id="options"><div id="cosmos">
 <div class="cosRow"><button id="cosTitle" aria-expanded="false"><svg width="25" height="25" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="15" cy="15" r="9"/><ellipse cx="15" cy="15" rx="15" ry="4" transform="rotate(-30 15 15)"/><path d="M4 3v6M1 6h6M24 21v6m-3-3h6"/></svg>Dải Ngân Hà <span>⌄</span></button><button id="cosOn" aria-pressed="false" aria-label="Bật Dải Ngân Hà">Bật</button></div>
@@ -322,7 +344,7 @@ header #place{margin-left:0}
 <label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0" max="12" step="0.5" value="6"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<button id="earthOpen" aria-label="Bản đồ thế giới" title="Bản đồ thế giới"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5Q12 9 20 6.5M4 17.5Q12 15 20 17.5"/></svg><span>Bản đồ</span></button><select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0" max="12" step="0.5" value="6"><small><span>Chậm</span><span>Nhanh</span></small></aside><header><b>✳</b> Firework<button id="earthOpen" aria-label="Bản đồ thế giới" title="Bản đồ thế giới"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5Q12 9 20 6.5M4 17.5Q12 15 20 17.5"/></svg><span>Bản đồ</span></button><select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" aria-label="Pháo hoa" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music" aria-label="Nhạc">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="cdOpen" aria-label="Đếm ngược" title="Đếm ngược"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M12 14l3-4M9 2h6m-3 0v3M19 7l2-2"/></svg><span>Đếm ngược</span></button>
 <dialog id="cdBox" aria-labelledby="cdTitle">
 <button id="cdClose" aria-label="Đóng đếm ngược">×</button>
@@ -345,7 +367,10 @@ header #place{margin-left:0}
 <div id="cdActions"><button id="cdExit">✕　Thoát</button><button id="cdReplay" hidden>Xem lại</button></div>
 </div>
 
-<button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><button id="run">▶　Run</button>Kéo để nhìn quanh · Cuộn hoặc chụm để zoom</footer>
+<button id="watchSky">☾　Ngắm trời</button><div id="hint">Chạm vào bầu trời để hiện lại điều khiển</div><footer><div id="fwDock"><button id="fxPower" aria-label="Tiếng pháo" aria-pressed="false" title="Bật tiếng pháo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="run">▶　Run</button><button id="fwMore" aria-label="Tiện ích" aria-expanded="false" aria-controls="fwTools"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tiện ích</span></button></div></footer>
+<div id="fwTools" role="region" aria-label="Tiện ích" hidden><div class="fwLine"><strong>Tiện ích</strong><button id="fwClose" aria-label="Đóng tiện ích">✕</button></div>
+<div id="fwGrid"><button data-fw="rmOpen">Xem chung</button><button data-fw="cdOpen">Đếm ngược</button><button data-fw="artOpen">Tạo chữ & ảnh</button><button data-fw="wishOpen">Đèn trời</button><button data-fw="studioOpen">Quay & chia sẻ</button><button data-fw="watchSky">Ngắm trời</button></div>
+<div class="fwLine" id="fwMood"><label for="moodSelect">Tâm trạng</label></div><div class="fwLine" id="fwZoom">Góc máy</div><div class="fwLine"><label for="fxLevel">Tiếng pháo</label><input type="range" id="fxLevel" min="0" max="100" value="35"><output id="fxRead">Tắt</output></div></div>
 <aside hidden id="panel"><div id="pulse">
 <div class="beatRow"><b id="beatLamp">✳</b><strong>Pháo hoa theo nhạc</strong><label><input type="checkbox" id="syncBeat" aria-label="Đồng bộ pháo theo nhạc" checked> Bật</label></div>
 <div class="beatRow"><button id="demoBeat">▶ Nghe thử</button><button id="chooseBeat">Chọn file nhạc</button></div>
@@ -1533,7 +1558,7 @@ case 8:if(i%2){dx=Math.cos(a);dy=.23*Math.sin(a)-.34*dx}else v=.46*Math.sqrt(1-r
 let color=wish?(h+(i%5===0?26:0)+rand()*14+352)%360:colorIndex===6?h+(i%4)*72:colorIndex?pal[i%pal.length]:h+360*i/n
 p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(color%360)])
 }
-shows.push({depth:manual||wish?0:.06+rand()*.16,x:x*W,y:y*H,h:!wish&&colorIndex&&colorIndex!==6?pal[0]:h,t,p,mode})
+shows.push({fxSize:r,depth:manual||wish?0:.06+rand()*.16,x:x*W,y:y*H,h:!wish&&colorIndex&&colorIndex!==6?pal[0]:h,t,p,mode})
 if(shows.length>48)shows.shift()}
 function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(artShow?.birthday){
  const elapsed=(performance.now()-artShow.start)/1000
@@ -1548,13 +1573,14 @@ if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperatio
 c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
 function drawBurstLayer(dt,c){c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let [x,y]=projectShell(s),{h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
+if(u>=0&&!s.fxPlayed){s.fxPlayed=true;if(u<.16&&fwBurstSound)fwBurstSound(x/W,s.fxSize||.18)}
 if(u<0){for(let i=0;i<65;i++){let a=s.t-i*.004;if(a<0)break;let X=x+(cam.x*W-x)*.36*(1-a),Y=y+(H-y)*(1-a)*(1-.48*a);c.fillStyle='rgba(255,193,106,'+(1-i/65)+')';c.fillRect(X+R()*i*.1-i*.05,Y,2,3);if(!i)glow(c,X,Y,18,'#ffbf68')}continue}
-glow(c,x,y,D*.28,'hsla('+h+',90%,55%,'+Math.max(0,.24-u*.15)+')')
-if(u<.25)glow(c,x,y,45,'#fff1be')
+if(u<1.5)glow(c,x,y,D*(.16+.14*Math.min(1,u*2.4)),'hsla('+h+',96%,58%,'+(.31*Math.exp(-2.65*u))+')')
+if(u<.24)glow(c,x,y,Math.min(48,D*.082)*(1+u),'rgba(255,244,204,'+(.92*(1-u/.24)**2)+')')
 for(let [vx,vy,life,color] of p){if(u>life)continue
-let alpha=Math.min(1,(life-u)*2),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
+let alpha=Math.min(1,(life-u)*2)*(.91+.09*Math.cos(u*21+life*80)),fall=D*(s.mode===4?.099:.038),step=s.mode===4?.12:.043
 for(let k=0;k<(+speed.value>4?2:4);k++){let a=Math.max(0,u-k*step),b=Math.max(0,a-step),f=1-Math.exp(-2.35*a),q=1-Math.exp(-2.35*b),X=x+vx*f,Y=y+vy*f+fall*a*a
-c.strokeStyle='hsla('+color+',100%,'+(k?59:79)+'%,'+alpha*(1-k*.24)+')';c.lineWidth=k?1:2;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
+c.strokeStyle='hsla('+color+',100%,'+(k?60:76)+'%,'+alpha*Math.pow(.64,k)+')';c.lineWidth=k?1.18:1.85;c.beginPath();c.moveTo(X,Y);c.lineTo(x+vx*q,y+vy*q+fall*b*b);c.stroke();if(!k&&life>1.93&&speed.value<=3)glow(c,X,Y,6,'hsla('+color+',100%,60%,'+alpha*.65+')')}}}
 soften(c,airMask)}
 function frame(ms){if(clockShow||artShow){last=0;return}let dt=Math.min(.05,(ms-last)/1000);last=ms;if(live&&+speed.value>0&&!followBeat()&&(next-=dt)<=0){launch(.15+R()*.7,.22+R()*.32);next+=1/speed.value}if(shows.length||live)draw(dt);else{draw(0);last=0;return}requestAnimationFrame(frame)}
 function start(){if(!last){last=performance.now();requestAnimationFrame(frame)}}
@@ -1591,7 +1617,7 @@ function reveal(){
  document.body.classList.remove('quiet')
  clearTimeout(hideTimer)
  hideTimer=setTimeout(()=>{
- if(!panel.hidden||!opts.hidden||document.querySelector('dialog[open]')||fingers.size||cameraBusy()||document.activeElement?.matches(':focus-visible:not(body,select)')||document.querySelector('header:hover,footer:hover,#lens:hover'))return
+ if(!byBeat("fwTools").hidden||!panel.hidden||!opts.hidden||document.querySelector('dialog[open]')||fingers.size||cameraBusy()||document.activeElement?.matches(':focus-visible:not(body,select)')||document.querySelector('header:hover,footer:hover,#lens:hover'))return
  document.body.classList.add('quiet')
  },5500)
 }
@@ -1768,7 +1794,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=22'
+ url.search='?v=22&rev=4'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -3058,6 +3084,44 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=4#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+})()
+
+var fwBurstSound
+;(()=>{
+const get=id=>document.getElementById(id),tools=get('fwTools'),more=get('fwMore'),power=get('fxPower'),volume=get('fxLevel'),read=get('fxRead')
+get('fwMood').append(get('moodSelect'));get('fwZoom').append(get('lens'))
+function toggle(on){tools.hidden=!on;more.setAttribute('aria-expanded',String(on));if(on){panel.hidden=opts.hidden=get('rmBox').hidden=true;tools.scrollTop=0}reveal()}
+more.onclick=()=>toggle(tools.hidden)
+get('fwClose').onclick=()=>{toggle(false);more.focus()}
+for(const button of tools.querySelectorAll('[data-fw]'))button.onclick=()=>{toggle(false);more.focus({preventScroll:true});get(button.dataset.fw).click()}
+document.addEventListener('pointerdown',e=>{if(tools.hidden||tools.contains(e.target)||more.contains(e.target))return;toggle(false);if(e.target===sky)e.stopPropagation()},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tools.hidden){toggle(false);more.focus()}})
+let ac,master,noise,bus,lastBoom=-1,enabled=false
+try{const n=Number(localStorage.getItem('fwBurstVolume'));if(n>0&&n<=100)volume.value=n}catch{}
+function level(){const value=enabled?+volume.value:0;power.setAttribute('aria-pressed',String(enabled));power.title=enabled?'Tắt tiếng pháo':'Bật tiếng pháo';read.textContent=value?value+'%':'Tắt';if(master)master.gain.setTargetAtTime(.64*Math.pow(value/100,1.18),ac.currentTime,.025)}
+function enable(on){
+ enabled=on
+ if(on)try{
+  if(!ac){ac=new AudioContext();bus=ac.createDynamicsCompressor();bus.threshold.value=-19;bus.ratio.value=7;bus.attack.value=.004;bus.release.value=.32
+  master=ac.createGain();master.gain.value=0;bus.connect(master);master.connect(ac.destination)
+  noise=ac.createBuffer(1,Math.ceil(ac.sampleRate*2),ac.sampleRate);const data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}
+  if(ac.state!=='running')ac.resume().catch(()=>{enabled=false;level()})
+ }catch{enabled=false}
+ level()
+}
+power.onclick=()=>{if(!+volume.value)volume.value=35;enable(!enabled)}
+volume.oninput=()=>{enable(+volume.value>0);try{localStorage.setItem('fwBurstVolume',volume.value)}catch{}}
+level()
+fwBurstSound=(x,size)=>{
+ if(!enabled||!ac||ac.state!=='running'||document.hidden)return
+ const now=ac.currentTime;if(now-lastBoom<.075)return;lastBoom=now
+ const start=now+.065+Math.random()*.065,pan=ac.createStereoPanner(),weight=Math.min(1.3,Math.max(.55,size*5))/(1+.035*shows.length)
+ pan.pan.value=Math.max(-.9,Math.min(.9,x*1.8-.9));pan.connect(bus)
+ function envelope(at,peak,decay){const g=ac.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(peak*weight,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+decay);g.connect(pan);return g}
+ const kick=ac.createOscillator();kick.frequency.setValueAtTime(99+Math.random()*20,start);kick.frequency.exponentialRampToValueAtTime(38,start+.29);kick.connect(envelope(start,.64,.63));kick.start(start);kick.stop(start+.65)
+ function crack(at,hz,gain,duration){const n=ac.createBufferSource(),filter=ac.createBiquadFilter();n.buffer=noise;filter.type='lowpass';filter.frequency.setValueAtTime(hz,at);filter.frequency.exponentialRampToValueAtTime(180,at+duration*.72);n.connect(filter);filter.connect(envelope(at,gain,duration));n.start(at,Math.random()*.35,duration)}
+ crack(start,3800,.8,.38);crack(start+.04,600,1.15,1.52);if(size>.19)crack(start+.22,1800,.19,.49)
+}
 })()
 </script></html>
