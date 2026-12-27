@@ -2045,7 +2045,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=22&rev=12'
+ url.search='?v=22&rev=13'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -2260,7 +2260,7 @@ bd('Date').max=dateKey()
 function loveDays(d){return d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=dateKey()&&Number.isFinite(Date.parse(d))?Math.floor((Date.parse(dateKey())-Date.parse(d))/86400000):null}
 function occasionChange(){const k=bd('Occ').selectedIndex;byBeat('loveDate').hidden=!k;byBeat('loveAsk').hidden=k!==2;bd('Age').parentElement.hidden=!!k;bd('Tune').parentElement.hidden=!!k;bd('Wish').placeholder=k?'Viết một điều muốn nói với người ấy…':'Chúc bạn tuổi mới thật nhiều niềm vui!';birthPreview()}
 for(const key of ['Occ','Look','Rose','Date','Ask'])bd(key).oninput=occasionChange
-giftAct.onclick=()=>{const b=artShow?.birthday;if(!b)return;const t=(performance.now()-artShow.start)/1000;if(t<5)b.openAt=t;else if(t>=40&&t<52)b.card=true;else if(t>=52&&b.kind===2){b.answer=true;for(let i=0;i<12;i++)b.sparks.push({...b.sparks[i],at:t+.1*i})};else if(t>=30&&t<40)b.offset=(b.offset+1)%Math.max(1,b.images.length);else if(t>=5&&t<20){b.sparks.push({...b.sparks[b.pops],at:t+.08});b.pops++}}
+giftAct.onclick=()=>{const b=artShow?.birthday;if(!b)return;const t=(performance.now()-artShow.start)/1000;if(t<5)b.openAt=t;else if(t>=40&&t<52)b.card=true;else if(t>=52&&b.kind===2){b.answer=true;for(let i=0;i<12;i++)b.sparks.push({...b.sparks[i],at:t+.1*i})}else if(t>=30&&t<40)b.offset=(b.offset+1)%Math.max(1,b.images.length);else if(t>=5&&t<20){b.sparks.push({...b.sparks[b.pops],at:t+.08});b.pops++}}
 const birthData=()=>({
  kind:bd('Occ').selectedIndex,date:bd('Occ').selectedIndex?bd('Date').value:'',ask:bd('Ask').value.trim()||'Mình cưới nhau nhé?',rose:bd('Rose').checked,look:bd('Look').selectedIndex,
  name:bd('Name').value.trim().normalize('NFC').replace(/\s+/g,' '),
@@ -3404,7 +3404,7 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=12#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=13#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 
 var fwBurstSound
