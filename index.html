@@ -342,11 +342,11 @@ html,body{height:100%;overflow:clip;overscroll-behavior:none}body header,body fo
 <small><span>Hoàng hôn</span><span>Đêm</span></small>
 <button id="autoTime">▶  Tự chuyển</button>
 </div>
-<label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option><option>Cánh bướm</option><option>Vô cực</option><option>Bông tuyết</option><option>Hướng dương</option><option>Nguyên tử</option><option>Kim cương</option><option>Cọ nhiệt đới</option><option>Sứa biển</option></select></label>
+<label>Góc nhìn<select id="angle"><option value="1">Toàn cảnh</option><option value="1.24">Gần hơn</option></select></label><div id="statusPhoto" style="font-size:12px;color:#b9c3dc;margin-bottom:12px"></div><label for="sat">Độ rực màu <output id="strength">145%</output></label><input type="range" id="sat" min="80" max="210" value="145" style="width:100%;accent-color:#ffbd88;padding:0;margin:0 0 18px"><label>Bầu trời<select id="skyEvent"><option>Theo cảnh</option><option>Dải Ngân Hà sâu</option><option>Mây nhiều tầng</option><option>Trăng xuyên mây</option><option>Nguyệt thực</option><option>Nhật thực</option><option>Mưa sao băng cực đại</option><option>Sao chổi</option><option>Tinh vân</option><option>Cực quang theo nhạc</option><option>Trăng hôm nay</option><option>Tắt hiện tượng</option></select></label><label>Khói pháo<input type="checkbox" checked id="plumes" style="width:18px;height:18px;accent-color:#ffba88"></label><label>Kiểu pháo<select id="shape"><option>Ngẫu nhiên</option><option>Cúc đại đóa</option><option>Trái tim</option><option>Vòng đôi</option><option>Liễu rủ</option><option>Ngôi sao</option><option>Xoắn ốc</option><option>Hoa sáu cánh</option><option>Sao Thổ</option><option>Cánh bướm</option><option>Vô cực</option><option>Bông tuyết</option><option>Hướng dương</option><option>Nguyên tử</option><option>Kim cương</option><option>Cọ nhiệt đới</option><option>Sứa biển</option><option>Phân nhánh</option><option>Chuyển sắc</option><option>Mưa vàng</option><option>Đại bác</option></select></label>
 <label>Màu sắc <output id="tone">Cầu vồng</output></label><div id="palette"></div>
 <label>Trình diễn<select id="galaStyle"><option>Đại tiệc</option><option>Ngẫu nhiên</option><option>Sóng đôi</option><option>Thác màu</option><option>Vương miện</option><option>Bậc thang</option></select></label>
 <label for="rate">Tốc độ bắn <output id="rateText"></output></label>
-<input id="rate" type="range" min="0" max="12" step="0.5" value="6"><small><span>Chậm</span><span>Nhanh</span></small><details id="bloomLab"><summary>Tinh chỉnh tia pháo</summary><label for="ray0">Cỡ bông<output>100%</output></label><input id="ray0" type="range" min="50" max="135" step="5" value="100"><label for="ray1">Độ dài đuôi<output>100%</output></label><input id="ray1" type="range" min="50" max="175" step="5" value="100"><label for="ray2">Độ dày tia<output>100%</output></label><input id="ray2" type="range" min="50" max="175" step="5" value="100"><label for="ray3">Quầng sáng<output>100%</output></label><input id="ray3" type="range" min="0" max="175" step="5" value="100"><button type="button" id="resetRays">Về mặc định</button></details></aside><header><b>✳</b> Firework<button id="earthOpen" aria-label="Bản đồ thế giới" title="Bản đồ thế giới"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5Q12 9 20 6.5M4 17.5Q12 15 20 17.5"/></svg><span>Bản đồ</span></button><select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" aria-label="Pháo hoa" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music" aria-label="Nhạc">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
+<input id="rate" type="range" min="0" max="12" step="0.5" value="6"><small><span>Chậm</span><span>Nhanh</span></small><details id="bloomLab"><summary>Tinh chỉnh tia pháo</summary><label for="ray0">Cỡ bông<output>100%</output></label><input id="ray0" type="range" min="50" max="135" step="5" value="100"><label for="ray1">Độ dài đuôi<output>100%</output></label><input id="ray1" type="range" min="50" max="175" step="5" value="100"><label for="ray2">Độ dày tia<output>100%</output></label><input id="ray2" type="range" min="50" max="175" step="5" value="100"><label for="ray3">Quầng sáng<output>100%</output></label><input id="ray3" type="range" min="0" max="175" step="5" value="100"><button type="button" id="resetRays">Về mặc định</button></details></aside><header><b>✳</b> Firework<button id="earthOpen" aria-label="Bản đồ thế giới" title="Bản đồ thế giới"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6.5Q12 9 20 6.5M4 17.5Q12 15 20 17.5"/></svg><span>Bản đồ</span></button><select id="place" aria-label="Khung cảnh"><option value="0">Hồ đêm</option><option value="1">Bắc Kinh</option><option value="2">Hà Nội</option><option value="3">TP.HCM</option><option value="4">New York</option><option value="5">Thụy Sĩ · Đêm tuyết</option><option value="6">Bắc Cực · Cực quang</option><option value="7">Kyoto</option><option value="8">Paris</option><option value="9">Venice</option><option value="10">Đà Lạt</option><option value="11">Hội An</option><option value="12">Maldives</option><option value="13">Iceland</option><option value="14">Santorini</option><option value="15">Tokyo · Núi Phú Sĩ</option><option value="16">Paris · Sông Seine</option><option value="17">Dubai · Burj Khalifa</option><option value="18">Sydney · Bến cảng</option><option value="19">Singapore · Marina Bay</option><option value="20">Seoul · Sông Hàn</option><option value="21">Hội An · Đêm đèn lồng</option><option value="22">Đà Nẵng · Cầu Rồng</option><option value="23">Hạ Long · Đêm trăng</option><option value="24">Hallstatt · Đêm tuyết</option></select><select id="moodSelect" title="Chọn Tâm trạng để trở về thiết lập trước" aria-label="Tâm trạng"><option value="">Tâm trạng</option><option value="chill">Chill</option><option value="romantic">Romantic</option><option value="lonely">Lonely</option><option value="festival">Festival</option><option value="healing">Healing</option></select><button id="tune" aria-label="Pháo hoa" title="Pháo hoa, Dải Ngân Hà và thời tiết">✧ Pháo hoa</button><button id="music" aria-label="Nhạc">♫　Nhạc</button><button id="expand" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></header><button id="loading" hidden>Đang tải ảnh…</button>
 <button id="cdOpen" aria-label="Đếm ngược" title="Đếm ngược"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="12" cy="14" r="8.5"/><path d="M12 14l3-4M9 2h6m-3 0v3M19 7l2-2"/></svg><span>Đếm ngược</span></button>
 <dialog id="cdBox" aria-labelledby="cdTitle">
 <button id="cdClose" aria-label="Đóng đếm ngược">×</button>
@@ -530,6 +530,9 @@ if(location.protocol==='file:'){
 const opts=document.getElementById('options'),kind=document.getElementById('shape'),speed=document.getElementById('rate')
 music.onclick=()=>{opts.hidden=true;panel.hidden=!panel.hidden}
 tune.onclick=()=>{panel.hidden=true;opts.hidden=!opts.hidden;if(!opts.hidden)opts.scrollTop=0}
+const smokeFX=document.getElementById('plumes'),skyEvent=document.getElementById('skyEvent')
+let cloudFilm=null,galaxyFilm=null,pulseTime=-99
+skyEvent.onchange=()=>{if(photo)draw(0)}
 const raySettings=[1,1,1,1],rayInputs=[...document.querySelectorAll('#bloomLab input')]
 rayInputs.forEach((el,i)=>{el.oninput=()=>{raySettings[i]=el.value/100;el.previousElementSibling.querySelector('output').textContent=el.value+'%'};el.onchange=previewBurst})
 document.getElementById('resetRays').onclick=()=>{for(const el of rayInputs){el.value=100;el.oninput()}previewBurst()}
@@ -703,7 +706,7 @@ function beatTick(s,dt){
  const now=musicTime()
  s.t=1+now-s.hit
  if(s.t>=1&&s.hit!==marker&&s.t<1.15){
-  marker=s.hit
+  marker=s.hit;pulseTime=performance.now()*.001
   byBeat('beatLamp').animate([{transform:'scale(1.42)',color:'#fff'},{transform:'scale(1)',color:'#ffc187'}],{duration:240})
  }
 }
@@ -852,6 +855,8 @@ function moodLayer(t){
  c.restore()
 }
 
+photos.push(...[["https://media.kensingtontours.com/image/upload/g_auto%2Cf_auto%2Cq_auto%2Cw_1366%2Ch_768%2Cc_fill/kt/live/pictures/global-country/global-location/brand-approved-images/locale/skyline-mount-fuji-tokyo-japan-tours.jpg"],["https://images7.alphacoders.com/898/898445.jpg"],["https://img.goodfon.com/original/3000x1877/d/ff/burj-khalifa-dubai-uae-burdzh-khalifa-dubai-oae-nochnoi-go-1.jpg"],["https://images5.alphacoders.com/119/1191730.jpg"],["https://upload.wikimedia.org/wikipedia/commons/9/91/Panorama_of_Singapore%27s_Marina_Bay.jpg"],["https://wallpapers.com/images/hd/seoul-south-korea-lights-h613kl5730u1mo7g.jpg"],["https://www.aromadelta.com/images/posts/hoi-an-lantern-boat-night-market.webp"],["https://www.tuannguyentravel.com/data/news/default/cau-rong-da-nang.jpg"],["https://static.vinwonders.com/production/2025/03/canh-dep-vinh-ha-long-ve-dem.jpg"],["https://live.staticflickr.com/65535/49255147243_27fbf84dfa_b.jpg"]])
+contours.push(...[[0,104,50,96,76,83,90,81,98,81,120,92,150,101,170,105,221,105,222,91,224,75,226,89,227,105,400,105],[0,0,45,0,62,53,59,68,89,78,110,94,223,93,239,89,246,78,254,65,260,16,264,6,267,16,274,65,282,80,288,87,400,88],[0,84,44,83,44,73,76,73,80,54,89,54,90,78,123,76,151,76,158,73,191,74,196,74,199,39,201,3,204,38,208,79,221,80,222,46,246,45,251,65,262,65,277,76,310,75,312,58,320,58,321,80,356,70,382,67,391,44,400,44],[0,69,27,76,97,74,105,55,117,55,118,46,131,52,137,59,183,64,185,62,240,62,253,73,259,74,271,56,283,47,291,44,317,44,333,48,362,62,367,51,389,50,400,83],[0,61,100,62,125,57,129,38,148,32,167,30,168,60,258,58,264,33,272,21,281,19,290,24,297,43,299,60,341,50,348,28,354,28,360,39,400,39],[0,52,108,51,150,48,218,49,222,42,225,42,227,49,294,51,318,48,400,50],[0,31,23,35,40,44,59,32,100,41,142,51,148,53,173,61,187,56,199,60,214,70,228,78,272,70,304,65,318,62,350,58,361,54,400,47],[0,84,33,84,45,79,48,64,51,73,62,75,65,85,82,69,94,63,108,63,119,68,132,78,134,67,149,67,152,74,166,80,183,68,205,61,218,61,240,67,263,77,270,65,272,76,309,76,313,68,316,76,329,76,340,60,357,53,379,54,385,65,400,74],[0,52,22,58,45,53,59,56,68,51,84,56,102,51,114,52,119,45,129,45,137,56,155,57,176,51,181,44,221,39,253,46,264,52,283,54,321,48,332,51,346,46,400,46],[0,20,35,29,73,34,96,25,115,22,122,17,128,17,143,25,157,21,171,12,194,10,216,20,253,29,277,19,298,0,400,0]])
 function loadScene(){if(clockShow)closeClock(false);if(artShow)stopArt();
  const id=+place.value,key=++requestId
  notice.textContent='Đang tải ảnh…';notice.hidden=false;notice.disabled=true
@@ -950,7 +955,7 @@ function palace(t){
  for(let i=0;i<18;i++)pointLight(67+i*4.9,164,2.5,'#ff9327',.48+.3*Math.sin(i*.6+t*1.6))
  for(let i=0;i<9;i++)pointLight(90+i*4.8,132,2,'#ffb447',.42+.32*Math.sin(t+i))
 }
-function aurora(t){
+function aurora(t,power=.55){
  c.save();c.clip(mask);c.globalCompositeOperation='screen'
  const step=Math.max(1.5,W/550)
  for(let band=0;band<2;band++){
@@ -962,7 +967,7 @@ function aurora(t){
    let y=H*(.42+.091*wave+.06*band+.12*u)
    let len=H*(.32+.08*Math.sin(phase*2)+.06*Math.cos(phase*4.2))
    c.save();c.translate(x,y);c.transform(1,0,-len*.18,len,0,0)
-   c.globalAlpha=(band?.32:.6)*(.78+.13*Math.sin(u*157+t+Math.sin(u*33)*5)+.09*Math.sin(u*343-t))*(.6+.4*Math.sin(phase*1.5))
+   c.globalAlpha=(.44+power)*(band?.32:.6)*(.78+.13*Math.sin(u*157+t+Math.sin(u*33)*5)+.09*Math.sin(u*343-t))*(.6+.4*Math.sin(phase*1.5))
    c.fillStyle=curtain;c.fillRect(0,-1,step+.15,1);c.restore()
   }
  }
@@ -979,7 +984,7 @@ function scenic(t){
   }
   destination(t,m);c.restore();return
  }
- if(scene===6)aurora(t)
+ if(scene===6&&cosmicEvent()!==9)aurora(t)
  if([0,3,4,6].includes(scene)&&m.water<H){
   c.save()
   const y0=m.water,span=H-y0,sy=bg.height/H
@@ -1067,7 +1072,7 @@ function lightning(now){
  mc.shadowBlur=11;mc.shadowColor='#a8afff';mc.strokeStyle='#e3efff';mc.lineWidth=1.4;mc.stroke(wxStrike.path);mc.restore()
 }
 function drawClimate(now,dt){
- const n=wxMode||(mapMotion.checked?(atmosphere==='lonely'?2:scene===5?3:0):0)
+ const n=wxMode||(mapMotion.checked?(atmosphere==='lonely'?2:(scene===5||scene===24)?3:0):0)
  if(n<2)return
  const a=wxMode?wxPower:.4,w=wxMode?wxWind.value/100:.15,t=now/1000
  mc.save()
@@ -1467,9 +1472,10 @@ function paintPhoto(){
    dh=dw*h/w;dx=(W-dw)/2;dy=Math.min(0,H*.71-dh*.655);lakeLine=dy+dh*.655
  }
  if(scene>=7){
-   const target=scene===14?1:scene===11?.9:.8
-   dw=Math.max(W,H*target*w/h)*view.value;dh=dw*h/w;dx=Math.max(W-dw,Math.min(0,W*.5-dw*[.73,.55,.5,.5,.5,.5,.59,.41][scene-7]))
+   const target=scene>=15?.72:scene===14?1:scene===11?.9:.8
+   dw=Math.max(W,H*target*w/h)*view.value;dh=dw*h/w;dx=Math.max(W-dw,Math.min(0,W*.5-dw*[.73,.55,.5,.5,.5,.5,.59,.41,.45,.6,.5,.54,.42,.55,.55,.56,.52,.45][scene-7]))
    dy=Math.max(H-dh,Math.min(H*.22,H*.59-dh*.43))
+   if(scene>=15)dy=Math.max(H-dh,Math.min(.34*H,.64*H-dh*[.65,.55,.48,.42,.34,.31,.4,.45,.31,.16][scene-15]))
    if(scene===14)dy=(H-dh)*.22
    if(scene===11)dy=Math.min(H*.115,H*.87-dh*.79)
    if(scene===10&&!mistMap)mistMap=makeClouds()
@@ -1506,7 +1512,7 @@ function paintPhoto(){
  leaf.globalCompositeOperation='lighten'
  leaf.drawImage(bg,0,0)
  }else{
- const skyColors=['#37235a','#253358','#783e52','#0b3473','#133d7d','#253e63','#08535f','#284888','#164275','#263873','#552b65','#171631','#18192c','#195456','#bb8994']
+ const skyColors=['#37235a','#253358','#783e52','#0b3473','#133d7d','#253e63','#08535f','#284888','#164275','#263873','#552b65','#171631','#18192c','#195456','#bb8994','#184789','#201b38','#102655','#113163','#23274a','#292439','#09285a','#060e32','#514580','#334f78']
  const skyFill=g.createLinearGradient(0,0,0,Math.max(1,dy+dh*.25))
  skyFill.addColorStop(0,'#030718')
  skyFill.addColorStop(Math.max(0,dy)/(Math.max(1,dy+dh*.25)),'#101730')
@@ -1514,8 +1520,8 @@ function paintPhoto(){
  g.fillStyle=skyFill;g.fillRect(0,0,W,H)
  if(bottom<H){g.fillStyle='#040617';g.fillRect(0,bottom-dh*.12,W,H)}
  g.save()
- const exposure=[104,104,100,103,106,108,103,102,104,104,106,104,109,104,98][scene]
- const chroma=[.94,.92,1,.91,.9,.86,.88,.94,.91,.92,.92,.91,.96,.89,.87][scene]
+ const exposure=[104,104,100,103,106,108,103,102,104,104,106,104,109,104,98,87,102,98,105,100,109,101,102,100,94][scene]
+ const chroma=[.94,.92,1,.91,.9,.86,.88,.94,.91,.92,.92,.91,.96,.89,.87,.83,.89,.85,.86,.88,.84,.86,.84,.85,.8][scene]
  g.filter='saturate('+sat.value*chroma+'%) contrast(105%) brightness('+exposure+'%)'
  g.drawImage(photo,dx,dy,dw,dh)
  if(cosEnabled&&scene===0){
@@ -1573,21 +1579,24 @@ if(oldW&&oldH&&oldD&&(oldW!==W||oldH!==H)){
 if(clockShow||lampOn||live||last||artShow||keep===true||document.body.classList.contains('flying')){draw(0);return}shows=[];if(!live&&!document.body.classList.contains("watching")){launch(scene===2?.58:.48,.32,39,1.74,scene===2?.14:.245);launch(.26,.46,332,1.57,.15);launch(.69,.49,184,1.65,.14)}draw(0)}
 
 function launch(x,y,h=R()*360,t=0,r=.15+R()*.09,wish=false,manual=false,remote=null,gala=0){
-if(!remote&&!wish)r=Math.min(.59,r*raySettings[0])
+if(!remote&&!wish)r=Math.min(.59,r*raySettings[0]*(manual||gala?1:.68+R()*.52))
 const colorIndex=remote?remote.color:chosen
 let seed=remote?remote.seed:Math.floor(Math.random()*4294967296)
 const initialSeed=seed,rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
 if(!remote&&!manual&&!wish){x=.5+(x-.5)/cam.z+(cam.x-.5)*.88;y=cam.y+(y-.5)/cam.z}
 let mode=remote?remote.mode:wish?1:gala||kind.selectedIndex
 if(!mode){mode=t?1:1+Math.floor(rand()*16);if(!t&&mode===previous)mode=mode%16+1;previous=mode}
-const p=[],n=mode===4?84:mode===14?144:150,pal=colors[colorIndex],scale=D*r
+if(!remote&&mode===20)r=Math.min(.57,Math.max(.42*raySettings[0],r*1.75));if(mode===19)h=43
+const p=[],n=mode===20?258:mode===4?84:mode===14?144:150,pal=colors[colorIndex],scale=D*r
 if(!remote&&!wish&&colorIndex===6)h=rand()*360
 if(!remote&&fwRoom&&(fwRoom.host||manual))fwRoom.fire([x,y,h,t,r,+wish,+manual,mode,colorIndex,initialSeed,...(gala?[1]:[])])
 seed=initialSeed
 for(let i=0;i<n;i++){
 let a=i*T/n,v=1,life=1.55+rand()*.55,dx,dy
 switch(mode){
-case 1:a=i*2.39996;v=Math.sqrt(1-rand()**2);break
+case 17:a=(i%9)*T/9+rand()*.033;v=.1+.88*rand();life=.65+rand()*.4;break
+case 19:a=Math.PI+rand()*Math.PI;v=.4+rand()*.7;life=3.2+rand()*1.1;break
+case 18:case 20:case 1:a=i*2.39996;v=Math.sqrt(1-rand()**2);break
 case 2:dx=Math.sin(a)**3;dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a)+2)/16;break
 case 3:v=i%2?1:.57;break
 case 4:a=Math.PI+.12+rand()*(Math.PI-.24);v=.48+rand()*.62;life=2.1+rand()*.55;break
@@ -1604,11 +1613,45 @@ case 15:a=Math.PI+.18+(i%10)*(Math.PI-.36)/9+(rand()-.5)*.046;v=.22+.83*Math.sqr
 case 16:if(i<60){dx=Math.cos(i*Math.PI/59);dy=-.72*Math.sin(i*Math.PI/59)}else{const f=(i%10)/9;dx=(Math.floor((i-60)/10)-4)*.19+.06*Math.sin(9*f+i%2*.3);dy=f*(.97-.44*Math.abs(dx))}break
 case 8:if(i%2){dx=Math.cos(a);dy=.23*Math.sin(a)-.34*dx}else v=.46*Math.sqrt(1-rand()**2);break
 }
-let color=wish?(h+(i%5===0?26:0)+rand()*14+352)%360:colorIndex===6?h+(i%4)*72:colorIndex?pal[i%pal.length]:gala?(i%9===0?44:h+(i%5)*4):h+360*i/n
+let color=mode===19?36+rand()*14:mode===18?h+rand()*24:wish?(h+(i%5===0?26:0)+rand()*14+352)%360:colorIndex===6?h+(i%4)*72:colorIndex?pal[i%pal.length]:gala?(i%9===0?44:h+(i%5)*4):h+360*i/n
 p.push([(dx??Math.cos(a)*v)*scale,(dy??Math.sin(a)*v)*scale,life,Math.round(color%360)])
 }
 shows.push({gala,fxSize:r,depth:manual||wish?0:.06+rand()*.16,x:x*W,y:y*H,h:!wish&&colorIndex&&colorIndex!==6?pal[0]:h,t,p,mode})
 if(shows.length>48)shows.shift()}
+function cosmicEvent(){return skyEvent.selectedIndex||(scene===23?3:0)}
+function deepSky(t){
+ const n=cosmicEvent();if(!n||n===11)return
+ c.save();c.clip(mask)
+ const r=Math.min(D*.057,H*.052),x=W*([16,17].includes(scene)?.32:.68),y=Math.max(r*1.14,Math.min(H*.21,ceiling(x)*.55)),s=Math.sin
+ if(n===1||n===8){
+  if(!galaxyFilm||galaxyFilm.width!==Math.ceil(W)||galaxyFilm.height!==Math.ceil(H)){
+   const p=document.createElement('canvas');p.width=W;p.height=H;const q=p.getContext('2d');let z=78611;const rand=()=>((z=Math.imul(1664525,z)+1013904223>>>0)/4294967296)
+   q.globalCompositeOperation='lighter'
+   for(let i=0;i<6800;i++){const a=rand(),v=(rand()+rand()+rand()-1.5),b=.49-.44*a+.032*s(a*14),j=(b+v*.195)*H
+    if(i<220)glow(q,a*W,j,D*(.025+rand()*.09),i%3?'#446bba0c':'#ffb7830c')
+    else if(Math.abs(v-.08*s(a*24))>.055){const w=.25+rand()**6*1.2;q.fillStyle=i%4?'#b5ceff90':'#ffe6c19a';q.fillRect(a*W,j,w,w)}
+   }galaxyFilm=p
+  }
+  c.globalCompositeOperation='screen';c.globalAlpha=n===1?.95:.41;c.drawImage(galaxyFilm,0,0)
+  if(n===8){c.globalAlpha=.64;for(let i=0;i<26;i++)glow(c,W*(.5+.26*s(i*34+t*.034)),H*(.28+.15*s(i*7+t*.047)),D*(.13+.065*s(i+t*.13)),i%3?'#952dca32':'#00bfdf54')}
+ }
+ if(n===3||n===10){const phase=n===3?.5:((Date.now()-Date.UTC(2000,0,6,18,14))/86400000/29.53058885%1+1)%1;cosLuna(x,y,r,phase)}
+ if(n===2||n===3){cloudFilm??=makeClouds();for(let i=0;i<3;i++){const w=W*(1.1+i*.3),off=t*(5+i*6)%w;c.globalAlpha=.23+i*.1;for(const a of [off-w,off])c.drawImage(cloudFilm,a,H*(.015+i*.122),w,H*.235)}}
+ if(n===4||n===5){
+  const lunar=n===4,shift=(lunar?1.74:1.3)*s(t*.16)**3
+  c.fillStyle='rgba(7,8,30,'+(.32*(1-Math.min(1,Math.abs(shift))))+')';c.fillRect(0,0,W,H)
+  glow(c,x,y,r*3.9,lunar?'#ff643a77':'#ffc369ce');if(lunar)cosLuna(x,y,r,.5)
+  c.save();c.beginPath();c.arc(x,y,r,0,T);if(!lunar){c.fillStyle='#fff6cb';c.fill()}else c.clip()
+  c.beginPath();c.arc(x+r*shift,y,r*(lunar?1.13:.951),0,T);c.fillStyle=lunar?'#9b2817de':'#090a19';c.fill();c.restore()
+  if(!lunar)glow(c,x-r,y,r*.45,'#fffbcb')
+ }
+ if(n===6||n===7){c.globalCompositeOperation='lighter';const comet=n===7
+  for(let i=0;i<(comet?1:96);i++){const a=(t/(comet?19:1.1+(i%8)*.2)+i*.618034)%1,X=W*(comet?1.12-a*1.5:(i*17.391%1)*1.3-.36*a),Y=H*(comet?.06+a*.41:(i*4.217%1)*.39+a*.26-.16),l=D*(comet?.57:.05+i%9*.012)
+   c.globalAlpha=comet?1:Math.sin(a*Math.PI)**2;const beam=c.createLinearGradient(X,Y,X+l,Y-l*.42);beam.addColorStop(0,'#fffcdf');beam.addColorStop(.18,'#8ae2ffab');beam.addColorStop(1,'#7090ff00');c.strokeStyle=beam;c.lineWidth=comet?3:1;c.beginPath();c.moveTo(X,Y);c.lineTo(X+l,Y-l*.42);c.stroke();if(comet){c.fillStyle=beam;c.lineTo(X+l,Y-l*.27);c.closePath();c.fill();glow(c,X,Y,32,'#50caff')}glow(c,X,Y,comet?10:2.2,'#fff9dd')}
+ }
+ if(n===9){const pulse=Math.exp(-4*Math.max(0,t-pulseTime));c.translate(0,-H*(.11+.065*pulse));aurora(t,pulse)}
+ c.restore()
+}
 function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,H);if(scene===2&&photo)ripples(c,performance.now());else if(photo)scenic(performance.now()*.001);moodLayer(performance.now()*.001);if(artShow?.birthday){
  const elapsed=(performance.now()-artShow.start)/1000
  const dark=Math.min(1,elapsed*2,Math.max(0,60-elapsed)*2)
@@ -1616,10 +1659,34 @@ function draw(dt){c.globalCompositeOperation='source-over';c.drawImage(bg,0,0,W,
  shade.addColorStop(0,'#06061e00');shade.addColorStop(.24,'#07071d80');shade.addColorStop(.56,'#07071dad');shade.addColorStop(.84,'#07071d00')
  c.save();c.globalAlpha=Math.max(0,dark);c.fillStyle=shade;c.fillRect(0,0,W,H);c.restore()
 }
-if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};if(shows.length&&burstLayer){drawBurstLayer(dt,burstLayer);c.save();c.globalCompositeOperation=scene===2||scene===14?'screen':'lighter';c.drawImage(burstLayer.canvas,0,0,W,H);c.restore()}
+if(photo&&cosEnabled&&!artShow)cosDraw(performance.now());if(photo&&!artShow)deepSky(performance.now()*.001);if(wxMode===6){c.fillStyle="rgba(9,19,43,"+wxPower*.44+")";c.fillRect(0,0,W,H)};if(shows.length&&burstLayer){drawBurstLayer(dt,burstLayer);c.save();c.globalCompositeOperation=scene===2||scene===14?'screen':'lighter';c.drawImage(burstLayer.canvas,0,0,W,H);c.restore()}
  c.save();c.clip(mask)
 if(canopy&&(cosEnabled||shows.length||breeze.checked)){c.globalCompositeOperation='darken';c.drawImage(canopy,0,0,W,H)}
-c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<3.7)}
+c.restore();if(scene===2){sway(performance.now());reflections(c,performance.now())}shows=shows.filter(s=>s.t<(s.mode===19?5.95:4.3))}
+function airborne(c,s,x,y,u){
+ const size=D*s.fxSize,hot=Math.exp(-2.6*u)
+ c.save()
+ if(smokeFX.checked&&u<3.3){
+  c.globalCompositeOperation='source-over'
+  const alpha=Math.min(1,u*4)*(1-u/3.3)*(.042+.071*hot)*(shows.length>24?.55:1)
+  for(let j=0;j<5;j++){
+   const a=s.h+j*2.4,r=size*(.13+.09*j)*(1-Math.exp(-2*u))
+   glow(c,x+Math.cos(a)*r,y+Math.sin(a)*r-u*D*.034,size*(.28+u*.095),'hsla('+s.h+','+(15+85*hot)+'%,'+(64+16*hot)+'%,'+alpha+')')
+  }
+ }
+ c.globalCompositeOperation='lighter'
+ if(size>=D*.235&&u<.52){c.lineWidth=1+u*4;c.strokeStyle='rgba(255,233,189,'+(.27*(1-u/.52)**2)+')';c.beginPath();c.arc(x,y,size*1.28*(1-Math.exp(-5*u)),0,T);c.stroke()}
+ if(s.mode===17&&u>.44&&u<2.5){
+  for(let j=0;j<9;j++){
+   const t=u-.44-j%3*.09;if(t<=0)continue
+   const a=T*j/9,ox=x+size*.68*Math.cos(a),oy=y+size*.68*Math.sin(a)+D*(.014+.06*t*t)
+   if(t<.16)glow(c,ox,oy,size*.19,'#fff9c9b0')
+   c.globalAlpha=Math.max(0,1-t/1.85);c.strokeStyle='hsl('+(s.h+j*14)+',100%,72%)';c.lineWidth=1.2;c.beginPath()
+   for(let k=0;k<13;k++){const b=k*T/13+j,l=size*(k%2?.38:.25),dx=l*Math.cos(b),dy=l*Math.sin(b),f=1-Math.exp(-3*t),g=1-Math.exp(-3*Math.max(0,t-.12));c.moveTo(ox+dx*f,oy+dy*f);c.lineTo(ox+dx*g,oy+dy*g-D*.012*t)}c.stroke()
+  }
+ }
+ c.restore()
+}
 function drawBurstLayer(dt,c){c.clearRect(0,0,W,H);c.globalCompositeOperation='lighter';c.lineCap='round'
 for(let s of shows){beatTick(s,dt);let [x,y]=projectShell(s),{h,p}=s,u=s.t-1;y=Math.max(.1*H,Math.min(y,ceiling(x)-D*.10))
 if(u>=0&&!s.fxPlayed){s.fxPlayed=true;if(u<.16&&fwBurstSound)fwBurstSound(x/W,s.fxSize||.18)}
@@ -1635,22 +1702,26 @@ if(u<0){
  }
  glow(c,px,py,12,'#ff9c47b0');glow(c,px,py,4,'#fffbe2');continue
 }
+const gust=D*(+wxWind.value/100)*.026
+x+=gust*u*u
+if(u>=0)airborne(c,s,x,y,u)
 if(u<1.35)glow(c,x,y,D*(.13+.15*Math.min(1,u*2.4)),'hsla('+h+',96%,55%,'+(raySettings[3]*.22*Math.exp(-2.8*u))+')')
 if(u<.18)glow(c,x,y,Math.min(35,D*.065),'rgba(255,244,204,'+(.91*(1-u/.18)**2)+')')
 if(s.gala&&s.fxSize>=.2&&(s.mode===1||s.mode===4))galaCore(c,s,x,y,u)
-const willow=s.mode===4||s.mode===15,fall=D*(willow?.099:.038),step=(willow?.079:.033)*raySettings[1]
+const willow=s.mode===4||s.mode===15||s.mode===19,fall=D*(s.mode===19?.034:willow?.099:.038),step=(willow?.079:.033)*raySettings[1]
 const count=shows.length>23?2:shows.length>13?3:4
 const trail=[],weights=[.94,.55,.28,.11],widths=[1,.76,.53,.35]
 for(let k=0;k<=count;k++){const age=Math.max(0,u-k*step);trail.push([1-Math.exp(-2.35*age),fall*age*age])}
-const width=raySettings[2]*Math.min(1.55,Math.max(1.1,D/480))/Math.pow(cam.z,.42)
+const width=(s.depth>.16?.78:1.05)*raySettings[2]*Math.min(1.55,Math.max(1.1,D/480))/Math.pow(cam.z,.42)
 for(let i=0;i<p.length;i++){
- const [vx,vy,life,color]=p[i];if(u>=life)continue
+ const [vx,vy,life,hue]=p[i],color=s.mode===18?hue+210*Math.min(1,u*.88):hue
+ if(u>=life){if(i%6===0&&u-life<.64&&s.mode!==17){const a=u-life;c.fillStyle='#ffaf47';c.globalAlpha=(1-a/.64)*(.55+.4*Math.cos(i+u*13));c.fillRect(x+vx*(1-Math.exp(-2.35*u)),y+vy*(1-Math.exp(-2.35*u))+fall*u*u,1.45,1.7)}continue}
  const flash=.5+.5*Math.sin(i*74.15+u*(14+life*7)),fade=Math.min(1,(life-u)*2.4),alpha=fade*(.72+.28*flash)*Math.min(1,.28+u*6)
  const headX=x+vx*trail[0][0],headY=y+vy*trail[0][0]+trail[0][1]
  let X=headX,Y=headY
  c.strokeStyle='hsl('+color+',100%,61%)'
  for(let k=0;k<count&&k*step<u;k++){
-  const [stretch,drop]=trail[k+1],tx=x+vx*stretch,ty=y+vy*stretch+drop
+  const [stretch,drop]=trail[k+1],tx=x+vx*stretch+gust*(Math.max(0,u-(k+1)*step)**2-u*u),ty=y+vy*stretch+drop
   c.globalAlpha=alpha*weights[k];c.lineWidth=width*widths[k];c.beginPath();c.moveTo(X,Y);c.lineTo(tx,ty);c.stroke();X=tx;Y=ty
  }
  if(u>.075){
@@ -1675,13 +1746,13 @@ function galaVolley(){
  else if(step===0){shot(.5,.31,d,.286);pair(.21,.39,a,.169,15)}
  else if(step<5){pair(.12+step*.068,.45-step*.055,step%2?b:a,.13+step*.012,step%2?1:3)}
  else if(step===5)shot(.5,.32,d,.29,4)
- else if(step<14){const q=(step-6)/7;shot(cycle%2?.87-q*.74:.13+q*.74,.44-.19*Math.sin(q*Math.PI),a+(b-a)*q,.126+.036*Math.sin(q*Math.PI),step%3?1:7)}
- else if(step===14){shot(.5,.30,b,.27);pair(.2,.32,d,.205,4)}
+ else if(step<14){const q=(step-6)/7;shot(cycle%2?.87-q*.74:.13+q*.74,.44-.19*Math.sin(q*Math.PI),a+(b-a)*q,.126+.036*Math.sin(q*Math.PI),step%3?18:7)}
+ else if(step===14){shot(.5,.30,b,.27,17);pair(.2,.32,d,.205,4)}
  else if(step<20){let q=step-15;pair(.39-q*.062,.26+q*.038,q%2?a:b,.16,q%2?13:1)}
  else if(step<26){let q=step-20;shot(.5+(q%2?1:-1)*(.35-.057*q),.41-.033*q,q%2?d:a,.19,6)}
  else if(step<30){let q=step-26;pair(.13+q*.091,.44-.064*q,q%2?b:d,.16+q*.016,q%2?1:4)}
  else if(step===30){shot(.5,.29,a,.28);pair(.25,.35,b,.19,3)}
- else{shot(.5,.325,d,.31,4);pair(.29,.29,a,.196);pair(.112,.41,d,.155,4);if(W>1.35*H)pair(.395,.465,b,.125,3)}
+ else{shot(.5,.325,d,.31,cycle%2?19:20);pair(.29,.29,a,.196);pair(.112,.41,d,.155,4);if(W>1.35*H)pair(.395,.465,b,.125,3)}
  if(+speed.value<3)shots=[shots[step%shots.length]]
  for(const [x,y,h,r,m] of shots)launch(x,y,(h+360)%360,0,r,false,false,null,kind.selectedIndex||m)
  return shots.length
@@ -1889,7 +1960,7 @@ density.oninput=()=>{document.getElementById('count').textContent=density.value+
 function resetSky(){let d=Math.min(2,devicePixelRatio);meteorCanvas.width=W*d;meteorCanvas.height=H*d;mc.scale(d,d);stars=[];density.oninput()}
 let ambientAt=0
 function shower(now){
-let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(clockShow)tickClock();if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled||artShow?.birthday)){
+let dt=Math.min(.075,(now-stamp)/1000);stamp=now;mc.clearRect(0,0,W,H);if(photo){if(lampOn&&!artShow)lampDraw(dt);drawClimate(now,dt);if(artShow)drawArt(now)}if(clockShow)tickClock();if(scene===2){if(!last&&now-ambientAt>42){draw(0);ambientAt=now}if(!cosEnabled){requestAnimationFrame(shower);return}}if(photo&&(mapMotion.checked||cosEnabled||cosmicEvent()||artShow?.birthday)){
  if(!last&&now-ambientAt>40){draw(0);ambientAt=now}
  
 }
@@ -1911,7 +1982,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=22&rev=9'
+ url.search='?v=22&rev=10'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -2776,7 +2847,7 @@ function cosDraw(now){
  }
  if(atlas){const s=Math.min(W*.32,H*.215);cosAtlas(atlas,W*.49,pos(W*.49,s*.5),s)}
  if(world){const r=u*(W<650?.054:.046);cosPlanet(world,W*.191,pos(W*.191,r*2),r)}
- if(luna){const phase=luna===1?(.375+(now-cosEpoch)/60000)%1:cosPhase/8;cosLuna(W*.79,pos(W*.79,u*.06),u*.055,phase)}
+ if(luna&&![3,4,5,10].includes(cosmicEvent())){const phase=luna===1?(.375+(now-cosEpoch)/60000)%1:cosPhase/8;cosLuna(W*.79,pos(W*.79,u*.06),u*.055,phase)}
  c.restore()
 }
 
@@ -3014,7 +3085,8 @@ restoreClimate();readGift();addEventListener('hashchange',readGift);addEventList
 ;(()=>{
 const el=k=>document.getElementById('earth'+k),box=el('Box'),cv=el('View'),g=cv.getContext('2d')
 const points=[null,[116.4,39.9,'Trung Quốc'],[105.85,21.03,'Việt Nam'],[106.7,10.78,'Việt Nam'],[-74,40.71,'Hoa Kỳ'],[8.2,46.6,'Đêm tuyết'],[15,78,'Cực quang'],[135.77,35,'Nhật Bản'],[2.35,48.86,'Pháp'],[12.33,45.44,'Ý'],[108.44,11.94,'Việt Nam'],[108.33,15.88,'Việt Nam'],[73.5,4.17,'Ấn Độ Dương'],[-19,65,'Bắc Đại Tây Dương'],[25.43,36.4,'Hy Lạp']]
-const names=Array.from(place.options,o=>o.textContent.split(' · ')[0]),buttons=[]
+points.push(...[[139.8,35.71,"Nhật Bản"],[2.29,48.858,"Pháp"],[55.27,25.2,"UAE"],[151.21,-33.86,"Úc"],[103.86,1.28,"Singapore"],[126.98,37.54,"Hàn Quốc"],[108.32,15.87,"Việt Nam"],[108.23,16.06,"Việt Nam"],[107.1,20.9,"Việt Nam"],[13.65,47.56,"Áo"]])
+const names=Array.from(place.options,(o,i)=>i>=15?o.textContent:o.textContent.split(' · ')[0]),buttons=[]
 let id,lon=105,lat=21,frame,drag,pins=[],dots
 const rad=Math.PI/180,{sin,cos,PI}=Math
 function vector(x,y){return [cos(y*rad)*sin(x*rad),sin(y*rad),cos(y*rad)*cos(x*rad)]}
@@ -3179,7 +3251,7 @@ ui('Join').onclick=async()=>{
  }else if(m.op==='fire'){
   const p=m.p;if(!Array.isArray(p)||(p.length!==10&&(p.length!==11||p[10]!==1))||!p.every(Number.isFinite))return
   const [x,y,h,t,r,w,a,mode,color,seed]=p
-  if(x<-.5||x>1.5||y<-.5||y>1.5||r<0||r>.6||t<0||t>2||!Number.isInteger(mode)||mode<1||mode>16||!Number.isInteger(color)||!colors[color])return
+  if(x<-.5||x>1.5||y<-.5||y>1.5||r<0||r>.6||t<0||t>2||!Number.isInteger(mode)||mode<1||mode>20||!Number.isInteger(color)||!colors[color])return
   if(Date.now()-(c.fireAt||0)>1000){c.fireAt=Date.now();c.shots=0}if(++c.shots>24)return
   if(host)send({op:'fire',p},c)
   if(photo&&!cameraBusy()){launch(x,y,h,t,r,!!w,!!a,{mode,color,seed},p[10]?mode:0);start()}
@@ -3201,7 +3273,7 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=9#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=10#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 
 var fwBurstSound
