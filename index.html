@@ -104,7 +104,7 @@ header,footer,#studioOpen,#wishOpen,#watchSky,#lens{transition:opacity .4s}
 #artOpen:hover{background:#533951}
 .quiet #artOpen:not(:focus-visible){opacity:0;pointer-events:none}
 :is(.watching,.filming,.flying) #artOpen,.performing :is(header,footer,aside,#artOpen,#wishOpen,#watchSky,#studioOpen,#lens){display:none!important}
-#artStop{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#111329a6;z-index:4}
+#artBox .occasion{border:1px solid #ffc28f42;border-radius:15px;padding:5px 12px;margin-bottom:10px;background:linear-gradient(115deg,#71395c38,#ffbd7810)}#artBox .occasion select{width:100%;margin:5px 0 4px;font:14px system-ui;color:#fff;border-radius:10px;background:#30283e;padding:8px;border:1px solid #ffffff22}#artBox [hidden]{display:none!important}#giftAct{position:fixed;z-index:8;bottom:17%;left:50%;transform:translateX(-50%);background:linear-gradient(115deg,#ffe3b6,#ffacac);color:#401a37;padding:11px 21px;font-weight:700;white-space:nowrap;box-shadow:0 4px 38px #fd677444}#giftAct[hidden]{display:none}#artBox input[type=date]{color-scheme:dark}#artTabs button:last-child{white-space:normal}#artStop{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);background:#111329a6;z-index:4}
 #artBox{box-sizing:border-box;width:min(410px,94vw);max-height:94dvh;overflow:auto;color:#fff;padding:20px;border:1px solid #ffffff32;border-radius:25px;background:linear-gradient(150deg,#23263ef7,#101323fa 67%);box-shadow:0 28px 120px #05051899;font:14px system-ui}
 #artBox::backdrop{background:#05071d72;backdrop-filter:blur(6px)}
 #artBox h2{margin:2px 0 16px;font-size:20px;letter-spacing:-.4px}
@@ -396,13 +396,13 @@ html,body{height:100%;overflow:clip;overscroll-behavior:none}body header,body fo
 <button id="artOpen" aria-label="Pháo nghệ thuật" title="Tạo chữ, biểu tượng, ảnh và sinh nhật">✦　Tạo chữ</button>
 <dialog id="giftDialog" aria-label="Quà sinh nhật"><div class="parcel"><i></i></div><small>MỘT MÓN QUÀ DÀNH CHO</small><h2 id="giftName"></h2><button id="unwrap">Mở quà ✦</button><p id="giftMsg"></p><button id="giftExit">Về Firework</button></dialog>
 <div hidden id="candleBar"><button id="blowTap">Thổi nến ✦</button><button id="blowMic">Dùng micro</button><div id="blowNote" role="status"></div></div>
-<button id="artStop" hidden>■　Dừng màn diễn</button>
+<button id="giftAct" hidden></button><button id="artStop" hidden>■　Dừng màn diễn</button>
 <dialog id="artBox" aria-labelledby="artTitle">
 <button id="artClose" aria-label="Đóng pháo nghệ thuật">×</button>
 <h2 id="artTitle">Pháo nghệ thuật</h2>
-<nav id="artTabs"><button>Chữ</button><button>Biểu tượng</button><button>Ảnh</button><button>Sinh nhật</button></nav>
+<nav id="artTabs"><button>Chữ</button><button>Biểu tượng</button><button>Ảnh</button><button>Sinh nhật ♡</button></nav>
 <canvas id="artPreview" width="720" height="262" aria-label="Xem trước hạt sáng"></canvas>
-<div id="artBirthday" hidden>
+<div id="artBirthday" hidden><div class="occasion"><label>Dịp đặc biệt<select id="birthOcc"><option>Sinh nhật</option><option>Kỷ niệm</option><option>Cầu hôn</option></select></label><label id="loveDate" hidden>Ngày bắt đầu<input type="date" id="birthDate"></label><label id="loveAsk" hidden>Câu hỏi<input maxlength="64" id="birthAsk" placeholder="Mình cưới nhau nhé?"></label><label>Hiệu ứng ảnh<select id="birthLook"><option>Ảnh và pháo chân dung</option><option>Album trên trời</option></select></label><label class="tuneRow"><input type="checkbox" id="birthRose" checked> Cánh hồng rơi</label></div>
 <div class="birthRow"><label>Tên người nhận<input id="birthName" placeholder="Ví dụ: Minh Anh" maxlength="28" autocomplete="off"></label><label>Tuổi<input id="birthAge" type="number" min="1" max="120" placeholder="18" inputmode="numeric" autocomplete="off"></label></div>
 <label><output id="birthLength">0 / 140</output>Lời chúc<textarea id="birthWish" aria-label="Lời chúc" maxlength="140" rows="2" placeholder="Chúc bạn tuổi mới thật nhiều niềm vui!" autocomplete="off"></textarea></label>
 <div id="themeGrid" role="group" aria-label="Chủ đề sinh nhật"></div>
@@ -2045,7 +2045,7 @@ const studio=byBeat('studio'),tabFilm=byBeat('tabFilm'),makeFilm=byBeat('makeFil
 let busyFilm=false,filmURL='',returnShow=false
 function shareURL(){
  const url=new URL(location.href)
- url.search='?v=22&rev=11'
+ url.search='?v=22&rev=12'
  url.hash=new URLSearchParams({map:place.value,lanterns:lampOn?lampSettings().join(','):'0',cos:+cosEnabled,atlas:cosValues().join(","),wx:wxMode,intensity:wxAmount.value,drift:wxWind.value,z:cam.z.toFixed(3),px:cam.x.toFixed(5),py:cam.y.toFixed(5),mood:atmosphere,shape:kind.selectedIndex,color:chosen,rate:speed.value,zoom:view.value,sat:sat.value,stars:density.value,fx:+mapMotion.checked,wind:+breeze.checked,time:Math.round(+clock.value)})
  return url.href
 }
@@ -2150,7 +2150,7 @@ makeFilm.onclick=async()=>{
     raf=requestAnimationFrame(capture)
    }
    capture(performance.now());stream=screen.captureStream(30)
-   if(useArt&&artType===3&&bd('Tune').checked&&musicBus()){stream.addTrack(musicOut.stream.getAudioTracks()[0])}else if(!track.paused&&track.captureStream){
+   if(useArt&&artType===3&&!bd('Occ').selectedIndex&&bd('Tune').checked&&musicBus()){stream.addTrack(musicOut.stream.getAudioTracks()[0])}else if(!track.paused&&track.captureStream){
     try{const a=track.captureStream().getAudioTracks()[0];if(a)stream.addTrack(a)}catch{}
    }
    if(!stream.getAudioTracks().length&&soundOn&&lakeAudio){
@@ -2254,11 +2254,19 @@ function artPreview(){if(artType===3)return birthPreview()
  art('Note').textContent=artPoints.length?'':imageMode?(artError||(artBitmap?'Ảnh thiếu tương phản. Hãy thử ảnh khác.':'Chọn ảnh để xem trước.')):'Nhập nội dung để trình diễn.'
 }
 const bd=id=>byBeat('birth'+id)
+const giftAct=byBeat('giftAct'),giftKinds=['CHÚC MỪNG SINH NHẬT','NGÀY MÌNH CÓ NHAU','GỬI NGƯỜI MÌNH YÊU']
+const dateKey=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+bd('Date').max=dateKey()
+function loveDays(d){return d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=dateKey()&&Number.isFinite(Date.parse(d))?Math.floor((Date.parse(dateKey())-Date.parse(d))/86400000):null}
+function occasionChange(){const k=bd('Occ').selectedIndex;byBeat('loveDate').hidden=!k;byBeat('loveAsk').hidden=k!==2;bd('Age').parentElement.hidden=!!k;bd('Tune').parentElement.hidden=!!k;bd('Wish').placeholder=k?'Viết một điều muốn nói với người ấy…':'Chúc bạn tuổi mới thật nhiều niềm vui!';birthPreview()}
+for(const key of ['Occ','Look','Rose','Date','Ask'])bd(key).oninput=occasionChange
+giftAct.onclick=()=>{const b=artShow?.birthday;if(!b)return;const t=(performance.now()-artShow.start)/1000;if(t<5)b.openAt=t;else if(t>=40&&t<52)b.card=true;else if(t>=52&&b.kind===2){b.answer=true;for(let i=0;i<12;i++)b.sparks.push({...b.sparks[i],at:t+.1*i})};else if(t>=30&&t<40)b.offset=(b.offset+1)%Math.max(1,b.images.length);else if(t>=5&&t<20){b.sparks.push({...b.sparks[b.pops],at:t+.08});b.pops++}}
 const birthData=()=>({
+ kind:bd('Occ').selectedIndex,date:bd('Occ').selectedIndex?bd('Date').value:'',ask:bd('Ask').value.trim()||'Mình cưới nhau nhé?',rose:bd('Rose').checked,look:bd('Look').selectedIndex,
  name:bd('Name').value.trim().normalize('NFC').replace(/\s+/g,' '),
- age:bd('Age').value,
- message:bd('Wish').value.trim().normalize('NFC').replace(/\s+/g,' ')||'Chúc bạn tuổi mới thật nhiều niềm vui!',
- colors:themes[themeIndex].slice(1),theme:themeIndex,images:memories.slice(),music:bd('Tune').checked,
+ age:bd('Occ').selectedIndex?'':bd('Age').value,
+ message:bd('Wish').value.trim().normalize('NFC').replace(/\s+/g,' ')||(bd('Occ').selectedIndex?'Cảm ơn vì đã cùng mình đi qua những ngày thật đẹp.':'Chúc bạn tuổi mới thật nhiều niềm vui!'),
+ colors:themes[themeIndex].slice(1),theme:themeIndex,images:memories.slice(),music:!bd('Occ').selectedIndex&&bd('Tune').checked,
  hearts:art('Hearts').checked
 })
 function birthText(ctx,text,x,y,maxWidth,size,color,weight=700){
@@ -2276,23 +2284,24 @@ function birthPreview(){
  bd("LinkBox").hidden=true;
  const b=birthData(),a=art('Preview'),p=a.getContext('2d')
  bd('Length').textContent=bd('Wish').value.length+' / 140'
- const valid=bd('Age').validity.valid&&(!b.age||/^\d{1,3}$/.test(b.age))
+ const valid=b.kind?(!b.date||loveDays(b.date)!=null):bd('Age').validity.valid&&(!b.age||/^\d{1,3}$/.test(b.age))
  bd('Make').disabled=art('Play').disabled=!b.name||!valid||readingPhotos
- art('Note').textContent=!valid?'Nhập tuổi từ 1 đến 120 hoặc để trống.':''
+ art('Note').textContent=!valid?(b.kind?'Chọn ngày không sau hôm nay.':'Nhập tuổi từ 1 đến 120 hoặc để trống.'):''
  p.clearRect(0,0,720,262)
  for(let i=0;i<154;i++){
   p.fillStyle=b.colors[i%3];p.globalAlpha=.24+.65*(i%9)/9
   p.fillRect(i*137%720,i*i*71%262,1+i%3,1+i%3)
  }
  p.globalAlpha=1
- birthText(p,'CHÚC MỪNG SINH NHẬT',360,49,530,26,b.colors[1])
+ birthText(p,giftKinds[b.kind],360,49,530,26,b.colors[1])
  birthText(p,b.name||'Tên của bạn',360,129,b.hearts?490:640,78,birthGradient(p,360,500,b),800)
- birthText(p,b.age?b.age+' tuổi':'✦   ✧   ✦',360,213,540,36,b.colors[0])
+ birthText(p,loveDays(b.date)!=null?loveDays(b.date)+' ngày bên nhau':b.kind===2?b.ask:b.age?b.age+' tuổi':'✦   ✧   ✦',360,213,540,36,b.colors[0])
  if(b.hearts)for(const x of [57,663])heart16(p,x,129,33,1)
  return !!b.name&&valid&&!readingPhotos
 }
 for(const key of ['Name','Age','Wish'])bd(key).oninput=birthPreview
 function birthBuild(b=birthData()){
+ b={...b,offset:0,openAt:2.55,pops:0,card:false,answer:false,days:loveDays(b.date),invited:false};b.portraits=b.look?[]:b.images.map(portraitDots)
  b.clouds=[...['5','4','3','2','1',b.name]].map(particleWord);b.blown=0
  b.sparks=Array.from({length:110},(_,i)=>{
   const side=i%2?1:-1
@@ -2371,7 +2380,7 @@ function giftEncode(v){
 bd('Make').onclick=()=>{
  if(!birthPreview())return
  const b=birthData(),url=new URL(shareURL()),q=new URLSearchParams(url.hash.slice(1))
- q.set('gift',giftEncode([b.name,b.age,b.message,b.theme,+b.hearts,+b.music]))
+ q.set('gift',giftEncode([b.name,b.age,b.message,b.theme,+b.hearts,+b.music,b.kind,b.date,b.kind===2?b.ask:'',+b.rose,b.look]))
  if(byBeat('includePics').checked)for(const image of memories){
   const jpg=memoryCanvas(image,memories.length===1?280:180).toDataURL('image/jpeg',.58)
   q.append('pic',jpg.split(',')[1].replaceAll('+','-').replaceAll('/','_'))
@@ -2396,10 +2405,10 @@ async function readGift(){
  try{
   const s=q.get('gift')
   if(s.length>3600)throw Error()
-  const [name,age,message,theme,hearts,music]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))))
+  const [name,age,message,theme,hearts,music,kind,date,ask,rose,look]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0))))
   if(typeof name!=='string'||!name.trim()||name.length>28||typeof age!=='string'||(age&&(!/^\d{1,3}$/.test(age)||+age>120||+age<1))||typeof message!=='string'||message.length>140||!Number.isInteger(theme)||!themes[theme])throw Error()
   byBeat('giftName').textContent=name
-  const b={name,age,message,theme,colors:themes[theme].slice(1),hearts:hearts===1,music:music===1,images:[]}
+  const b={kind:[1,2].includes(kind)?kind:0,date:typeof date==='string'&&loveDays(date)!=null?date:'',ask:typeof ask==='string'&&ask?ask.slice(0,64):'Mình cưới nhau nhé?',rose:rose===1,look:look===1?1:0,name,age,message,theme,colors:themes[theme].slice(1),hearts:hearts===1,music:music===1,images:[]}
   for(const pic of q.getAll('pic').slice(0,3)){
    if(pic.length>180000||!/^_9j_[a-zA-Z0-9_-]+=*$/.test(pic))continue
    try{const img=new Image();img.src='data:image/jpeg;base64,'+pic.replaceAll('-','+').replaceAll('_','/');await img.decode();b.images.push(img)}catch{}
@@ -2472,19 +2481,23 @@ byBeat('blowMic').onclick=async()=>{
   micStream=stream
   const analyser=micCtx.createAnalyser();analyser.fftSize=1024
   micCtx.createMediaStreamSource(stream).connect(analyser)
-  const wave=new Float32Array(1024);let loudSince=null
-  msg.textContent='Thổi vào micro để tắt nến.'
+  const wave=new Float32Array(1024);let loudSince=null,baseline=0,samples=0
+  msg.textContent='Đang đo tiếng nền…'
   function listen(){
    if(id!==micSerial)return
    analyser.getFloatTimeDomainData(wave)
    let sum=0;for(const x of wave)sum+=x*x
-   loudSince=sum/wave.length>.002?(loudSince??performance.now()):null
+   const energy=sum/wave.length
+   if(samples<12){baseline+=energy/12;samples++;micFrame=requestAnimationFrame(listen);return}
+   const strength=Math.sqrt(energy/Math.max(.0012,baseline*4));msg.textContent='Thổi để tắt nến · '+Math.round(Math.min(1,strength)*100)+'%'
+   loudSince=strength>=1?(loudSince??performance.now()):null
    if(loudSince!==null&&performance.now()-loudSince>=130)extinguish();else micFrame=requestAnimationFrame(listen)
   }
   listen()
  }catch{if(id===micSerial){releaseMic();msg.textContent='Micro chưa sẵn sàng. Bạn có thể nhấn Thổi nến.'}}
 }
 function endMagic(){
+ giftAct.hidden=true
  releaseMic();byBeat('candleBar').hidden=true
  if(tuneCtx)tuneCtx.close().catch(()=>{})
  tuneCtx=musicGain=musicOut=null
@@ -2517,10 +2530,58 @@ function sparkleWord(p,cloud,x,y,max,size,progress,b){
  }
  p.restore()
 }
+function portraitDots(img){
+ const a=memoryCanvas(img,68),w=a.width,h=a.height,buf=a.getContext('2d').getImageData(0,0,w,h).data,stars=[]
+ for(let i=0;i<w*h;i++){let j=i*4;const rgb=[buf[j],buf[j+1],buf[j+2]];stars.push([(i%w+.5)/w-.5,(Math.floor(i/w)+.5)/h-.5,'rgb('+rgb.join(',')+')',R()])}return {w,h,stars}
+}
+function skyAlbum(p,b,t,x,y,S){
+ const n=b.images.length,span=10/n,q=(t-30)/span,i=(Math.floor(q)+b.offset)%n,u=q%1,img=b.images[i],dots=b.portraits[i]
+ const scale=Math.min(W*.71/img.width,H*.47/img.height),w=img.width*scale,h=img.height*scale
+ p.save();p.translate(x,y);p.globalAlpha=Math.min(1,u*10,(1-u)*10)
+ if(dots&&u<.58){const z=Math.min(1,u/.34),v=1-(1-z)**3,alpha=p.globalAlpha
+ p.fillStyle='#0b0b20';p.globalAlpha*=v*.92;p.fillRect(-w/2,-h/2,w,h);p.globalAlpha=alpha
+ for(const [a,c,col,f] of dots.stars){const k=v+(1-v)*f*.31,X=w*a*k,Y=h*c*k+(1-v)*H*.25,r=Math.max(.9,Math.min(w/dots.w,h/dots.h)*(.43+.08*Math.sin(8*t+f*8)));p.fillStyle=col;p.fillRect(X-r,Y-r,r*2,r*2);if(f>.96&&u<.33){p.fillStyle='#fff6c9';p.fillRect(X,Y,1.6,1.6)}}}
+ const mix=dots?Math.min(1,Math.max(0,(u-.43)/.14)):1;p.globalAlpha*=mix;p.rotate(Math.sin(t*.6)*.025*mix);p.shadowBlur=24;p.shadowColor=b.colors[0];p.fillStyle='#fff7e5';p.fillRect(-w/2-6,-h/2-6,w+12,h+12);p.shadowBlur=0;p.drawImage(img,-w/2,-h/2,w,h);p.restore()
+ birthText(p,(i+1)+' / '+n+'   ✦   '+b.name,x,H*.717,W*.75,S*.046,b.colors[1])
+}
+function present(p,b,t,x,y,S){
+ const z=Math.max(0,Math.min(1,(t-b.openAt)*1.23)),k=1-(1-z)**3
+ p.save();p.translate(x,y);p.scale(S/465,S/465);p.rotate((1-k)*Math.sin(t*11)*.05)
+ const silk=p.createLinearGradient(-85,0,85,0);silk.addColorStop(0,'#862044');silk.addColorStop(.5,'#ff7291');silk.addColorStop(1,'#9e2354')
+ const rect=(a,c,w,h,r,col)=>{p.fillStyle=col;p.beginPath();p.roundRect(a,c,w,h,r);p.fill()}
+ rect(-85,0,170,105,9,silk);rect(-14,0,28,105,2,'#ffda85');glow(p,0,-6,100*k+.01,'#ffd890');
+ p.save();p.translate(-k*91,-k*115);p.rotate(-.54*k);rect(-94,-24,188,31,6,silk);rect(-15,-24,30,31,2,'#ffe29b');p.strokeStyle='#ffdc88';p.lineWidth=9;for(const a of [-1,1]){p.beginPath();p.ellipse(a*24,-43,27,13,a*-.56,0,T);p.stroke()}p.restore()
+ for(let j=0;j<54;j++){const a=j*2.4,l=k*(62+j%7*17);p.fillStyle=b.colors[j%3];p.fillRect(l*Math.sin(a),-l*(1+Math.cos(a))*.65,3,4)}p.restore()
+}
+function promiseRing(p,t,x,y,S){
+ p.save();p.translate(x,y);p.scale(S/500,S/500);p.rotate(.12*Math.sin(t*1.2));glow(p,0,-59,126,'#ffbd5655');const gold=p.createLinearGradient(-59,0,59,0);['#bf6e20','#fffcd8','#f4b942','#fffbdd','#b66c25'].forEach((c,i)=>gold.addColorStop(i/4,c));p.strokeStyle=gold;p.lineWidth=10;p.beginPath();p.ellipse(0,8,56,50,0,0,T);p.stroke()
+ for(let j=0;j<6;j++){const a=T*j/6;p.beginPath();p.moveTo(0,-37);p.lineTo(29*Math.cos(a),-62+12*Math.sin(a));p.lineTo(29*Math.cos(a+T/6),-62+12*Math.sin(a+T/6));p.fillStyle=['#fefaff','#90dfff','#dbf8ff'][j%3];p.fill()}glow(p,12,-62,18+9*Math.sin(t*5),'#fff');p.restore()
+}
+function ceremony(p,b,t,x,mid,S,fade,text){
+ const show=(label)=>{if(busyFilm)return;if(giftAct.textContent!==label)giftAct.textContent=label;giftAct.hidden=false}
+ if(!(t<b.openAt||t>=5&&t<20&&b.pops<4||t>=30&&t<40&&b.images.length>1||t>=40&&t<42.2&&!b.card||t>=52&&b.kind===2&&!b.answer))giftAct.hidden=true
+ if(b.rose)for(let i=0;i<49;i++){const [a,v,z,r]=b.confetti[i];p.save();p.translate(W*a+S*.075*Math.sin(t+r),H*((v+t*(.045+z*.04))%1.2-.1));p.rotate(r+t*.9);p.scale(.48+z,Math.cos(r+t*1.5)*.7);p.fillStyle=i%2?'#ff93acbe':'#ea376eae';p.beginPath();p.moveTo(-6,-6);p.bezierCurveTo(13,-12,10,7,0,10);p.quadraticCurveTo(-7,8,-6,-6);p.fill();p.restore()}
+ if(t>=30&&!byBeat('candleBar').hidden){byBeat('candleBar').hidden=true;releaseMic()}
+ if(t<5){p.globalAlpha=fade(0,5);present(p,b,t,x,mid,S);if(t<b.openAt)show('Mở hộp quà');else text(b.name,H*.72,W*.83,S*.065);return true}
+ if(t<20){const list=(b.message.match(/.{1,15}(?:\s|$)|.{1,15}/gu)||[b.name]);for(let i=0;i<4;i++){const u=((t-5)*.095+i*.25)%1,X=W*(i%2?.86:.14)+Math.sin(t+i)*S*.02,Y=H*(1.08-1.22*u);if(i<b.pops)continue;balloon19(p,X,Y,S*.052,b.colors[i%3],t+i);birthText(p,list[i%list.length],X,Y+S*.094,W*.23,S*.03,'#fff6db')}
+ if(b.pops<4)show('Bật bóng lời chúc ✦');if(b.pops&&t<19.5)text(list[(b.pops-1)%list.length],H*.7,W*.72,S*.045)
+ if(b.kind&&t<12){p.globalAlpha=fade(5,12);heart16(p,x,mid,S*.214,p.globalAlpha);text('Chuyện đôi mình',mid,W*.68,S*.062);return true}}
+ if(b.kind&&t>=20&&t<30){p.globalAlpha=fade(20,30);promiseRing(p,t,x,mid-S*.082,S);text(b.days==null?'Một hành trình':b.days.toLocaleString('vi-VN')+' ngày',mid+S*.128,W*.84,S*.09);text('Bên nhau',mid+S*.226,W*.8,S*.052);return true}
+ if(t>=30&&t<40&&b.images.length){skyAlbum(p,b,t,x,mid,S);if(b.images.length>1)show('Ảnh tiếp theo  ›');return true}
+ if(t>=40&&t<42.2&&!b.card){show('Mở thiệp  ♡');if(t<42.2){p.globalAlpha=fade(40,42.2);text('Một lá thư gửi',mid-S*.06,W*.8,S*.046);text(b.name,mid+S*.04,W*.8,S*.086);return true}}
+ if(t>=52&&b.kind){p.globalAlpha=fade(52,60);heart16(p,x,mid,S*(.28+.015*Math.sin(t*4)),p.globalAlpha);text(b.name,mid-S*.155,W*.72,S*.069);if(b.kind===2){promiseRing(p,t,x,mid,S*.65);text(b.answer?'Mình cùng bước tiếp nhé ♡':b.ask,mid+S*.17,W*.88,S*.059);if(!b.answer)show('Đồng ý  ♡')}else text('Cảm ơn vì đã ở đây',mid+S*.05,W*.8,S*.056);return true}
+ return false
+}
+function jewel(p,angle,r,top,tilt){
+ const X=Math.cos(angle)*r,Z=Math.sin(angle)*r,Y=top-10,project=(x,y,z)=>{const f=1100/(1100-z);return [x*f,(y+z*tilt)*f]}
+ const point=(a,b)=>project(X+11*Math.cos(a)*Math.cos(b),Y+12*Math.sin(b),Z+11*Math.sin(a)*Math.cos(b))
+ for(let i=0;i<10;i++)for(let j=0;j<6;j++){const a=Math.PI*i/10,b=Math.PI*(j/6-.5),l=Math.max(0,-.42*Math.cos(a)*Math.cos(b)-.6*Math.sin(b)+.55*Math.sin(a)*Math.cos(b));p.fillStyle='hsl(348,84%,'+(26+l*42)+'%)';p.beginPath();p.moveTo(...point(a,b));p.lineTo(...point(a+.33,b));p.lineTo(...point(a+.33,b+.55));p.lineTo(...point(a,b+.55));p.closePath();p.fill()}
+ const [x,y]=project(X-4,Y-5,Z+7);p.fillStyle='#fff8';p.beginPath();p.arc(x,y,2.4,0,T);p.fill()
+}
 function cake19(p,t,b,x,y,s){
  const [a,cream,candy]=b.colors
  p.save();p.translate(x,y);p.scale(s/400,s/400)
- const spin=t*.24,tilt=.25+.038*Math.sin(t*.9)
+ const spin=t*.38,tilt=.255+.07*Math.sin(t*.85)
  function oval(x,y,w,h,col){p.fillStyle=col;p.beginPath();p.ellipse(x,y,w,h,0,0,T);p.fill()}
  function tube(r,top,h,colors){
   const paint=p.createLinearGradient(-r,0,r,0)
@@ -2533,6 +2594,12 @@ function cake19(p,t,b,x,y,s){
  tube(186,98,12,['#5b2647','#ffcd6c','#fff7c9','#bd735a','#643550'])
  for(const [r,top,h] of [[155,10,84],[111,-67,76]]){
   tube(r,top,h,['#722545',a,'#fff2e0',a,'#7c355b'])
+  for(let k=0;k<72;k++){
+   const u=k*Math.PI/72,v=(k+1.08)*Math.PI/72
+   const vertex=(q,d)=>{const z=Math.sin(q)*r,f=1300/(1300-z);return [Math.cos(q)*r*f,(top+d+tilt*z)*f]}
+   p.beginPath();p.moveTo(...vertex(u,0));p.lineTo(...vertex(v,0));p.lineTo(...vertex(v,h));p.lineTo(...vertex(u,h));p.closePath()
+   const light=Math.cos(u-2.05);p.fillStyle=light>0?'rgba(255,233,212,'+(.23*light*light)+')':'rgba(60,9,39,'+(-.45*light)+')';p.fill()
+  }
   for(let j=0;j<30;j++){
    const u=spin+T*j/30,X=Math.cos(u)*r,Z=Math.sin(u)
    if(Z<0)continue
@@ -2543,7 +2610,7 @@ function cake19(p,t,b,x,y,s){
   oval(0,top,r,r*tilt,cream)
   for(let j=0;j<14;j++){
    const u=spin+T*j/14,X=Math.cos(u)*(r-10),Y=top+Math.sin(u)*(r-10)*tilt-6
-   oval(X,Y,9,10,a);oval(X-3,Y-4,3,3,'#fff7ed')
+   if(j%2===0)jewel(p,u,r-10,top,tilt);else{oval(X,Y,9,10,a);oval(X-3,Y-4,3,3,'#fff7ed')}
   }
  }
  for(const j of [-1,0,1]){
@@ -2611,6 +2678,7 @@ function birthDraw(t,b){
   p.restore()
  }
  p.globalAlpha=1
+ if(ceremony(p,b,t,x,mid,S,fade,text)){p.restore();return}
  if(t<5){
   const u=t%1
   p.globalAlpha=Math.min(1,u*6,(1-u)*6);p.strokeStyle=b.colors[1];p.lineWidth=2
@@ -2624,7 +2692,7 @@ function birthDraw(t,b){
   text('✦   ✧   ✦',mid+S*.17,W*.65,S*.04)
  }else if(t<20){
   p.globalAlpha=fade(12,20)
-  text('CHÚC MỪNG SINH NHẬT',mid-S*.16,W*.8,S*.046)
+  text(giftKinds[b.kind],mid-S*.16,W*.8,S*.046)
   const w=W*(b.hearts?.68:.89)
   sparkleWord(p,b.clouds[5],x,mid,w,S*.16,(t-12)/2,b)
   p.globalAlpha=fade(13.6,20)*.85;text(b.name,mid,w,S*.158,birthGradient(p,x,w,b),900)
@@ -2659,7 +2727,7 @@ function birthDraw(t,b){
   const step=Math.min(f*1.44,H*.46/b.lines.length),top=mid-(b.lines.length-1)*step*.5
   p.globalAlpha=fade(40,52)
   text(b.name,top-step*1.32,width,Math.min(S*.082,step*1.15),b.colors[0])
-  let total=Math.floor(Array.from(b.message).length*Math.min(1,(t-40)/6.5))
+  let total=Math.floor(Array.from(b.message).length*(b.card?1:Math.min(1,(t-42.2)/5)))
   b.lines.forEach((line,i)=>{
    const chars=Array.from(line),v=chars.slice(0,Math.max(0,total)).join('')
    p.font='600 '+Math.min(f,step*.75)+'px system-ui';p.textAlign='left';p.textBaseline='middle';p.fillStyle='#fffbe1';p.shadowColor='#100817';p.shadowBlur=7
@@ -3336,7 +3404,7 @@ ui('Join').onclick=async()=>{
   peer.on('open',()=>{if(!active())return;if(up){status();return}if(host)ready();else attach(peer.connect(id,{reliable:true,serialization:'json'}))})
  }catch{fail()}
 }
-ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=11#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
+ui('Copy').onclick=async()=>{if(!current?.host)return;const link=location.origin+location.pathname+'?v=22&rev=12#room='+current.id;ui('Url').value=link;ui('Url').hidden=false;ui('Url').select();try{if(!document.execCommand('copy'))await navigator.clipboard.writeText(link);note('Đã sao chép link mời · Giữ tab này mở')}catch{ui('Url').select();note('Sao chép link bên dưới để mời bạn.') }}
 })()
 
 var fwBurstSound
